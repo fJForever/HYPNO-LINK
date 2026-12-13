@@ -229,8 +229,8 @@ if (html.includes('全性向')) {
 if (!html.includes('id="full-cv"') || !html.includes('id="mini-cv"') || !html.includes('id="core-medallion"') || !html.includes('id="hero-prog"')) {
   throw new Error('index.html 缺少双画布或 5 秒读条视觉节点');
 }
-for (const nid of ['ignore-subbar', 'layer-box', 'scene-templates', 'sw-hijack', 'sw-antiooc', 'heavy-drawer', 'heavy-opts-list', 'heavy-modal-mask', 'heavy-modal-ok', 'heavy-modal-cancel']) {
-  if (!html.includes('id="' + nid + '"')) throw new Error('index.html 缺少 v0.6.x 新增节点: #' + nid);
+for (const nid of ['ignore-subbar', 'layer-box', 'scene-templates', 'sw-hijack', 'sw-antiooc', 'heavy-drawer', 'heavy-opts-list', 'heavy-modal-mask', 'heavy-modal-ok', 'heavy-modal-cancel', 'subject-deck', 'btn-add-target', 'btn-toggle-group', 'target-chips-row', 'group-roll-bar', 'other-active-bar', 'btn-clear-all-targets', 'btn-rescue-target']) {
+  if (!html.includes('id="' + nid + '"')) throw new Error('index.html 缺少 v0.6.x/v0.7.x 新增节点: #' + nid);
 }
 const secConsole = html.slice(html.indexOf('id="v-console"'), html.indexOf('id="v-imprint"'));
 const secConfig = html.slice(html.indexOf('id="v-config"'), html.indexOf('<footer class="dock">'));
@@ -384,7 +384,72 @@ const fxFail = api.chatFx.buildCardHtml({ phase: 'fail', outcome: fCaught });
 if (!fxFail.includes('催眠失败') || !fxFail.includes('is-fail') || !fxFail.includes('当场抓包是你')) {
   throw new Error('正文动效横幅（失败态）渲染异常');
 }
-console.log('[OK] 5/6 8 术式、意识层次、定向解除遮蔽、反抗劫持、导演模板、防出戏开关与正文动效断言全部通过');
+
+// 校验 v0.7.0 新增：轻量多人分槽隔离 + 群体逐人独立判定（漏网之鱼）+ 群体一键唤醒
+api.clearAllTargetSlots();
+api.state.multiTargets = [];
+api.state.selectedTargetId = 'primary';
+api.state.holder = '林晚';
+if (api.isMultiMode()) throw new Error('默认单人模式不应误判为多人模式');
+const add1 = api.addTarget('室友小陈');
+const add2 = api.addTarget('学妹苏苏');
+if (!add1.ok || !add2.ok || !api.isMultiMode() || api.getTargetList().length !== 3) {
+  throw new Error('多人目标添加或名单数量异常');
+}
+// 分别对主目标(林晚)施放绝对服从、对室友小陈施放时间停止，验证分槽完全隔离
+api.selectTarget('primary');
+api.state.successRate = 100;
+api.applyOutcomeToState(api.rollCastResult('obey', '', 1));
+api.selectTarget(add1.id);
+api.applyOutcomeToState(api.rollCastResult('freeze', '', 1));
+const listAfterIso = api.getTargetList();
+if (listAfterIso[0].slot.activeEffects.length !== 1 || listAfterIso[0].slot.frozen) {
+  throw new Error('主目标分槽状态被串台污染');
+}
+if (listAfterIso[1].slot.activeEffects.length !== 1 || !listAfterIso[1].slot.frozen) {
+  throw new Error('第二目标时间停止分槽状态异常');
+}
+if (listAfterIso[2].slot.activeEffects.length !== 0 || listAfterIso[2].slot.frozen) {
+  throw new Error('未施术的第三目标应保持清醒空槽');
+}
+// 切到「在场全员」执行逐人独立判定（60%成功率，骰点 [10, 20, 92] -> 2人命中 + 学妹苏苏漏网抓包）
+api.selectTarget('all');
+api.state.groupRollMode = 'each';
+api.state.successRate = 60;
+api.state.failMode = 'caught';
+const gPartial = api.rollCastResult('rewrite', '', [10, 20, 92]);
+if (!gPartial.ok || !gPartial.partial || gPartial.groupOkCount !== 2 || gPartial.groupTotal !== 3) {
+  throw new Error('群体逐人独立判定（部分命中漏网之鱼）结果异常');
+}
+api.applyOutcomeToState(gPartial);
+if (!listAfterIso[0].slot.activeEffects.some(e => e.id === 'rewrite') ||
+    !listAfterIso[1].slot.activeEffects.some(e => e.id === 'rewrite') ||
+    listAfterIso[2].slot.activeEffects.some(e => e.id === 'rewrite')) {
+  throw new Error('群体部分命中写槽隔离失败（漏网者不应写入生效槽）');
+}
+if (!listAfterIso[2].slot.lastOutcome || listAfterIso[2].slot.lastOutcome.ok || listAfterIso[2].slot.lastOutcome.failId !== 'caught') {
+  throw new Error('漏网者未正确记录独立失败分支');
+}
+const gSnap = api.stateText(false, gPartial);
+if (!gSnap.includes('漏网未中招名单') || !gSnap.includes('【同场分人持续催眠状态总览】') || !gSnap.includes('【学妹苏苏】')) {
+  throw new Error('多人群体快照缺少分人总览或漏网反差指令');
+}
+const fxPartial = api.chatFx.buildCardHtml({ phase: 'success', outcome: gPartial });
+if (!fxPartial.includes('is-partial') || !fxPartial.includes('部分命中') || !fxPartial.includes('漏网 1 人')) {
+  throw new Error('正文动效横幅（群体部分命中态）渲染异常');
+}
+// 群体统一唤醒应清空全员槽位，移除多余目标后无缝恢复单人模式
+api.state.groupRollMode = 'unified';
+api.applyOutcomeToState(api.rollCastResult('wake', '', 1));
+if (listAfterIso.some(m => m.slot.activeEffects.length > 0 || m.slot.frozen)) {
+  throw new Error('群体唤醒未能清空全部成员状态');
+}
+api.removeTarget(add1.id);
+api.removeTarget(add2.id);
+api.selectTarget('primary');
+if (api.isMultiMode()) throw new Error('移除额外目标后未能恢复极简单人模式');
+
+console.log('[OK] 5/6 8 术式、意识层次、定向解除遮蔽、反抗劫持、导演模板、防出戏开关、轻量多人分槽与群体漏网判定断言全部通过');
 
 // 6. 校验热更新分发三件套（version.txt + dist/HYPNO-LINK-<ver>.js + selfUpdate 引擎）与开源许可文件
 const verTxt = fs.readFileSync(path.join(DIR, 'version.txt'), 'utf8').trim();
