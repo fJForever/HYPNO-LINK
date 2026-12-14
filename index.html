@@ -44,7 +44,7 @@
   --r:15px;
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
-  --font:"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font:"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Source Han Sans SC","Microsoft YaHei","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",system-ui,-apple-system,sans-serif;
 }
 
 /* 权力反转：TA 催眠你（魅红全屏沉浸态） */
@@ -846,6 +846,72 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
 .hlfx-card.is-slim .hlfx-orb svg{width:16px;height:16px}
 .hlfx-card.is-slim .hlfx-bar,.hlfx-card.is-slim .hlfx-tags,.hlfx-card.is-done .hlfx-bar,.hlfx-card.is-done .hlfx-tags{display:none}
 
+/* ---------- 剧情引入按钮 & 弹窗 & 世界观/皮肤包管理卡片 ---------- */
+.say-row{display:flex;align-items:center;gap:6px}
+.say-row .inp{flex:1;min-width:0}
+.intro-trigger{
+  flex:none;font-size:10.5px;font-weight:800;padding:7px 9px;border-radius:10px;white-space:nowrap;
+  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--pink-deep);
+}
+.intro-trigger.on{
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;
+  box-shadow:0 2px 8px var(--pink-a38);
+}
+.world-pill{
+  font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);
+  margin-left:4px;vertical-align:middle;
+}
+.world-custom-row{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+.world-custom-row[hidden]{display:none}
+.skin-pack-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.skin-card{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;
+  background:var(--card-2);border:1.5px solid var(--line);transition:border-color .15s,box-shadow .15s;
+}
+.skin-card.active{border-color:var(--pink-deep);box-shadow:0 3px 12px var(--pink-a22)}
+.skin-swatches{display:flex;align-items:center;flex:none}
+.skin-swatches i{
+  width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.92);
+  box-shadow:0 1px 4px rgba(0,0,0,.18);margin-left:-5px;display:block;
+}
+.skin-swatches i:first-child{margin-left:0}
+.skin-meta{flex:1;min-width:0}
+.skin-meta b{display:block;font-size:11.5px;color:var(--ink);line-height:1.25}
+.skin-meta small{display:block;font-size:9.5px;color:var(--dim);margin-top:2px;line-height:1.35}
+.skin-acts{display:flex;align-items:center;gap:4px;flex:none}
+.skin-btn{
+  font-size:10px;font-weight:800;padding:4px 8px;border-radius:8px;white-space:nowrap;
+  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);
+}
+.skin-btn.primary{background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff}
+.skin-btn.ok{background:var(--ok-a14);border-color:rgba(27,156,104,.35);color:var(--ok)}
+.skin-btn.del{background:var(--danger-a14);border-color:rgba(223,56,90,.28);color:var(--danger)}
+.skin-btn:disabled{opacity:.55;cursor:wait}
+.intro-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.intro-preset{
+  text-align:left;padding:7px 8px;border-radius:10px;background:var(--card-2);
+  border:1.5px solid var(--line);transition:border-color .15s;
+}
+.intro-preset.on,.intro-preset:hover{border-color:var(--pink-deep);background:var(--pink-soft)}
+.intro-preset b{display:block;font-size:11px;color:var(--ink)}
+.intro-preset small{display:block;font-size:9.5px;color:var(--dim);margin-top:2px;line-height:1.3}
+.intro-ta{
+  width:100%;min-height:74px;padding:8px 10px;border-radius:10px;resize:vertical;
+  background:#fff;border:1.5px solid var(--line-2);font-size:11.5px;line-height:1.45;color:var(--ink);
+  margin-bottom:9px;
+}
+.intro-holder-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 8px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);
+  font-size:10.5px;color:var(--dim);margin-bottom:8px;
+}
+.intro-holder-bar b{color:var(--ink)}
+.intro-holder-bar button{
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;
+  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
   .hlfx-card::before,.hlfx-orb i,.hlfx-orb .hlfx-heart,.hlfx-orb .hlfx-dash,.hlfx-bar i,.hlfx-dots b,.hero-prog-fill{animation:none !important}
@@ -853,7 +919,8 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
 </style>
 </head>
 <body>
-<div id="shell">
+<div id="shell" data-skin="modern">
+  <style id="skin-pack-style"></style>
   <div class="phone-cam" aria-hidden="true"></div>
   <canvas id="full-cv"></canvas>
 
@@ -870,7 +937,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       </div>
       <div class="brand-txt">
         <b>HYPNO<i>·</i>LINK</b>
-        <small id="brand-sub">v0.7.0 · 轻量多人×5秒判定仪</small>
+        <small id="brand-sub">v0.8.0 · 世界观×多人判定仪</small>
       </div>
     </div>
     <span class="pill-stat" id="run-pill"><i></i><span id="run-pill-txt">待施术</span></span>
@@ -888,7 +955,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
   <section class="stage" id="v-console">
     <div class="subject-deck" id="subject-deck">
       <div class="subject-strip" id="subject-strip" hidden>
-        <span class="subject-main-txt">受术目标：<b id="subject-label">未指定</b></span>
+        <span class="subject-main-txt">受术目标：<b id="subject-label">未指定</b><button type="button" class="world-pill" id="btn-world-jump" title="切换世界观介质与皮肤">◎ 现代</button></span>
         <div class="subject-acts">
           <button type="button" id="btn-pick-subject">换人</button>
           <button type="button" id="btn-add-target" title="添加同场人物独立追踪（最多5人）">+ 加人</button>
@@ -1052,6 +1119,25 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         <button type="button" class="sbtn" id="btn-mount">装配到当前卡</button>
         <button type="button" class="sbtn danger" id="btn-unmount">彻底清理并解绑</button>
       </div>
+    </div>
+
+    <!-- 世界观介质（极省 Token 动态注入） & 扩展皮肤包（按需下载/卸载） -->
+    <div class="panel" id="world-skin-panel">
+      <h3>世界观介质 &amp; 整套皮肤包 <span class="badge" id="skin-storage-badge">本地占用 0 KB</span></h3>
+      <div style="font-size:10.5px;color:var(--dim);margin-bottom:6px;line-height:1.4">
+        <b>当前世界观与催眠介质</b>（仅向 AI 注入当前所选的 ~65 字规则，不堆砌多份世界书，极致省 Token）
+      </div>
+      <div class="chips" id="world-chips"></div>
+      <div class="world-custom-row" id="world-custom-row" hidden>
+        <input class="inp" id="inp-custom-world" placeholder="自定义世界观（如：克苏鲁民国 / 校园怪谈 / 蒸汽朋克）">
+        <input class="inp" id="inp-custom-medium" placeholder="自定义催眠介质（如：镀银怀表 / 红色眼镜 / 灵异磁带）">
+      </div>
+      <div class="mode-desc" id="world-medium-desc" style="margin-top:6px"></div>
+      <div class="row-sw" style="margin-top:8px">
+        <div><b>切换世界观时自动启用已下载皮肤</b><small>未下载的扩展皮肤不会强制下载，可按喜好手动挑选占用空间</small></div>
+        <button type="button" class="sw on" id="sw-skin-follow" aria-label="世界观联动皮肤开关"></button>
+      </div>
+      <div class="skin-pack-list" id="skin-pack-list"></div>
     </div>
 
     <div class="panel">
@@ -1223,10 +1309,11 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       </div>
       <div class="say-row">
         <input class="inp" id="quick-say" placeholder="附一句催眠命令或情境提示（选填）…">
+        <button type="button" class="intro-trigger" id="btn-intro-open" title="剧情引入前戏（不立即催眠，填入酒馆输入框可自由编辑）">❖ 引入</button>
       </div>
       <div class="pwr-row">
         <button type="button" class="pwr-main" id="btn-cast-now">✦ 发动催眠（5秒直出结果）</button>
-        <button type="button" class="pwr-sub" id="btn-arm-next">↓ 施术后挂下轮</button>
+        <button type="button" class="pwr-sub" id="btn-arm-next">✎ 施术后填输入框</button>
       </div>
     </div>
 
@@ -1270,6 +1357,24 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     </div>
   </div>
 
+  <!-- ============ 剧情引入（暂不催眠 · 填入酒馆输入框自由编辑）弹窗 ============ -->
+  <div class="modal-mask" id="intro-modal-mask" hidden>
+    <div class="modal-card">
+      <h4>❖ 剧情引入前戏（暂不发动催眠）</h4>
+      <p>自然引入催眠介质的出场、掉落或初见摸索；挂起后 AI 严禁抢跑催眠、严禁提前抓包或颠倒道具归属方。</p>
+      <div class="intro-holder-bar">
+        <span>道具持有方：<b id="intro-holder-lbl">玩家</b> ｜ 介质：<b id="intro-medium-lbl">催眠手机</b></span>
+        <button type="button" id="btn-intro-flip">互换归属</button>
+      </div>
+      <div class="intro-presets" id="intro-presets"></div>
+      <textarea class="intro-ta" id="intro-draft-inp" placeholder="可自由编辑引入剧情，点击下方按钮将自动填入酒馆输入框（不自动发送）…"></textarea>
+      <div class="btn-row">
+        <button type="button" class="sbtn" id="intro-modal-ok" style="flex:1">✎ 填入酒馆输入框（挂起引入）</button>
+        <button type="button" class="sbtn ghost" id="intro-modal-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -1277,12 +1382,16 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
 (function () {
   'use strict';
 
-  var VERSION = '0.7.0';
+  var VERSION = '0.8.0';
   var CAST_DURATION_MS = 5000;
   var WB_NAME = 'HYPNO·LINK 催眠设定';
   var INJECT_ID = 'hypnolink_live_state';
   var STORAGE_LOCAL = 'hypnolink_local_v5';
   var STORAGE_PREF = 'hypnolink_pref_v5';
+  var SKIN_PACK_PREFIX = 'hypnolink_skin_pack_v1_';
+  var SKIN_REPO_OWNER = 'fJForever';
+  var SKIN_REPO_NAME = 'HYPNO-LINK';
+  var SKIN_REPO_BRANCH = 'main';
   var FIT_KEY = 'hypnolink_fit_mode';
   var BALL_PREF_KEY = 'hypnolink_ball_pref';
 
@@ -1501,10 +1610,10 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     },
     {
       id: 'caught', ico: '🚨', name: '当场抓包是你',
-      short: '当场发现你尝试催眠 TA',
-      desc: '重度失败：对象直勾勾盯住你亮着同心环的手机或小动作，当场抓包正是你在试图催眠 TA！',
-      promptChar: '【施术失败 · 当场抓包发现你尝试催眠】本次催眠彻底失败且暴露！受术者眼尖看清了玩家举着亮着粉白同心环的手机（或施术时的古怪举动与命令），瞬间识破正是玩家在试图催眠自己！受术者按原设性格立刻激烈反应（震怒质问、冷笑逼近、伸手抢夺手机、拉开距离戒备或反过来审问你究竟想干什么）。',
-      promptUser: '【TA 施术失败 · 你当场抓包 TA】你一眼看穿 TA 藏在手里的粉白同心环屏幕，当场识破 TA 正想催眠你！主动权瞬间回到你手里，TA 露出慌乱、狡辩或索性撕破脸的反应。'
+      short: '当场发现试图催眠并暴露介质',
+      desc: '重度失败：对方直勾勾盯住施术者藏匿或举起的催眠介质与小动作，当场抓包识破催眠意图！',
+      promptChar: '【施术失败 · 当场抓包发现你尝试催眠】本次催眠彻底失败且暴露！受术者眼尖看清了玩家暗中动用的「{{MEDIUM_VISUAL}}」（或施术时的古怪举动与命令），瞬间识破正是玩家在试图催眠自己！受术者按原设性格立刻激烈反应（震怒质问、冷笑逼近、伸手抢夺介质、拉开距离戒备或反过来审问你究竟想干什么）。',
+      promptUser: '【TA 施术失败 · 你当场抓包 TA】你一眼看穿 TA 暗中举起的「{{MEDIUM_VISUAL}}」，当场识破 TA 正想催眠你！主动权瞬间回到你手里，TA 露出慌乱、狡辩或索性撕破脸的反应。'
     },
     {
       id: 'backfire', ico: '🌀', name: '反噬 / 将计就计',
@@ -1528,6 +1637,123 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     if (ratio <= 0.60) return getFailMode('unknown');
     if (ratio <= 0.88) return getFailMode('caught');
     return getFailMode('backfire');
+  }
+
+  /* ---------- 世界观介质目录（仅动态注入当前选中的 1 条 ~65 字规则，不堆叠多份世界书） ---------- */
+  var WORLDS = [
+    {
+      id: 'modern', ico: '◎', name: '现代都市', short: '现代手机', recSkin: 'modern',
+      medium: '催眠手机 APP',
+      mediumVisual: '亮着粉白同心环波纹的手机屏幕',
+      rule: '【世界观：现代都市】催眠介质为「粉白同心环催眠手机 APP」，通过亮屏旋转波纹 5 秒施术。'
+    },
+    {
+      id: 'ancient', ico: '❖', name: '古代 / 仙侠', short: '古代古镜', recSkin: 'ancient',
+      medium: '蚀心青玉古镜',
+      mediumVisual: '泛起朱砂符纹与水墨灵晕的青玉铜镜/古玉佩',
+      rule: '【世界观：古代/仙侠】催眠介质为「蚀心青玉古镜（或迷魂古玉/缠丝香铃）」，借铜镜折光与朱砂灵纹 5 秒摄魂；严禁出现手机、屏幕、APP 等现代电子词！'
+    },
+    {
+      id: 'fantasy', ico: '◷', name: '西幻 / 复古', short: '西幻怀表', recSkin: 'fantasy',
+      medium: '鎏金催眠怀表',
+      mediumVisual: '系着金链规律摆动、表盘泛起柔光的鎏金怀表',
+      rule: '【世界观：西幻/复古欧风】催眠介质为「鎏金催眠怀表（或魔导挂坠）」，借金链摆动与柔光表盘 5 秒定神；严禁出现现代智能手机词！'
+    },
+    {
+      id: 'cyber', ico: '◈', name: '未来 / 赛博', short: '未来终端', recSkin: 'cyber',
+      medium: '神经全息终端',
+      mediumVisual: '直投视网膜的冷青全息扫描光环与脑机脉冲',
+      rule: '【世界观：未来/赛博星际】催眠介质为「神经侵入全息终端」，通过全息视网膜扫描光环与神经同步脉冲 5 秒覆写意识。'
+    },
+    {
+      id: 'custom', ico: '✦', name: '自定义世界观', short: '自定义', recSkin: 'modern',
+      medium: '神秘催眠法器',
+      mediumVisual: '泛起微光的奇异催眠媒介',
+      rule: ''
+    }
+  ];
+
+  var SKIN_CATALOG = [
+    {
+      id: 'modern', name: '现代 · 糖果粉白催眠手机', badge: '内置核心',
+      worldId: 'modern', builtin: true, estKb: 0,
+      swatches: ['#fff7fb', '#ff83bc', '#e5488f'],
+      desc: '经典淡樱奶白护眼底 × 粉白同心环波纹，零额外占用。'
+    },
+    {
+      id: 'ancient', name: '古代 · 宣纸青玉蚀心镜', badge: '古风 / 仙侠',
+      worldId: 'ancient', builtin: false, estKb: 21,
+      swatches: ['#f7f1e3', '#2e7d6b', '#b83b32'],
+      desc: '宣纸底纹 × 青玉朱砂印章 × 旋转八卦青玉古镜动效。'
+    },
+    {
+      id: 'fantasy', name: '西幻 · 鎏金羊皮怀表', badge: '西幻 / 复古',
+      worldId: 'fantasy', builtin: false, estKb: 22,
+      swatches: ['#fcf8ef', '#ba8650', '#5e819f'],
+      desc: '油画暖金羊皮纸 × 雾蓝撞色 × 实时摆动鎏金怀表表盘。'
+    },
+    {
+      id: 'cyber', name: '未来 · 深海松石神经终端', badge: '未来 / 赛博',
+      worldId: 'cyber', builtin: false, estKb: 22,
+      swatches: ['#071A33', '#0ABAB5', '#4CE2DA'],
+      desc: '午夜深蓝玻璃 HUD × 镜面松石光环 × 全息视网膜扫描仪。'
+    }
+  ];
+
+  function getWorld(id) {
+    for (var i = 0; i < WORLDS.length; i++) if (WORLDS[i].id === id) return WORLDS[i];
+    return WORLDS[0];
+  }
+  function activeWorldInfo() {
+    var w = getWorld(S.worldId);
+    if (w.id !== 'custom') return w;
+    var wn = (S.customWorld || '').trim() || '自定义世界观';
+    var med = (S.customMedium || '').trim() || '奇异催眠媒介';
+    return {
+      id: 'custom', ico: '✨', name: wn, short: wn.length > 5 ? wn.slice(0, 5) : wn, recSkin: S.skin || 'modern',
+      medium: med,
+      mediumVisual: '散发奇异波动的「' + med + '」',
+      rule: '【世界观：' + wn + '】催眠介质为「' + med + '」，请完全按该世界观语境描写 5 秒施术过程，严禁出现违背时代背景的出戏词！'
+    };
+  }
+  function renderMediumTpl(str) {
+    var w = activeWorldInfo();
+    return String(str || '')
+      .replace(/\{\{MEDIUM\}\}/g, w.medium)
+      .replace(/\{\{MEDIUM_VISUAL\}\}/g, w.mediumVisual);
+  }
+  function getIntroPresets() {
+    var w = activeWorldInfo();
+    var charNm = roleName();
+    var isTaHold = S.target === 'user';
+    var holderTxt = isTaHold ? charNm : '我';
+    var otherTxt = isTaHold ? '我' : charNm;
+    return [
+      {
+        id: 'drop', title: '睡前掉落 / 意外露出', sub: '从衣袋或袖中滑落，暂未施术',
+        text: isTaHold
+          ? ('夜深准备歇息时，一件泛着微光的「' + w.medium + '」不经意从' + charNm + '的衣袖/随身物件里滑落出来。' + charNm + '微微一怔，俯身将它拾回掌心端详，眼中掠过一丝好奇与犹疑（此时尚未发动任何催眠）。')
+          : ('睡前整理随身物品时，我无意间将那件「' + w.medium + '」放到了手边，自己低头端详着它奇特的纹路，心中暗自琢磨用法（此时尚未对' + otherTxt + '发动催眠）。')
+      },
+      {
+        id: 'obtain', title: '偶得异物 / 神秘来历', sub: '意外拾获或收到陌生来物',
+        text: isTaHold
+          ? (charNm + '偶然得到了一件来历不明的「' + w.medium + '」，正独自翻看上面若隐若现的奇异旋纹与说明，好奇它是否真能影响人心，尚未正式使用。')
+          : ('我偶然得到了一件来历不明的「' + w.medium + '」，看着上面奇异的旋纹，暂时只是收在手里暗自观察' + otherTxt + '，还没决定要不要试一试。')
+      },
+      {
+        id: 'appear', title: '莫名现身 / 悄然绑定', sub: '突然出现在随身行囊或手机里',
+        text: isTaHold
+          ? (charNm + '发现随身物件中莫名多出了这件「' + w.medium + '」，似乎丢不掉也甩不开，只隐约透出令人心悸的暗示之力，' + charNm + '若有所思地朝我瞥了一眼，但尚未出手。')
+          : ('我发现随身物品里莫名多出了这件「' + w.medium + '」，透着一股难以言喻的奇异引力，我先不动声色地将它藏好，照常和' + otherTxt + '搭话。')
+      },
+      {
+        id: 'hesitate', title: '初识用法 / 欲试未试', sub: '刚弄懂规则，暗自犹豫试探',
+        text: isTaHold
+          ? (charNm + '刚刚弄明白手中这件「' + w.medium + '」的奇特功用，指尖轻轻摩挲着它，看着面前的我露出玩味又克制的神色，正在犹豫要不要找机会悄悄试一次（本轮暂不直接催眠）。')
+          : ('我刚摸清手里这件「' + w.medium + '」的奇特用法，心跳微微加快，表面不动声色地靠近' + otherTxt + '，先借日常对话试探反应（本轮暂不直接催眠）。')
+      }
+    ];
   }
 
   /* ---------- 生理适配 & 暗示规则库（绝不出现字面禁忌词） ---------- */
@@ -1637,6 +1863,14 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     rewrites: JSON.parse(JSON.stringify(DEFAULT_REWRITES)),
     imprints: [],
     feed: [],
+    /* 世界观介质 & 扩展皮肤包（按需下载） & 剧情引入防抢跑 */
+    worldId: 'modern',       // modern | ancient | fantasy | cyber | custom
+    customWorld: '',
+    customMedium: '',
+    skin: 'modern',          // modern(内置) | ancient | fantasy | cyber(按需下载)
+    skinFollowWorld: true,
+    introPending: false,     // 是否挂起「剧情引入（暂不催眠）」保护态
+    introNote: '',           // 本轮剧情引入情境摘要
     /* 成人内容与尺度开关 */
     nsfw: true,
     heavy: false,
@@ -1709,6 +1943,212 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     }
     return 'NSFW · 常规露骨';
   }
+  /* ---------- 按需下载皮肤包引擎（内置现代粉白 0 负担；扩展皮肤从本地/CDN 按需下载并可随时卸载释放空间） ---------- */
+  var SKIN_MGR = (function () {
+    var compiledFns = {};
+    var loadedPacks = {};
+    var busyMap = {};
+
+    function storageKey(id) { return SKIN_PACK_PREFIX + id; }
+    function readStored(id) {
+      if (id === 'modern') return null;
+      if (loadedPacks[id]) return loadedPacks[id];
+      try {
+        var raw = localStorage.getItem(storageKey(id));
+        if (!raw) return null;
+        var obj = JSON.parse(raw);
+        if (obj && obj.id === id && typeof obj.css === 'string') {
+          loadedPacks[id] = obj;
+          return obj;
+        }
+      } catch (e) {}
+      return null;
+    }
+    function isInstalled(id) {
+      if (id === 'modern') return true;
+      return !!readStored(id);
+    }
+    function packBytes(id) {
+      if (id === 'modern') return 0;
+      try {
+        var raw = localStorage.getItem(storageKey(id));
+        if (!raw) return 0;
+        if (typeof Blob !== 'undefined') return new Blob([raw]).size;
+        return unescape(encodeURIComponent(raw)).length;
+      } catch (e) { return 0; }
+    }
+    function totalBytes() {
+      var sum = 0;
+      SKIN_CATALOG.forEach(function (c) { if (!c.builtin) sum += packBytes(c.id); });
+      return sum;
+    }
+    function formatKb(bytes) {
+      if (!bytes) return '0 KB';
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+    function compileCanvas(pack) {
+      if (!pack || !pack.canvasScript) return null;
+      var k = pack.id + ':' + (pack.version || '1');
+      if (compiledFns[k] !== undefined) return compiledFns[k];
+      try {
+        compiledFns[k] = new Function('ctx', 'w', 'h', 'st', pack.canvasScript);
+      } catch (e) {
+        log('皮肤画布脚本受限，已启用安全降级：' + e.message);
+        compiledFns[k] = null;
+      }
+      return compiledFns[k];
+    }
+    function applyActive() {
+      var sh = $('#shell');
+      var stEl = $('#skin-pack-style');
+      var id = S.skin || 'modern';
+      if (id !== 'modern' && !isInstalled(id)) {
+        id = 'modern';
+        S.skin = 'modern';
+      }
+      var pack = id === 'modern' ? null : readStored(id);
+      if (sh) sh.setAttribute('data-skin', id);
+      if (stEl) stEl.textContent = pack ? (pack.css || '') : '';
+      if (pack) compileCanvas(pack);
+    }
+    function installPackObject(pack) {
+      if (!pack || !pack.id || typeof pack.css !== 'string') throw new Error('皮肤包格式不完整');
+      loadedPacks[pack.id] = pack;
+      try { localStorage.setItem(storageKey(pack.id), JSON.stringify(pack)); } catch (e) {
+        throw new Error('本地存储空间不足，无法写入皮肤包');
+      }
+      compileCanvas(pack);
+      return pack;
+    }
+    function candidateUrls(id) {
+      var rel = 'themes/theme-' + id + '.json';
+      var urls = [];
+      try {
+        var loc = window.location;
+        if (!BRIDGE.isTavern && loc && (loc.protocol === 'http:' || loc.protocol === 'https:')) {
+          urls.push('./' + rel + '?v=' + encodeURIComponent(VERSION));
+        }
+      } catch (e) {}
+      urls.push('https://fastly.jsdelivr.net/gh/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '@' + SKIN_REPO_BRANCH + '/' + rel);
+      urls.push('https://cdn.jsdelivr.net/gh/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '@' + SKIN_REPO_BRANCH + '/' + rel);
+      urls.push('https://raw.githubusercontent.com/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '/' + SKIN_REPO_BRANCH + '/' + rel);
+      return urls;
+    }
+    function fetchWithFallback(urls, idx) {
+      if (idx >= urls.length) return Promise.reject(new Error('所有下载源均不可达（离线双击文件请先推上线或通过本地服务预览）'));
+      return fetch(urls[idx], { cache: 'no-store' }).then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      }).catch(function () {
+        return fetchWithFallback(urls, idx + 1);
+      });
+    }
+    function downloadAndEnable(id) {
+      if (id === 'modern') {
+        S.skin = 'modern';
+        applyActive(); saveAll(); renderAll();
+        return Promise.resolve(true);
+      }
+      if (busyMap[id]) return Promise.resolve(false);
+      busyMap[id] = true;
+      renderConfigMeta();
+      return fetchWithFallback(candidateUrls(id), 0).then(function (pack) {
+        installPackObject(pack);
+        S.skin = id;
+        busyMap[id] = false;
+        applyActive(); saveAll(); renderAll();
+        toast('✓ 已下载并启用皮肤「' + (pack.name || id) + '」（' + formatKb(packBytes(id)) + '）');
+        log('已下载扩展皮肤包：' + id + '（' + formatKb(packBytes(id)) + '）');
+        return true;
+      }).catch(function (err) {
+        busyMap[id] = false;
+        renderConfigMeta();
+        toast('皮肤下载失败：' + (err && err.message ? err.message : '网络异常'));
+        log('皮肤下载失败(' + id + ')：' + (err && err.message ? err.message : err));
+        return false;
+      });
+    }
+    function uninstall(id) {
+      if (id === 'modern') return false;
+      delete loadedPacks[id];
+      try { localStorage.removeItem(storageKey(id)); } catch (e) {}
+      if (S.skin === id) S.skin = 'modern';
+      applyActive(); saveAll(); renderAll();
+      toast('已卸载皮肤包并释放本地空间');
+      return true;
+    }
+    function draw(ctx, w, h, st) {
+      if (!S.skin || S.skin === 'modern') return false;
+      var pack = readStored(S.skin);
+      if (!pack) return false;
+      var fn = compileCanvas(pack);
+      if (!fn) return false;
+      try {
+        fn(ctx, w, h, st);
+        return true;
+      } catch (e) { return false; }
+    }
+    function medallion(mode, st) {
+      if (!S.skin || S.skin === 'modern') return '';
+      var pack = readStored(S.skin);
+      if (!pack || !pack.medallionSvg) return '';
+      var svg = pack.medallionSvg[mode] || pack.medallionSvg.idle || '';
+      if (!svg) return '';
+      return svg.replace(/\{\{ACCENT\}\}/g, st.accent || '#e5488f');
+    }
+    return {
+      isInstalled: isInstalled,
+      isBusy: function (id) { return !!busyMap[id]; },
+      packBytes: packBytes,
+      totalBytes: totalBytes,
+      formatKb: formatKb,
+      applyActive: applyActive,
+      installPackObject: installPackObject,
+      downloadAndEnable: downloadAndEnable,
+      uninstall: uninstall,
+      draw: draw,
+      medallion: medallion,
+      getActivePack: function () { return S.skin === 'modern' ? null : readStored(S.skin); }
+    };
+  })();
+
+  /* ---------- 自动填入酒馆输入框（不自动发送，供玩家自由编辑润色） ---------- */
+  function fillTavernInput(text) {
+    var msg = String(text || '').trim();
+    if (!msg) return false;
+    var hd = hostDoc();
+    var ta = hd ? (hd.querySelector('#send_textarea') || hd.querySelector('textarea[name="send_textarea"]')) : null;
+    if (ta) {
+      var prev = (ta.value || '').trim();
+      ta.value = prev && prev !== msg ? (prev + '\n' + msg) : msg;
+      try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      try { ta.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+      try { if (window.__HYPNOLINK__ && window.__HYPNOLINK__.close) window.__HYPNOLINK__.close(); } catch (e) {}
+      return true;
+    }
+    if ($('#quick-say')) $('#quick-say').value = msg;
+    return false;
+  }
+
+  function buildCastInputDraft(out) {
+    var w = activeWorldInfo();
+    var tgt = (out && out.targetName) ? out.targetName : getSelectedTargetInfo().name;
+    var charNm = roleName();
+    if (out && out.said) return out.said;
+    if (S.target === 'user') {
+      return out && out.ok
+        ? ('（' + charNm + '缓缓举起手中的「' + w.medium + '」，向我发动了「' + out.label + '」，我只觉视线不由自主被吸引过去…）')
+        : ('（' + charNm + '试图借「' + w.medium + '」对我发动「' + out.label + '」，但我察觉到了异样——' + (out ? out.failShort : '并未中招') + '…）');
+    }
+    if (out && out.partial) {
+      return '（我亮出「' + w.medium + '」对在场众人施放了「' + out.label + '」，' + out.partialSummary + '…）';
+    }
+    return out && out.ok
+      ? ('（我将「' + w.medium + '」对准' + tgt + '，发动了「' + out.label + '」…）')
+      : ('（我试图用「' + w.medium + '」对' + tgt + '发动「' + out.label + '」，但似乎失手了——' + (out ? out.failShort : '未能生效') + '…）');
+  }
+
   /* ---------- 轻量多人分槽助手（单人零负担，'primary' 直接复用 S 本身以 100% 兼容既有接口） ---------- */
   var MAX_EXTRA_TARGETS = 4;
   function ensureGroupState() {
@@ -1939,7 +2379,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         return {
           targetId: m.id, targetName: m.name, ok: false, roll: rVal, rate: mRate,
           unfreezing: false, effectDetail: '',
-          failId: mFm.id, failName: mFm.name, failShort: mFm.short, failPrompt: mFm.promptChar
+          failId: mFm.id, failName: mFm.name, failShort: mFm.short, failPrompt: renderMediumTpl(mFm.promptChar)
         };
       });
       var okList = groupResults.filter(function (x) { return x.ok; });
@@ -2051,7 +2491,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       failId: fm.id,
       failName: fm.name,
       failShort: fm.short,
-      failPrompt: S.target === 'user' ? fm.promptUser : fm.promptChar,
+      failPrompt: renderMediumTpl(S.target === 'user' ? fm.promptUser : fm.promptChar),
       time: tNow
     };
   }
@@ -2144,14 +2584,22 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         enH.map(function (m) { return m.allowTxt; }).join('、') + '。';
     }
 
+    var wInfo = activeWorldInfo();
     var lines = [
       '【HYPNO·LINK 单次催眠装置 · 实时场景（第 ' + S.round + ' 次施术）】',
+      wInfo.rule,
       '主从归属：' + ownerLine,
       '生理适配：' + body.name + '（' + body.note + '）',
       tierLine
     ];
 
-    if (out) {
+    if (S.introPending && !customOutcome) {
+      var holderWho = S.target === 'user' ? ('【' + charNm + '】（你的角色）') : '【玩家】';
+      lines.push('【当前阶段：📖 剧情引入前戏（尚未发动任何催眠！）】');
+      lines.push('道具归属裁决：当前「' + wInfo.medium + '」归属于' + holderWho + '（严禁颠倒持有者归属写成另一方的东西！）。');
+      lines.push('本轮严格禁令：此刻尚未发动催眠术式，严禁提前发动催眠、严禁无端触发“当场抓包/翻车”！请老实配合玩家描写介质自然出现、掉落、拾获或好奇试探的过程。');
+      if (S.introNote) lines.push('本轮引入情境：「' + S.introNote + '」');
+    } else if (out) {
       var tgtPrefix = (multi && out.targetName) ? ('对【' + out.targetName + '】') : '';
       if (out.isGroup && Array.isArray(out.groupResults) && out.groupResults.length) {
         var gOk = out.groupResults.filter(function (x) { return x.ok; });
@@ -2264,10 +2712,6 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
             : ('当前为 NSFW 极限支配与改造（全项开启）：在勾选对应规则时，允许直白描写' +
                 enH.map(function (m) { return m.allowTxt; }).join('、') + '。'))));
 
-    var targetRule = S.target === 'user'
-      ? '操控者是【角色】，受术者是【玩家】。按本轮判定演绎你向玩家展示粉白同心环的成败结果，并为玩家保留回应余地。'
-      : '操控者是【玩家】，受术者是【角色】。当系统判定「✓ 一次催眠成功」时，该术式立刻全面生效，不可拖延或自行免疫；当判定「✕ 催眠失败」时，必须严格按指定的失败分支（察觉异样 / 不知施术人 / 当场抓包 / 反噬）演出高张力剧情。';
-
     var baseExtra = { hypnolink_managed: VERSION };
     function mk(uid, name, depth, order, content) {
       return {
@@ -2290,8 +2734,9 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         '1. 严格遵循角色卡原设性别、称谓、性格与人际关系，当前生理适配：' + body.name + '（' + body.note + '）。\n' +
         '2. 机制为「单次 5 秒施术即决胜负」：每次施术只有成功（立刻彻底生效）或失败（触发具体失败后果），无需拖沓多轮累加。\n' +
         '3. 保留角色主体性与性格底色：催眠生效后仍须体现原设说话习惯与心理合理化/细微拉扯，禁止写成空洞机械的工具人；未受催眠的路人与旁观者须严格遵循日常常理，绝不无故倒贴。\n' +
-        '4. ' + targetRule + '\n' +
-        '5. 多人分槽与群体判定：若状态快照按人名分列各自术式，或标注群体施术中有人命中、有人漏网未中招，须严格按各人独立状态分别演绎，严禁混淆受术对象。'),
+        '4. 主从归属与世界观介质：操控方、受术方、当前世界观及催眠载体一律以【实时状态快照 {{getvar::hypno_state}}】为唯一权威依据；若处于古代/西幻等非现代世界观，严禁出现手机、屏幕、APP 等出戏词。\n' +
+        '5. 剧情引入与待命防抢跑：若快照标注「📖 剧情引入前戏」或「待命（尚未施术）」，严禁抢跑催眠、严禁无端触发抓包或颠倒道具持有者，须配合描写自然获得与试探过程。\n' +
+        '6. 多人分槽与群体判定：若快照按人名分列各自术式，或标注群体施术中有人命中、有人漏网未中招，须严格按各人独立状态分别演绎，严禁混淆受术对象。'),
       mk(9102, 'HYPNO·尺度与内容边界', 2, 101,
         '【HYPNO·LINK 内容尺度总纲】\n' + tierPolicy + '\n始终贴合剧情氛围，严禁在正文里播报成功率百分比或骰点数字。'),
       mk(9103, 'HYPNO·术式效果与意识层次', 2, 102,
@@ -2309,11 +2754,11 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         '· 认知覆写：真心认同扭曲设定，若试图深究违和处会短暂思维阻滞并自动合理化；\n' +
         '· 感知盲区：完全意识不到施术者存在或贴身交互本身，自以为独自维持寻常状态。'),
       mk(9104, 'HYPNO·失败后果四分支演绎', 1, 103,
-        '【施术失败时的四类剧情张力】\n' +
-        '· 察觉异样：突然晃神发懵、心悸发软，觉得自己不太对劲但没联想到催眠；\n' +
-        '· 不知施术人：惊醒识破遭到催眠干涉、四处戒备，但完全不知道施术者就是面前的玩家；\n' +
-        '· 当场抓包是你：眼尖看到亮着粉白圆环的手机或动作，当场识破你在尝试催眠并强烈反击/质问；\n' +
-        '· 反噬/将计就计：波纹畸变半失效，或看穿后故意假装中招等你凑近再反杀。'),
+        '【施术失败时的四类剧情张力（主从与介质均以实时快照为准）】\n' +
+        '· 察觉异样：受术方突然晃神发懵、心悸发软，觉得状态不对劲但尚未联想到催眠；\n' +
+        '· 不知施术人：受术方惊醒识破遭到催眠干涉、四处戒备，但完全不知道施术者是谁；\n' +
+        '· 当场抓包暴露：受术方敏锐察觉施术方暗中动用的催眠介质或古怪举动，当场识破意图并强烈质问或反制；\n' +
+        '· 反噬/将计就计：介质波动畸变半失效，或看穿后故意假装中招待对方凑近再反杀。'),
       mk(9105, 'HYPNO·隐秘心声提取格式', 1, 104,
         '【心声格式】若快照开启心声提取，请在回复最末行附带：<HYPNO>心声=角色此刻最隐秘的一句内心独白</HYPNO>，勿在正文中解释此标签。'),
       mk(9106, 'HYPNO·变量实时状态读取', 0, 105,
@@ -2571,6 +3016,19 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
 
     var isUser = S.target === 'user';
     var isFailFlash = !S.casting && curSlot.lastOutcome && !curSlot.lastOutcome.ok && S.castBurst > 0.1;
+    var o = ringOrigin(cvEl, w, h);
+
+    if (S.skin && S.skin !== 'modern') {
+      var skinSt = {
+        cx: o.cx, cy: o.cy, phase: ringPhase, dt: dt, ts: ts || 0,
+        useFull: useFull, isUser: isUser, frozen: !!(curSlot.frozen && !S.casting),
+        casting: !!S.casting, castProgress: S.castProgress, castBurst: S.castBurst,
+        isFail: isFailFlash, isPartial: !!(curSlot.lastOutcome && curSlot.lastOutcome.partial),
+        isSuccess: !!(curSlot.activeEffects.length > 0 || (curSlot.lastOutcome && curSlot.lastOutcome.ok && curSlot.lastOutcome.spellId !== 'wake'))
+      };
+      if (SKIN_MGR.draw(ctx, w, h, skinSt)) return;
+    }
+
     var band = useFull ? 19 : 14;
     var pair = band * 2;
     var pinkCol = isFailFlash ? '#f43f5e' : (curSlot.frozen && !S.casting ? '#7ecdf8' : (isUser ? '#e64676' : '#ff83bc'));
@@ -2579,7 +3037,6 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     ctx.fillStyle = lightCol;
     ctx.fillRect(0, 0, w, h);
 
-    var o = ringOrigin(cvEl, w, h);
     var maxR = Math.hypot(Math.max(o.cx, w - o.cx), Math.max(o.cy, h - o.cy)) + pair * 2;
     var off = ringPhase * pair;
 
@@ -2614,6 +3071,12 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         : (curSlot.activeEffects.length > 0 || (curSlot.lastOutcome && curSlot.lastOutcome.ok && curSlot.lastOutcome.spellId !== 'wake') ? 'success' : 'idle'));
     var pink = mode === 'fail' ? '#df385a' : (curSlot.frozen && !S.casting ? '#3b9bd9' : (S.target === 'user' ? '#d42e60' : '#e5488f'));
     var soft = mode === 'fail' ? '#ffe0e7' : (curSlot.frozen && !S.casting ? '#d9f2ff' : '#ffcce5');
+
+    var customSvg = SKIN_MGR.medallion(mode, { accent: pink, frozen: !!(curSlot.frozen && !S.casting), isUser: S.target === 'user' });
+    if (customSvg) {
+      box.innerHTML = customSvg;
+      return;
+    }
 
     if (S.iconStyle === 'heart') {
       box.innerHTML =
@@ -3418,13 +3881,18 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     if (job.mode === 'arm') {
       S.armed = true;
       S.armedOutcome = out;
+      S.introPending = false;
+      var draftText = buildCastInputDraft(out);
       syncVars(true, out, false).then(function () {
         CHAT_FX.showPending({ phase: out.ok ? 'success' : 'fail', outcome: out, armed: true, burst: true });
+        var filled = fillTavernInput(draftText);
         saveAll();
         renderAll();
+        toast(filled ? '已填入酒馆输入框（未自动发送，可编辑后再发）' : '已生成可编辑草稿并填入下方指令框');
       });
       return;
     }
+    S.introPending = false;
 
     // 立即传入正文并生成回复
     S.generating = true;
@@ -3478,15 +3946,17 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
   }
 
   function unarmNext() {
-    if (!S.armed) return;
+    if (!S.armed && !S.introPending) return;
     S.armed = false;
     S.armedOutcome = null;
+    S.introPending = false;
+    S.introNote = '';
     if (BRIDGE.isTavern) BRIDGE.call('uninjectPrompts', [INJECT_ID]);
     CHAT_FX.clearPending();
     syncVars(false);
     saveAll();
     renderAll();
-    toast('已撤回挂载');
+    toast('已撤回挂载与引入状态');
   }
 
   /* ---------- 酒馆消息完成监听（处理挂载项落位 + 剥离心声标签 + 挂载正文横幅） ---------- */
@@ -3497,6 +3967,8 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     var hadArmed = S.armed;
     S.armed = false;
     S.armedOutcome = null;
+    S.introPending = false;
+    S.introNote = '';
     S.generating = false;
 
     BRIDGE.call('getLastMessageId').then(function (lid) {
@@ -3618,12 +4090,16 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       } else {
         $('#subject-label').textContent = curTgt.name + (members.length > 1 ? ('（共 ' + members.length + ' 人）') : '');
       }
-      var bAdd = $('#btn-add-target'), bGrp = $('#btn-toggle-group');
+      var bAdd = $('#btn-add-target'), bGrp = $('#btn-toggle-group'), bWld = $('#btn-world-jump');
       if (bAdd) { bAdd.hidden = isUser; bAdd.disabled = S.casting; }
       if (bGrp) {
         bGrp.hidden = isUser;
         bGrp.disabled = S.casting;
         bGrp.classList.toggle('on', curTgt.isGroup);
+      }
+      if (bWld) {
+        var wi = activeWorldInfo();
+        bWld.textContent = wi.ico + ' ' + wi.short;
       }
     }
 
@@ -3899,11 +4375,18 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     /* 底部草稿盒与按钮 */
     var lbl = spellItemTitle(S.spell);
     var dBox = $('#draft-box'), dTxt = $('#draft-txt'), unBtn = $('#btn-unarm');
-    if (S.armed && S.armedOutcome) {
+    var introBtn = $('#btn-intro-open');
+    if (introBtn) introBtn.classList.toggle('on', !!S.introPending);
+    if (S.introPending) {
+      var wCur = activeWorldInfo();
+      dBox.className = 'draft-box armed';
+      dTxt.innerHTML = '📖 剧情引入挂起（暂不催眠）：<b>' + escHtml(wCur.medium) + '</b> · 请在酒馆输入框编辑发送';
+      unBtn.hidden = false;
+    } else if (S.armed && S.armedOutcome) {
       var ao = S.armedOutcome;
       var aoWho = (multi && ao.targetName) ? ('[' + ao.targetName + '] ') : '';
       dBox.className = 'draft-box ' + (ao.ok && !ao.partial ? 'armed' : 'armed-fail');
-      dTxt.innerHTML = '已挂载下轮：<b>' + escHtml(aoWho + (ao.partial ? ('⚡ 部分命中·') : (ao.ok ? '✓ 成功·' : ('✕ 失败·' + ao.failName + '·'))) + ao.label) + '</b>';
+      dTxt.innerHTML = '已填输入框并挂载：<b>' + escHtml(aoWho + (ao.partial ? ('⚡ 部分命中·') : (ao.ok ? '✓ 成功·' : ('✕ 失败·' + ao.failName + '·'))) + ao.label) + '</b>';
       unBtn.hidden = false;
     } else {
       var draftWho = multi ? ('对 ' + (curTgt.isGroup ? '🌐 在场全员' : curTgt.name) + ' · ') : '';
@@ -3934,8 +4417,8 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     bMain.textContent = S.casting
       ? ('◎ 施术判定中… ' + S.castRemainSec.toFixed(1) + 's')
       : (isUser ? '✦ 让 TA 发动催眠（5秒判定）' : '✦ 发动催眠（5秒直出结果）');
-    bSub.textContent = S.armed ? '✓ 已挂载（重掷）' : '↓ 施术后挂下轮';
-    bSub.classList.toggle('armed', S.armed);
+    bSub.textContent = S.armed && !S.introPending ? '✓ 已填框（重掷）' : '✎ 施术后填输入框';
+    bSub.classList.toggle('armed', S.armed && !S.introPending);
   }
 
   function renderImprintTab() {
@@ -4078,6 +4561,92 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         note.textContent = '尚未向当前角色卡写入世界书；首次点「发动催眠」时会自动弹窗确认。';
       }
     }
+    /* 世界观介质 & 扩展皮肤包按需管理 */
+    var wChips = $('#world-chips');
+    if (wChips) {
+      wChips.innerHTML = WORLDS.map(function (w) {
+        return '<button type="button" class="chip' + (S.worldId === w.id ? ' on' : '') + '" data-wid="' + w.id + '">' + w.ico + ' ' + escHtml(w.name) + '</button>';
+      }).join('');
+      $$('#world-chips .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var wid = b.getAttribute('data-wid');
+          S.worldId = wid;
+          var wObj = getWorld(wid);
+          if (S.skinFollowWorld && wObj && wObj.recSkin) {
+            if (SKIN_MGR.isInstalled(wObj.recSkin)) {
+              S.skin = wObj.recSkin;
+              SKIN_MGR.applyActive();
+            } else {
+              toast('已切至「' + wObj.name + '」介质（可在下方按需下载配套皮肤）');
+            }
+          }
+          HAP.tap(10);
+          saveAll(); renderAll(); syncVars(S.armed);
+        });
+      });
+    }
+    var wCust = $('#world-custom-row');
+    if (wCust) {
+      wCust.hidden = S.worldId !== 'custom';
+      var icw = $('#inp-custom-world'), icm = $('#inp-custom-medium');
+      if (icw && icw.value !== (S.customWorld || '')) icw.value = S.customWorld || '';
+      if (icm && icm.value !== (S.customMedium || '')) icm.value = S.customMedium || '';
+    }
+    var wInfo = activeWorldInfo();
+    var wDesc = $('#world-medium-desc');
+    if (wDesc) {
+      wDesc.innerHTML = '<b>当前介质 · ' + escHtml(wInfo.medium) + '：</b>' + escHtml(wInfo.rule) + '（仅占 ' + wInfo.rule.length + ' 字）';
+    }
+    var swSf = $('#sw-skin-follow');
+    if (swSf) swSf.classList.toggle('on', !!S.skinFollowWorld);
+    var stBadge = $('#skin-storage-badge');
+    if (stBadge) stBadge.textContent = '本地占用 ' + SKIN_MGR.formatKb(SKIN_MGR.totalBytes());
+    var skList = $('#skin-pack-list');
+    if (skList) {
+      skList.innerHTML = SKIN_CATALOG.map(function (c) {
+        var inst = SKIN_MGR.isInstalled(c.id);
+        var act = (S.skin || 'modern') === c.id;
+        var busy = SKIN_MGR.isBusy(c.id);
+        var szTxt = c.builtin ? '内置核心 · 0 KB' : (inst ? ('已下载 · ' + SKIN_MGR.formatKb(SKIN_MGR.packBytes(c.id))) : ('未下载 · 约 ' + c.estKb + ' KB'));
+        var swHtml = '<div class="skin-swatches">' + c.swatches.map(function (col) { return '<i style="background:' + col + '"></i>'; }).join('') + '</div>';
+        var actsHtml = '';
+        if (act) {
+          actsHtml += '<span class="skin-btn ok">✓ 使用中</span>';
+        } else if (inst) {
+          actsHtml += '<button type="button" class="skin-btn primary" data-skin-use="' + c.id + '">启用</button>';
+        } else {
+          actsHtml += '<button type="button" class="skin-btn primary" data-skin-dl="' + c.id + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '下载中…' : '⬇ 下载启用') + '</button>';
+        }
+        if (!c.builtin && inst) {
+          actsHtml += '<button type="button" class="skin-btn del" data-skin-del="' + c.id + '" title="卸载并释放空间">卸载</button>';
+        }
+        return '<div class="skin-card' + (act ? ' active' : '') + '">' +
+          swHtml +
+          '<div class="skin-meta"><b>' + escHtml(c.name) + '</b><small>' + escHtml(szTxt + ' ｜ ' + c.desc) + '</small></div>' +
+          '<div class="skin-acts">' + actsHtml + '</div>' +
+        '</div>';
+      }).join('');
+      $$('#skin-pack-list [data-skin-use]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.skin = b.getAttribute('data-skin-use');
+          SKIN_MGR.applyActive();
+          HAP.tap(10);
+          saveAll(); renderAll();
+          toast('已切换主题皮肤');
+        });
+      });
+      $$('#skin-pack-list [data-skin-dl]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          SKIN_MGR.downloadAndEnable(b.getAttribute('data-skin-dl'));
+        });
+      });
+      $$('#skin-pack-list [data-skin-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          SKIN_MGR.uninstall(b.getAttribute('data-skin-del'));
+        });
+      });
+    }
+
     $('#cfg-tier-badge').textContent = contentTierLabel();
     $('#sw-nsfw').classList.toggle('on', S.nsfw);
     $('#sw-heavy').classList.toggle('on', S.heavy);
@@ -4205,6 +4774,8 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         chatFx: S.chatFx, chatFxStyle: S.chatFxStyle, flow: S.flow, iconStyle: S.iconStyle,
         wakeSure: S.wakeSure, hijackFx: S.hijackFx, antiOocGuard: S.antiOocGuard,
         extractHeart: S.extractHeart, sendMode: S.sendMode, inject: S.inject,
+        worldId: S.worldId, customWorld: S.customWorld, customMedium: S.customMedium,
+        skin: S.skin, skinFollowWorld: S.skinFollowWorld,
         audio: S.audio, vol: S.vol, hap: S.hap, ballSize: S.ballSize
       }));
       localStorage.setItem(STORAGE_LOCAL, JSON.stringify({
@@ -4223,7 +4794,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     try {
       var pref = JSON.parse(localStorage.getItem(STORAGE_PREF) || 'null');
       if (pref && typeof pref === 'object') {
-        ['nsfw', 'explicit', 'body', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
+        ['nsfw', 'explicit', 'body', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'worldId', 'customWorld', 'customMedium', 'skin', 'skinFollowWorld', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
           if (pref[k] !== undefined) S[k] = pref[k];
         });
         /* 从旧版迁移到分项扩展抽屉时默认关闭，确保首次展开可见注意说明 */
@@ -4432,6 +5003,77 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     $('#btn-arm-next').addEventListener('click', function () { startCastRitual('arm'); });
     $('#btn-unarm').addEventListener('click', function () { unarmNext(); });
     $('#quick-say').addEventListener('keydown', function (e) { if (e.key === 'Enter') startCastRitual('now'); });
+
+    /* 剧情引入（暂不催眠）弹窗交互 */
+    var selectedIntroPreset = 'drop';
+    function renderIntroModal() {
+      var w = activeWorldInfo();
+      var presets = getIntroPresets();
+      var holderTxt = S.target === 'user' ? ('TA（' + roleName() + '）') : '玩家（你）';
+      $('#intro-holder-lbl').textContent = holderTxt;
+      $('#intro-medium-lbl').textContent = w.medium;
+      $('#intro-presets').innerHTML = presets.map(function (p) {
+        return '<button type="button" class="intro-preset' + (selectedIntroPreset === p.id ? ' on' : '') + '" data-ip="' + p.id + '">' +
+          '<b>' + escHtml(p.title) + '</b><small>' + escHtml(p.sub) + '</small></button>';
+      }).join('');
+      $$('#intro-presets .intro-preset').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selectedIntroPreset = b.getAttribute('data-ip');
+          var hit = presets.filter(function (x) { return x.id === selectedIntroPreset; })[0];
+          if (hit) $('#intro-draft-inp').value = hit.text;
+          renderIntroModal();
+        });
+      });
+      var curP = presets.filter(function (x) { return x.id === selectedIntroPreset; })[0] || presets[0];
+      if (!$('#intro-draft-inp').value.trim() && curP) $('#intro-draft-inp').value = curP.text;
+    }
+    $('#btn-intro-open').addEventListener('click', function () {
+      $('#intro-draft-inp').value = '';
+      renderIntroModal();
+      $('#intro-modal-mask').hidden = false;
+    });
+    $('#btn-intro-flip').addEventListener('click', function () {
+      S.target = S.target === 'user' ? 'char' : 'user';
+      if (S.target !== 'user') resetHijackState();
+      $('#intro-draft-inp').value = '';
+      saveAll(); renderAll(); renderIntroModal();
+    });
+    $('#intro-modal-ok').addEventListener('click', function () {
+      var txt = $('#intro-draft-inp').value.trim();
+      if (!txt) { toast('请先选一个引入模板或填写引入剧情'); return; }
+      S.introPending = true;
+      S.introNote = txt;
+      S.armed = true;
+      S.armedOutcome = null;
+      $('#intro-modal-mask').hidden = true;
+      syncVars(true, null, false).then(function () {
+        var filled = fillTavernInput(txt);
+        saveAll(); renderAll();
+        toast(filled ? '已填入酒馆输入框并挂起「剧情引入」（暂不催眠，请编辑后自行发送）' : '已挂起「剧情引入」防抢跑状态并写入草稿框');
+      });
+    });
+    $('#intro-modal-cancel').addEventListener('click', function () { $('#intro-modal-mask').hidden = true; });
+    $('#intro-modal-mask').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
+    $('#btn-world-jump').addEventListener('click', function (e) {
+      e.stopPropagation();
+      S.tab = 'config';
+      S.pure = false;
+      renderAll();
+      setTimeout(function () {
+        try { var wp = $('#world-skin-panel'); if (wp && wp.scrollIntoView) wp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      }, 40);
+    });
+    $('#sw-skin-follow').addEventListener('click', function () {
+      S.skinFollowWorld = !S.skinFollowWorld;
+      saveAll(); renderConfigMeta();
+    });
+    $('#inp-custom-world').addEventListener('change', function () {
+      S.customWorld = this.value.trim(); saveAll(); renderAll(); syncVars(S.armed);
+    });
+    $('#inp-custom-medium').addEventListener('change', function () {
+      S.customMedium = this.value.trim(); saveAll(); renderAll(); syncVars(S.armed);
+    });
 
     $('#btn-resist').addEventListener('click', function () {
       if (S.target === 'user' && S.hijackFx && S.activeEffects.length > 0) {
@@ -4699,6 +5341,12 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     getSelectedTargetInfo: getSelectedTargetInfo,
     isMultiMode: isMultiMode,
     clearAllTargetSlots: clearAllTargetSlots,
+    worlds: WORLDS,
+    skinCatalog: SKIN_CATALOG,
+    skinMgr: SKIN_MGR,
+    activeWorldInfo: activeWorldInfo,
+    fillTavernInput: fillTavernInput,
+    buildCastInputDraft: buildCastInputDraft,
     logText: function () { return LOGS.join('\n'); },
     disposeInner: function () {
       cancelCasting(true);
@@ -4712,6 +5360,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
   /* ---------- 启动（保留 readyState 契约锚点兼容 LINK·OS） ---------- */
   function boot() {
     loadAll();
+    SKIN_MGR.applyActive();
     var fitSaved = null;
     try { fitSaved = localStorage.getItem(FIT_KEY); } catch (e) {}
     var useFit = fitSaved === null ? (window.innerWidth < 860) : (fitSaved === '1');

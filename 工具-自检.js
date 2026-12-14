@@ -62,9 +62,10 @@ function mkEl() {
     getBoundingClientRect() { return { width: 380, height: 220, left: 0, top: 0 }; },
     getContext() {
       return {
-        setTransform() {}, clearRect() {}, fillRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
-        arc() {}, stroke() {}, fill() {}, closePath() {}, save() {}, restore() {}, translate() {},
-        rotate() {}, setLineDash() {},
+        setTransform() {}, clearRect() {}, fillRect() {}, strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
+        arc() {}, ellipse() {}, quadraticCurveTo() {}, bezierCurveTo() {}, rect() {}, clip() {},
+        stroke() {}, fill() {}, fillText() {}, strokeText() {}, measureText() { return { width: 10 }; },
+        closePath() {}, save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, setLineDash() {},
         createRadialGradient() { return { addColorStop() {} }; },
         createLinearGradient() { return { addColorStop() {} }; }
       };
@@ -87,7 +88,7 @@ const sandbox = {
     addEventListener() {}, execCommand() { return true; }
   },
   navigator: { vibrate() {} },
-  localStorage: { _m: {}, getItem(k) { return this._m[k] || null; }, setItem(k, v) { this._m[k] = String(v); } },
+  localStorage: { _m: {}, getItem(k) { return this._m[k] || null; }, setItem(k, v) { this._m[k] = String(v); }, removeItem(k) { delete this._m[k]; } },
   performance: { now: () => Date.now() },
   requestAnimationFrame: () => 0,
   cancelAnimationFrame() {},
@@ -229,8 +230,8 @@ if (html.includes('全性向')) {
 if (!html.includes('id="full-cv"') || !html.includes('id="mini-cv"') || !html.includes('id="core-medallion"') || !html.includes('id="hero-prog"')) {
   throw new Error('index.html 缺少双画布或 5 秒读条视觉节点');
 }
-for (const nid of ['ignore-subbar', 'layer-box', 'scene-templates', 'sw-hijack', 'sw-antiooc', 'heavy-drawer', 'heavy-opts-list', 'heavy-modal-mask', 'heavy-modal-ok', 'heavy-modal-cancel', 'subject-deck', 'btn-add-target', 'btn-toggle-group', 'target-chips-row', 'group-roll-bar', 'other-active-bar', 'btn-clear-all-targets', 'btn-rescue-target']) {
-  if (!html.includes('id="' + nid + '"')) throw new Error('index.html 缺少 v0.6.x/v0.7.x 新增节点: #' + nid);
+for (const nid of ['ignore-subbar', 'layer-box', 'scene-templates', 'sw-hijack', 'sw-antiooc', 'heavy-drawer', 'heavy-opts-list', 'heavy-modal-mask', 'heavy-modal-ok', 'heavy-modal-cancel', 'subject-deck', 'btn-add-target', 'btn-toggle-group', 'target-chips-row', 'group-roll-bar', 'other-active-bar', 'btn-clear-all-targets', 'btn-rescue-target', 'skin-pack-style', 'btn-world-jump', 'world-skin-panel', 'world-chips', 'skin-pack-list', 'btn-intro-open', 'intro-modal-mask', 'intro-draft-inp']) {
+  if (!html.includes('id="' + nid + '"')) throw new Error('index.html 缺少 v0.6.x~v0.8.x 新增节点: #' + nid);
 }
 const secConsole = html.slice(html.indexOf('id="v-console"'), html.indexOf('id="v-imprint"'));
 const secConfig = html.slice(html.indexOf('id="v-config"'), html.indexOf('<footer class="dock">'));
@@ -449,7 +450,68 @@ api.removeTarget(add2.id);
 api.selectTarget('primary');
 if (api.isMultiMode()) throw new Error('移除额外目标后未能恢复极简单人模式');
 
-console.log('[OK] 5/6 8 术式、意识层次、定向解除遮蔽、反抗劫持、导演模板、防出戏开关、轻量多人分槽与群体漏网判定断言全部通过');
+// 校验 v0.8.0 新增：省 Token 动态世界观介质、防主从冲突世界书、剧情引入防抢跑、输入框回填与三套按需皮肤包
+const wbCheck = api.wbEntriesForTavern();
+const wbChars = wbCheck.reduce((a, b) => a + b.content.length, 0);
+if (wbChars > 2400) throw new Error('世界书总字数超标（应严控节省 Token <= 2400 字），实际: ' + wbChars);
+const wbJoined = wbCheck.map(e => e.content).join('\n');
+if (!wbJoined.includes('剧情引入前戏') || !wbJoined.includes('严禁出现手机、屏幕、APP')) {
+  throw new Error('世界书缺少 v0.8.0 动态世界观或剧情引入防抢跑守则');
+}
+api.state.worldId = 'ancient';
+api.state.target = 'char';
+api.state.failMode = 'caught';
+api.state.successRate = 0;
+const ancFail = api.rollCastResult('obey', '', 90);
+if (ancFail.failPrompt.includes('手机') || !ancFail.failPrompt.includes('青玉铜镜')) {
+  throw new Error('古代世界观失败抓包提示仍泄漏现代手机词或未替换古镜介质');
+}
+api.state.target = 'user';
+api.state.introPending = true;
+api.state.introNote = '睡前从衣袖滑落蚀心青玉古镜';
+const introSnap = api.stateText(false);
+if (!introSnap.includes('📖 剧情引入前戏') || !introSnap.includes('归属于【林晚】') || !introSnap.includes('严禁提前发动催眠')) {
+  throw new Error('剧情引入防抢跑快照或 TA 持有者归属裁决异常');
+}
+api.state.introPending = false;
+api.state.introNote = '';
+const draftStr = api.buildCastInputDraft(ancFail);
+if (!draftStr.includes('蚀心青玉古镜')) throw new Error('填入酒馆输入框草稿未同步当前世界观介质');
+api.state.worldId = 'modern';
+api.state.target = 'char';
+
+// 校验 themes/ 下三套按需扩展皮肤包（JSON / CSS作用域 / ES5 Canvas / 4态SVG / 体积 / 卸载释放空间）
+for (const sid of ['ancient', 'fantasy', 'cyber']) {
+  const spath = path.join(DIR, 'themes', 'theme-' + sid + '.json');
+  if (!fs.existsSync(spath)) throw new Error('缺少扩展皮肤包: ' + spath);
+  const raw = fs.readFileSync(spath, 'utf8');
+  for (const bad of FORBIDDEN_TRACES) {
+    if (raw.includes(bad)) throw new Error('皮肤包包含禁忌词(' + sid + '): ' + bad);
+  }
+  const pack = JSON.parse(raw);
+  if (pack.id !== sid || !pack.css || !pack.css.includes('#shell[data-skin="' + sid + '"]') || !pack.canvasScript) {
+    throw new Error('皮肤包结构或作用域校验失败: ' + sid);
+  }
+  for (const stKey of ['idle', 'casting', 'success', 'fail']) {
+    if (!pack.medallionSvg || !pack.medallionSvg[stKey] || !pack.medallionSvg[stKey].includes('<svg')) {
+      throw new Error('皮肤包缺少四态矢量徽章(' + sid + '.' + stKey + ')');
+    }
+  }
+  const fn = new Function('ctx', 'w', 'h', 'st', pack.canvasScript);
+  fn(mkEl().getContext(), 360, 180, {
+    cx: 100, cy: 90, phase: 0.3, dt: 0.016, ts: 1200, useFull: false,
+    isUser: false, frozen: false, casting: true, castProgress: 0.5, castBurst: 0.4,
+    isFail: false, isPartial: false, isSuccess: false
+  });
+  api.skinMgr.installPackObject(pack);
+  if (!api.skinMgr.isInstalled(sid) || api.skinMgr.packBytes(sid) <= 0) {
+    throw new Error('皮肤包写入 localStorage 或体积统计失败: ' + sid);
+  }
+  api.skinMgr.uninstall(sid);
+  if (api.skinMgr.isInstalled(sid)) throw new Error('皮肤包卸载未能释放本地空间: ' + sid);
+}
+
+console.log('[OK] 5/6 8 术式、意识层次、多人分槽、动态世界观、剧情引入、输入框草稿与 3 套扩展皮肤包断言全部通过');
 
 // 6. 校验热更新分发三件套（version.txt + dist/HYPNO-LINK-<ver>.js + selfUpdate 引擎）与开源许可文件
 const verTxt = fs.readFileSync(path.join(DIR, 'version.txt'), 'utf8').trim();

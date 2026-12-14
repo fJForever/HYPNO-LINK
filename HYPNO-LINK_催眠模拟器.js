@@ -1,5 +1,5 @@
 /* ============================================================
- * HYPNO·LINK 催眠操控仪 v0.7.0 · 酒馆助手脚本（支持自动热更新）
+ * HYPNO·LINK 催眠操控仪 v0.8.0 · 酒馆助手脚本（支持自动热更新）
  * 仓库：https://github.com/fJForever/HYPNO-LINK
  * 许可：Copyright (c) 2026 fJForever（可读可学可自用，禁止商用与二改发布，详见 LICENSE）
  * 由 index.html 自动构建，请勿手改；修改源码后运行：node 工具-构建脚本版.js
@@ -7,7 +7,7 @@
 function HYPNOLINK_BOOT() {
   "use strict";
   (function () {
-    var VERSION = "0.7.0";
+    var VERSION = "0.8.0";
     var UPD_POINTERS = [
       "https://fastly.jsdelivr.net/gh/fJForever/HYPNO-LINK@main/version.txt",
       "https://cdn.jsdelivr.net/gh/fJForever/HYPNO-LINK@main/version.txt",
@@ -157,7 +157,7 @@ function HYPNOLINK_BOOT() {
   var prevInst = null;
   try { prevInst = WIN.__HYPNOLINK__ || window.__HYPNOLINK__ || null; } catch (e) { prevInst = window.__HYPNOLINK__ || null; }
   if (prevInst) {
-    if (prevInst.frameWin === window && prevInst.version === "0.7.0" && prevInst.host && prevInst.host.isConnected) {
+    if (prevInst.frameWin === window && prevInst.version === "0.8.0" && prevInst.host && prevInst.host.isConnected) {
       prevInst.toggle(); return;
     }
     try { if (prevInst.stop) prevInst.stop(); } catch (e) {}
@@ -175,8 +175,8 @@ function HYPNOLINK_BOOT() {
   function BYID(id) { try { return DOC.getElementById(id) || document.getElementById(id); } catch (e) { return document.getElementById(id); } }
   var NAV = WIN.navigator || navigator;
   var HL_S = null;
-  var CSS = ":host{\n  position:fixed;inset:0;z-index:2147483001;display:block;color-scheme:light;\n  --bg:#fff5fa;--pink:#ff83bc;--pink-deep:#e5488f;--pink-soft:#ffe6f2;\n  --pink-a12:rgba(255,131,188,.12);--pink-a22:rgba(255,131,188,.22);--pink-a38:rgba(255,131,188,.38);--pink-a60:rgba(255,131,188,.60);\n  --card:rgba(255,255,255,.88);--card-2:rgba(255,244,250,.94);\n  --line:rgba(229,72,143,.22);--line-2:rgba(229,72,143,.42);\n  --acc:#a84ee0;--acc-a14:rgba(168,78,224,.14);--acc-a38:rgba(168,78,224,.38);\n  --danger:#df385a;--danger-a14:rgba(223,56,90,.14);--ok:#1fa66f;\n  --ink:#341526;--dim:#7c4a64;--dim-2:#a2748c;\n  --r:16px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);\n  --font:\"PingFang SC\",\"HarmonyOS Sans SC\",\"Hiragino Sans GB\",\"Source Han Sans SC\",\"Microsoft YaHei\",system-ui,-apple-system,sans-serif;\n}\n#btn-close{display:none}\n\n/* ============================================================\n   HYPNO·LINK 催眠操控台 v0.6.3（单次 5 秒施术判定 · 意识层次 · 极限支配分项扩展）\n   单文件前端卡，零构建、零依赖、零位图。运行环境：浏览器预览 / 酒馆助手 iframe\n\n   核心逻辑：\n     · 选定催眠术式（8 种独立效果 + 定向解除遮蔽）、受术意识层次与可调成功率（0%~100%）\n     · 点击发动后，面板回显屏与酒馆正文同步播放 5.0 秒「启动中…」同心环读条动效\n     · 5 秒结束掷骰判定：\n         - 成功：该催眠术式立刻彻底生效，直接写入已生效槽位并传入正文演绎\n         - 失败：触发对应失败分支（察觉异样 / 发现被催眠不知施术人 / 当场抓包是你 / 反噬走偏）\n   ============================================================ */\n:root{\n  --bg:#fff7fb;\n  --pink:#ff83bc;\n  --pink-deep:#e5488f;\n  --pink-soft:#ffe8f3;\n  --pink-a12:rgba(255,131,188,.12);\n  --pink-a22:rgba(255,131,188,.22);\n  --pink-a38:rgba(255,131,188,.38);\n  --card:rgba(255,255,255,.94);\n  --card-2:#fff3f9;\n  --line:rgba(229,72,143,.18);\n  --line-2:rgba(229,72,143,.36);\n  --acc:#9e42d9;\n  --acc-a14:rgba(158,66,217,.12);\n  --acc-a38:rgba(158,66,217,.36);\n  --danger:#df385a;\n  --danger-a14:rgba(223,56,90,.12);\n  --warn:#d97706;\n  --warn-bg:#fffbeb;\n  --ok:#1b9c68;\n  --ok-a14:rgba(27,156,104,.13);\n  --ink:#341526;\n  --dim:#794c63;\n  --dim-2:#a2768c;\n  --r:15px;\n  --safe-t:env(safe-area-inset-top,0px);\n  --safe-b:env(safe-area-inset-bottom,0px);\n  --font:\"PingFang SC\",\"HarmonyOS Sans SC\",\"Hiragino Sans GB\",\"Source Han Sans SC\",\"Microsoft YaHei\",system-ui,-apple-system,sans-serif;\n}\n\n/* 权力反转：TA 催眠你（魅红全屏沉浸态） */\n#shell.tgt-user{\n  --bg:#fff0f4;\n  --pink:#e64676;\n  --pink-deep:#b81f4d;\n  --pink-soft:#ffdde7;\n  --pink-a12:rgba(230,70,118,.12);\n  --pink-a22:rgba(230,70,118,.22);\n  --pink-a38:rgba(230,70,118,.38);\n  --card:rgba(255,255,255,.86);\n  --line:rgba(184,31,77,.24);\n  --line-2:rgba(184,31,77,.46);\n  --ink:#36101c;\n  --dim:#853b52;\n  --dim-2:#aa697d;\n}\n\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\nhtml,body{height:100%;margin:0}\nbody{\n  font-family:var(--font);color:var(--ink);background:#1b1118;\n  overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;\n}\nbutton,input,select,textarea{font-family:inherit;color:inherit}\nbutton{border:0;background:none;cursor:pointer}\n\n/* ---------- 外壳与分层画布 ---------- */\n#shell{\n  position:relative;width:100%;height:100vh;height:100dvh;min-height:0;\n  display:flex;flex-direction:column;overflow:hidden;\n  font-family:var(--font);color:var(--ink);\n  background:linear-gradient(180deg,#fffafd 0%,#fff2f8 58%,#ffeaf4 100%);\n}\n#full-cv{\n  position:absolute;inset:0;width:100%;height:100%;display:none;\n  z-index:0;pointer-events:none;\n}\n#shell.tgt-user #full-cv,\n#shell.pure-mode #full-cv{display:block}\n\n.phone-cam{\n  display:none;position:absolute;top:7px;left:50%;transform:translateX(-50%);\n  width:10px;height:10px;border-radius:50%;background:#1e1319;\n  box-shadow:0 0 0 2px rgba(255,255,255,.45);z-index:12;pointer-events:none;\n}\n@media (min-width:860px){\n  body{\n    display:grid;place-items:center;\n    background:radial-gradient(circle at 50% 18%,#3a1d31 0%,#140b12 72%);\n  }\n  #shell{\n    width:394px;height:min(836px,93vh);max-height:93vh;min-height:0;\n    border-radius:32px;border:5px solid #24141e;\n    box-shadow:0 34px 96px rgba(0,0,0,.68),0 0 0 1px rgba(255,168,210,.25);\n  }\n  #shell:not(.fit) .phone-cam{display:block}\n}\n#shell.fit{\n  width:100%;height:100vh;height:100dvh;max-height:none;min-height:0;\n  border-radius:0;border:0;box-shadow:none;\n}\n\n/* ---------- 顶栏 ---------- */\n.bar{\n  position:relative;z-index:6;flex:none;\n  display:flex;align-items:center;gap:6px;\n  padding:calc(var(--safe-t) + 17px) 12px 7px;\n  background:rgba(255,252,254,.86);border-bottom:1px solid var(--line);\n  backdrop-filter:blur(8px);\n}\n#shell.fit .bar{padding-top:calc(var(--safe-t) + 9px)}\n#shell.tgt-user .bar,#shell.pure-mode .bar{\n  background:linear-gradient(180deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.28) 90%,transparent 100%);\n  border-bottom-color:transparent;\n}\n.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}\n.logo{\n  width:27px;height:27px;flex:none;display:grid;place-items:center;\n  border-radius:50%;background:#fff;border:2px solid var(--pink-deep);\n  box-shadow:0 2px 6px rgba(229,72,143,.22);\n}\n.logo svg{width:21px;height:21px;display:block}\n.brand-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}\n.brand-txt b{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--ink);white-space:nowrap}\n.brand-txt b i{font-style:normal;color:var(--pink-deep)}\n.brand-txt small{font-size:9.5px;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.pill-stat{\n  font-size:10px;padding:3px 8px;border-radius:999px;white-space:nowrap;font-weight:800;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--dim);\n  display:inline-flex;align-items:center;gap:5px;\n}\n.pill-stat i{width:6px;height:6px;border-radius:50%;background:var(--dim-2);display:block}\n.pill-stat.casting{border-color:var(--pink-deep);color:var(--pink-deep);background:#fff0f7}\n.pill-stat.casting i{background:var(--pink-deep);box-shadow:0 0 8px var(--pink)}\n.pill-stat.live{border-color:var(--ok);color:var(--ok);background:#f2fdf8}\n.pill-stat.live i{background:var(--ok)}\n.pill-stat.fail{border-color:var(--danger);color:var(--danger);background:#fff1f3}\n.pill-stat.fail i{background:var(--danger)}\n.bar-btn{\n  width:28px;height:28px;border-radius:10px;flex:none;\n  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);\n  background:#fff;border:1.5px solid var(--line-2);transition:transform .14s,background .15s;\n}\n.bar-btn:hover{border-color:var(--pink-deep);background:var(--pink-soft)}\n.bar-btn:active{transform:scale(.92)}\n.bar-btn.on{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep)}\n\n/* ---------- 作用对象两段切换 ---------- */\n.tgtbar{\n  position:relative;z-index:5;flex:none;\n  margin:7px 12px 6px;padding:3px;border-radius:12px;\n  display:grid;grid-template-columns:repeat(2,1fr);gap:3px;\n  background:rgba(255,255,255,.88);border:1.5px solid var(--line-2);\n  backdrop-filter:blur(8px);\n}\n.tgtbar button{\n  padding:5.5px 4px;border-radius:9px;font-size:11px;font-weight:700;\n  color:var(--dim);transition:all .16s;white-space:nowrap;\n}\n.tgtbar button.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;\n  box-shadow:0 2px 8px var(--pink-a38);\n}\n\n/* ---------- 内容舞台 ---------- */\n.stage{\n  position:relative;z-index:2;flex:1 1 auto;min-height:0;\n  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;\n  padding:2px 12px 14px;scrollbar-width:none;\n}\n.stage::-webkit-scrollbar{display:none}\n.stage[hidden]{display:none}\n#shell.tgt-user #v-imprint,#shell.tgt-user #v-mind,#shell.tgt-user #v-config{\n  background:rgba(255,244,248,.82);backdrop-filter:blur(8px);padding-top:8px;\n}\n\n.subject-deck{margin-bottom:7px}\n.subject-strip{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;\n  padding:6px 9px;margin-bottom:7px;border-radius:11px;\n  background:var(--card);border:1.5px solid var(--line);font-size:11px;color:var(--dim);\n}\n.subject-deck .subject-strip{margin-bottom:0}\n.subject-strip[hidden]{display:none}\n.subject-strip b{color:var(--ink)}\n.subject-main-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.subject-acts{display:flex;align-items:center;gap:4px;flex:none}\n.subject-strip button{\n  font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px;white-space:nowrap;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n.subject-strip button.tbtn-group.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;\n  box-shadow:0 2px 7px var(--pink-a38);\n}\n.target-chips-row{\n  display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;padding:5px 7px;border-radius:10px;\n  background:rgba(255,255,255,.88);border:1px solid var(--line);\n}\n.target-chips-row[hidden]{display:none}\n.tchip{\n  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;\n  font-size:10.5px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--ink);\n  transition:all .15s;\n}\n.tchip.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;\n  box-shadow:0 2px 8px var(--pink-a38);\n}\n.tchip.is-group{border-style:dashed;border-color:var(--pink)}\n.tchip.is-group.on{border-style:solid}\n.tchip .tdot{width:6px;height:6px;border-radius:50%;flex:none;background:#d6b8c7}\n.tchip .tdot.live{background:#1b9c68}\n.tchip .tdot.ice{background:#3b9bd9}\n.tchip .tdot.fail{background:#df385a}\n.tchip.on .tdot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}\n.tchip .tcnt{font-size:9px;opacity:.85}\n.tchip .tchip-rm{\n  font-size:10px;line-height:1;padding:0 1px 0 2px;margin-left:1px;color:inherit;opacity:.7;\n}\n.tchip .tchip-rm:hover{opacity:1;color:var(--danger)}\n.tchip.on .tchip-rm:hover{color:#fff}\n.group-roll-bar{\n  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;\n  margin-top:5px;padding:5px 8px;border-radius:10px;\n  background:linear-gradient(135deg,#fff5fa,#fff);border:1px dashed var(--line-2);\n  font-size:10px;color:var(--dim);\n}\n.group-roll-bar[hidden]{display:none}\n.group-roll-bar .grb-lbl{font-weight:800;color:var(--pink-deep);white-space:nowrap}\n.group-roll-bar .chips{gap:4px}\n.group-roll-bar .chip{font-size:10px;padding:2.5px 7px}\n.group-roll-hint{width:100%;font-size:9.5px;color:var(--dim);line-height:1.35}\n\n/* ---------- 核心视窗：5 秒施术动画 + 结果反馈 ---------- */\n@keyframes heroShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}\n.hero-card{\n  position:relative;height:178px;border-radius:20px;overflow:hidden;\n  margin-bottom:8px;border:2px solid #341526;background:#fff;\n  box-shadow:0 8px 22px rgba(229,72,143,.18);\n  display:flex;align-items:center;justify-content:center;\n  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;\n  transition:box-shadow .25s,border-color .25s;\n}\n.hero-card.is-casting{\n  border-color:var(--pink-deep);\n  box-shadow:0 0 0 4px rgba(255,131,188,.5),0 10px 28px rgba(229,72,143,.34);\n}\n.hero-card.is-success{\n  border-color:#1b9c68;\n  box-shadow:0 0 0 4px rgba(27,156,104,.35),0 10px 28px rgba(27,156,104,.24);\n}\n.hero-card.is-partial{\n  border-color:#d97706;\n  box-shadow:0 0 0 4px rgba(245,158,11,.36),0 10px 28px rgba(229,72,143,.24);\n}\n.hero-card.is-fail{\n  border-color:var(--danger);\n  box-shadow:0 0 0 4px rgba(223,56,90,.42),0 10px 28px rgba(223,56,90,.28);\n  animation:heroShake .42s ease;\n}\n#mini-cv{\n  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;\n}\n#shell.tgt-user .hero-card,\n#shell.pure-mode .hero-card{\n  border-color:transparent;background:transparent;box-shadow:none;overflow:visible;\n}\n#shell.tgt-user #mini-cv,\n#shell.pure-mode #mini-cv{display:none}\n#shell.tgt-user .hero-card{height:224px}\n\n.hero-inner{\n  position:relative;z-index:2;width:100%;height:100%;padding:8px 10px;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;\n}\n.hero-badges{\n  position:absolute;top:7px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;gap:6px;\n}\n.hero-pill{\n  font-size:10px;font-weight:800;padding:2.5px 8px;border-radius:999px;\n  background:rgba(255,255,255,.94);border:1.5px solid var(--line-2);color:var(--ink);\n  box-shadow:0 2px 8px rgba(52,21,38,.12);\n}\n.hero-pill b{color:var(--pink-deep)}\n.hero-pill.frozen{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.hero-pill.ok{background:#ecfdf5;border-color:#1b9c68;color:#15784f}\n.hero-pill.fail{background:#fff1f3;border-color:var(--danger);color:var(--danger)}\n\n.hero-row{\n  display:flex;align-items:center;gap:14px;margin-top:8px;\n}\n#shell.tgt-user .hero-row,#shell.pure-mode .hero-row{\n  flex-direction:column;gap:8px;margin-top:4px;\n}\n\n.medallion-wrap{\n  position:relative;width:96px;height:96px;flex:none;display:grid;place-items:center;\n  transition:transform .16s cubic-bezier(.34,1.56,.64,1);\n}\n#shell.tgt-user .medallion-wrap,#shell.pure-mode .medallion-wrap{width:122px;height:122px}\n.medallion-wrap.pop{transform:scale(.90)}\n.medallion-ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;transform:rotate(-90deg)}\n.medallion-ring circle{fill:none;stroke-linecap:round}\n.medallion-ring .trk{stroke:rgba(255,255,255,.82);stroke-width:5.5}\n.medallion-ring .cast-arc{stroke:var(--pink-deep);stroke-width:6;transition:stroke .2s}\n.hero-card.is-success .medallion-ring .cast-arc{stroke:#1b9c68}\n.hero-card.is-fail .medallion-ring .cast-arc{stroke:var(--danger)}\n.core-medallion{\n  position:relative;width:88px;height:88px;border-radius:50%;\n  background:#fff;border:3px solid #341526;\n  box-shadow:0 6px 18px rgba(176,34,102,.28),inset 0 0 0 2.5px var(--pink-soft);\n  display:grid;place-items:center;overflow:hidden;\n}\n#shell.tgt-user .core-medallion,#shell.pure-mode .core-medallion{width:110px;height:110px;border-width:3.5px}\n.core-medallion svg{width:76px;height:76px;display:block}\n#shell.tgt-user .core-medallion svg,#shell.pure-mode .core-medallion svg{width:92px;height:92px}\n.pct-float{\n  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);\n  padding:1.5px 8px;border-radius:999px;font-size:11px;font-weight:800;\n  background:#341526;color:#fff;border:2px solid #fff;white-space:nowrap;font-variant-numeric:tabular-nums;\n}\n.pct-float span{color:#ff9ccc;margin-left:1px;font-size:9.5px}\n\n.hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:196px}\n#shell.tgt-user .hero-txt,#shell.pure-mode .hero-txt{align-items:center;text-align:center;max-width:280px}\n.comic-caption{\n  font-size:19px;font-weight:900;letter-spacing:.05em;color:#fff;line-height:1.18;\n  text-shadow:\n    -2px -2px 0 #341526, 2px -2px 0 #341526,\n    -2px  2px 0 #341526, 2px  2px 0 #341526,\n     0px -2px 0 #341526, 0px  2px 0 #341526,\n    -2px  0px 0 #341526, 2px  0px 0 #341526,\n     0px  4px 12px rgba(180,32,102,.42);\n}\n.comic-sub{\n  margin-top:5px;padding:2.5px 9px;border-radius:999px;font-size:10.5px;font-weight:700;\n  background:rgba(255,255,255,.94);color:var(--ink);border:1.5px solid var(--line-2);\n}\n\n/* 5 秒施术底部流光读条 */\n.hero-prog{\n  position:absolute;left:10px;right:10px;bottom:8px;z-index:3;\n  display:flex;align-items:center;gap:6px;\n}\n.hero-prog[hidden]{display:none}\n.hero-prog-track{\n  flex:1;height:8px;border-radius:999px;background:rgba(52,21,38,.18);\n  border:1.5px solid rgba(255,255,255,.9);overflow:hidden;\n}\n.hero-prog-fill{\n  height:100%;width:0%;border-radius:999px;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#e5488f 7px 14px);\n  background-size:28px 28px;animation:hlfxStripe .7s linear infinite;\n}\n.hero-prog-btn{\n  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--pink-deep);white-space:nowrap;\n}\n\n/* 纯屏放映沉浸态 */\n#shell.pure-mode .tgtbar,\n#shell.pure-mode .console-controls,\n#shell.pure-mode .subject-deck,\n#shell.pure-mode .subject-strip{display:none !important}\n#shell.pure-mode #v-console{display:flex;flex-direction:column;justify-content:center}\n#shell.pure-mode .hero-card{height:360px;margin-bottom:0}\n#shell.pure-mode .medallion-wrap{transform:scale(1.16)}\n#shell.pure-mode .comic-caption{font-size:27px;margin-top:14px}\n\n/* ---------- 已生效催眠槽位 & 失败警报条 ---------- */\n.active-strip{\n  padding:7px 9px;border-radius:12px;margin-bottom:8px;\n  background:rgba(255,255,255,.94);border:1.5px solid var(--line);\n}\n.active-strip[hidden]{display:none}\n.active-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px}\n.active-hd-acts{display:flex;align-items:center;gap:4px;flex:none}\n.active-hd button{font-size:10px;font-weight:800;color:var(--danger);padding:1px 6px;border-radius:6px;background:var(--danger-a14)}\n.active-hd button[hidden]{display:none}\n.effect-pills{display:flex;flex-wrap:wrap;gap:5px}\n.effect-pills:empty{display:none}\n.other-active-bar{\n  margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);\n  display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px;color:var(--dim);\n}\n.other-active-bar.solo{margin-top:0;padding-top:0;border-top:0}\n.other-active-bar[hidden]{display:none}\n.other-pill{\n  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;\n  font-size:10px;font-weight:700;background:#fff5fa;border:1px solid var(--line-2);color:var(--ink);\n}\n.other-pill.ice{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.other-pill.fail{background:#fff1f3;border-color:rgba(223,56,90,.46);color:#9f1b38}\n.fail-alert-acts{display:flex;flex-direction:column;gap:4px;flex:none}\n.fail-alert button.rescue-btn{background:var(--pink-soft);border-color:var(--line-2);color:var(--pink-deep)}\n.epill{\n  display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;\n  font-size:10.5px;font-weight:800;background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n.epill.ice{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.epill button{font-size:10px;color:var(--dim);padding:0 2px;line-height:1}\n.epill button:hover{color:var(--danger)}\n\n.fail-alert{\n  padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:11px;line-height:1.45;\n  background:#fff1f3;border:1.5px solid rgba(223,56,90,.46);color:#9f1b38;\n  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;\n}\n.fail-alert[hidden]{display:none}\n.fail-alert b{display:block;font-size:11.5px;margin-bottom:2px}\n.fail-alert button{\n  flex:none;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;\n  background:#fff;border:1px solid rgba(223,56,90,.42);color:#b91c3c;\n}\n\n/* ---------- 通用护眼卡片 ---------- */\n.panel{\n  padding:10px 11px;border-radius:var(--r);background:var(--card);\n  border:1.5px solid var(--line);margin-bottom:8px;\n  box-shadow:0 3px 12px rgba(229,72,143,.06);\n}\n.panel h3{\n  margin:0 0 8px;font-size:11.5px;letter-spacing:.04em;color:var(--ink);\n  display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;\n}\n.panel h3 span.badge{\n  font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);letter-spacing:0;\n}\n\n/* ---------- 8 种差异化催眠术式网格 ---------- */\n.spells-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}\n.sp-btn{\n  padding:7px 3px 6px;border-radius:11px;background:var(--card-2);\n  border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;\n  color:var(--dim);font-size:10px;font-weight:800;transition:all .14s;text-align:center;\n}\n.sp-btn b{font-size:14px;line-height:1;color:var(--pink-deep)}\n.sp-btn.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:var(--pink-deep);\n  color:#fff;box-shadow:0 4px 12px var(--pink-a38);\n}\n.sp-btn.on b{color:#fff}\n.sp-btn.ice b{color:#2185c5}\n.sp-btn.ice.on{background:linear-gradient(135deg,#66bdf0,#2185c5);border-color:#2185c5}\n.sp-btn.purp b{color:var(--acc)}\n.sp-btn.purp.on{background:linear-gradient(135deg,#b568e8,#8d32cf);border-color:#8d32cf}\n.sp-btn.wake b{color:#d97706}\n.sp-btn.wake.on{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#d97706}\n.sp-btn:disabled{opacity:.48;cursor:not-allowed}\n.mode-desc{\n  margin-top:7px;font-size:11px;color:var(--dim);line-height:1.45;\n  padding:6px 8px;border-radius:10px;background:var(--pink-soft);border:1px solid var(--line);\n}\n.mode-desc b{color:var(--pink-deep)}\n.sub-box{\n  margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);\n}\n.sub-box[hidden]{display:none}\n.sub-hd{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;\n  font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px;\n}\n.sub-hd small{font-size:9.5px;font-weight:700;color:var(--dim-2)}\n.expose-row{display:flex;gap:5px;margin-top:6px}\n.expose-row[hidden]{display:none}\n.expose-row .inp{padding:5.5px 8px;font-size:11px}\n.tpl-box{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2)}\n.tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}\n.tpl-btn{\n  padding:6px 7px;border-radius:10px;text-align:left;\n  background:#fff;border:1.5px solid var(--line);transition:all .14s;\n  display:flex;flex-direction:column;gap:2px;\n}\n.tpl-btn:hover{border-color:var(--pink-deep);background:var(--pink-soft)}\n.tpl-btn:active{transform:scale(.97)}\n.tpl-btn b{font-size:10.5px;color:var(--ink);font-weight:800;line-height:1.25}\n.tpl-btn small{font-size:9.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}\n\n/* ---------- 成功率调节 & 失败后果选择 ---------- */\n.rate-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}\n.rate-num{\n  font-size:20px;font-weight:900;color:var(--pink-deep);min-width:56px;\n  font-variant-numeric:tabular-nums;line-height:1;\n}\n.rate-num.low{color:var(--danger)}\n.rate-num.ok{color:var(--ok)}\n.rate-sl{flex:1}\n.chips{display:flex;flex-wrap:wrap;gap:5px}\n.chip{\n  padding:4.5px 8.5px;border-radius:9px;font-size:10.5px;font-weight:700;color:var(--dim);\n  background:var(--card-2);border:1.5px solid var(--line);transition:all .14s;\n}\n.chip.on{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}\n.chip:disabled{opacity:.45;cursor:not-allowed}\n\n/* ---------- 待传正文摘要草稿盒 ---------- */\n.draft-box{\n  padding:7px 10px;border-radius:11px;margin-bottom:7px;font-size:10.5px;line-height:1.45;\n  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--ink);\n  display:flex;align-items:center;justify-content:space-between;gap:8px;\n}\n.draft-box.armed{background:#ecfdf5;border-color:rgba(27,156,104,.5);color:#12593b}\n.draft-box.armed-fail{background:#fff1f3;border-color:rgba(223,56,90,.5);color:#9f1b38}\n.draft-box b{color:var(--pink-deep)}\n.draft-box.armed b{color:var(--ok)}\n.draft-box.armed-fail b{color:var(--danger)}\n.draft-box button{\n  flex:none;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;\n  background:#fff;border:1px solid var(--line-2);color:var(--pink-deep);\n}\n\n/* ---------- 暗示、实况、设置通用 ---------- */\n.rule-list{display:flex;flex-direction:column;gap:6px}\n.rule-item{\n  display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:11px;\n  background:#fff;border:1.5px solid var(--line);transition:all .15s;cursor:pointer;\n}\n.rule-item.on{background:var(--pink-soft);border-color:var(--pink-deep)}\n.rule-item.heavy.on{background:rgba(246,232,255,.94);border-color:var(--acc)}\n.rule-chk{\n  width:16px;height:16px;border-radius:5px;flex:none;margin-top:1px;\n  border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:transparent;background:#fff;\n}\n.rule-item.on .rule-chk{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff;font-weight:800}\n.rule-item.heavy.on .rule-chk{background:var(--acc);border-color:var(--acc);color:#fff}\n.rule-body{flex:1;min-width:0}\n.rule-title{font-size:11.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}\n.rule-title em{\n  font-style:normal;font-size:9.5px;padding:1px 6px;border-radius:6px;\n  background:var(--acc-a14);color:var(--acc);border:1px solid var(--acc-a38);\n}\n.rule-desc{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.45}\n.rule-del{font-size:11px;color:var(--dim-2);padding:2px 5px;border-radius:6px;flex:none}\n.rule-del:hover{color:var(--danger);background:var(--danger-a14)}\n.add-row{display:flex;gap:6px;margin-top:8px}\n.inp{\n  width:100%;padding:7px 9px;border-radius:10px;font-size:11.5px;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--ink);outline:none;\n}\n.inp:focus{border-color:var(--pink-deep);box-shadow:0 0 0 3px var(--pink-a12)}\n.sbtn{\n  padding:7px 11px;border-radius:10px;font-size:11.5px;font-weight:800;white-space:nowrap;\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border:1px solid var(--pink-deep);\n  color:#fff;transition:all .14s;box-shadow:0 2px 8px var(--pink-a22);\n}\n.sbtn:active{transform:scale(.96)}\n.sbtn.ghost{background:#fff;border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}\n.sbtn.danger{background:var(--danger);border-color:var(--danger);color:#fff}\n.imprint-log{display:flex;flex-direction:column;gap:5px;max-height:168px;overflow-y:auto}\n.imp-row{\n  display:flex;justify-content:space-between;align-items:flex-start;gap:6px;\n  padding:6px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:10.5px;line-height:1.4;\n}\n.imp-row time{font-size:9.5px;color:var(--dim-2);white-space:nowrap}\n\n.mind-feed{display:flex;flex-direction:column;gap:8px}\n.msg-card{\n  padding:10px 11px;border-radius:13px;background:#fff;border:1.5px solid var(--line);\n  font-size:12px;line-height:1.62;color:var(--ink);box-shadow:0 3px 10px rgba(229,72,143,.07);\n}\n.msg-card.user{background:var(--pink-soft);border-color:var(--line-2)}\n.msg-card.fail{background:#fff4f6;border-color:rgba(223,56,90,.42)}\n.msg-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:var(--dim-2);margin-bottom:5px}\n.msg-meta b{color:var(--pink-deep);font-size:10.5px}\n.msg-card.fail .msg-meta b{color:var(--danger)}\n.msg-delta{\n  display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:7px;\n  background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--line);\n}\n.msg-card.fail .msg-delta{background:#ffe6eb;color:var(--danger);border-color:rgba(223,56,90,.3)}\n.msg-heart{\n  margin-top:7px;padding:6px 9px;border-radius:9px;\n  background:rgba(248,236,255,.92);border:1px solid var(--acc-a38);\n  font-size:11px;color:#5e2285;line-height:1.45;font-weight:600;\n}\n.msg-heart b{color:var(--acc);font-size:10px;margin-right:4px}\n.empty-tip{text-align:center;padding:28px 14px;color:var(--dim);font-size:11.5px;line-height:1.6}\n\n.mount-box{\n  padding:10px 11px;border-radius:14px;background:#fff;border:1.5px solid var(--line-2);margin-bottom:9px;\n}\n.mount-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}\n.mount-hd b{font-size:12px}\n.tag-st{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:800}\n.tag-st.ok{background:var(--ok-a14);color:var(--ok);border:1px solid rgba(27,156,104,.4)}\n.tag-st.off{background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--line-2)}\n.mount-note{font-size:10.5px;color:var(--dim);line-height:1.5;margin-bottom:8px}\n.btn-row{display:flex;gap:6px;flex-wrap:wrap}\n.row-sw{\n  display:flex;justify-content:space-between;align-items:center;gap:10px;\n  padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px;\n}\n.row-sw:last-child{border-bottom:0;padding-bottom:0}\n.row-sw small{display:block;font-size:10px;color:var(--dim);margin-top:2px;line-height:1.35}\n.sw{\n  width:42px;height:23px;border-radius:99px;flex:none;position:relative;\n  background:rgba(124,74,100,.22);border:1.5px solid var(--line-2);transition:background .2s;\n}\n.sw::after{\n  content:\"\";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;\n  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .2s;\n}\n.sw.on{background:var(--pink-deep);border-color:var(--pink-deep)}\n.sw.on::after{transform:translateX(19px)}\n.heavy-drawer{\n  margin:4px 0 8px;padding:9px 10px;border-radius:12px;\n  background:rgba(248,238,255,.92);border:1.5px solid var(--acc-a38);\n}\n.heavy-drawer[hidden]{display:none}\n.heavy-drawer-hd{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;\n  font-size:11px;font-weight:800;color:var(--acc);\n}\n.heavy-drawer-acts{display:flex;align-items:center;gap:5px}\n.heavy-drawer-acts button{\n  font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;\n  background:#fff;border:1px solid var(--acc-a38);color:var(--acc);\n}\n.heavy-drawer-note{\n  margin-top:7px;font-size:10px;line-height:1.45;color:var(--dim);\n}\n.heavy-drawer-note.warn{color:var(--danger);font-weight:700}\n.modal-card.heavy-warn{border-color:var(--acc)}\n.modal-card.heavy-warn h4{color:var(--acc)}\n.modal-note-list{\n  margin:0 0 11px;padding:8px 10px 8px 22px;border-radius:10px;\n  background:rgba(248,238,255,.88);border:1px solid var(--acc-a38);\n  font-size:10.5px;line-height:1.55;color:var(--ink);\n}\n.modal-note-list li{margin-bottom:3px}\n.modal-note-list li:last-child{margin-bottom:0}\n.ctl{margin-bottom:9px}\n.ctl:last-child{margin-bottom:0}\n.ctl-hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:700;margin-bottom:4px}\n.ctl-hd b{color:var(--pink-deep);font-variant-numeric:tabular-nums}\ninput[type=range]{\n  width:100%;height:6px;-webkit-appearance:none;appearance:none;\n  border-radius:99px;background:rgba(229,72,143,.22);outline:none;cursor:pointer;\n}\ninput[type=range]::-webkit-slider-thumb{\n  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;\n  background:var(--pink-deep);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(229,72,143,.45);\n}\ndetails.fold{\n  border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);\n  margin-bottom:8px;overflow:hidden;\n}\ndetails.fold summary{\n  list-style:none;cursor:pointer;padding:9px 11px;font-size:11.5px;font-weight:800;\n  color:var(--ink);display:flex;justify-content:space-between;align-items:center;\n}\ndetails.fold summary::-webkit-details-marker{display:none}\ndetails.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--line)}\n.fold-body{padding:9px 11px}\n.pre-box{\n  margin:0;padding:8px 9px;border-radius:10px;background:#fff;\n  border:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink);\n  white-space:pre-wrap;word-break:break-word;max-height:240px;overflow-y:auto;\n  font-family:ui-monospace,Consolas,monospace;\n}\n\n/* ---------- 底部施术操作栏 & 导航 ---------- */\n.dock{\n  position:relative;z-index:6;flex:none;\n  border-top:1.5px solid var(--line-2);\n  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);\n  padding:8px 12px calc(var(--safe-b) + 6px);\n}\n@keyframes resistGlitch{\n  0%,100%{transform:translate(0,0)}\n  20%{transform:translate(-4px,1px)}\n  40%{transform:translate(4px,-1px)}\n  60%{transform:translate(-3px,-1px)}\n  80%{transform:translate(3px,1px)}\n}\n.resist-bar{display:flex;gap:6px;margin-bottom:7px}\n.resist-bar[hidden]{display:none}\n.resist-bar.is-glitch{animation:resistGlitch .34s linear 2}\n.sbtn.hijacked{\n  background:linear-gradient(135deg,#ff6eb4,#c82368);border-color:#c82368;color:#fff;\n  box-shadow:0 0 14px rgba(229,72,143,.52);\n}\n.pwr-wrap{display:flex;flex-direction:column;gap:6px;margin-bottom:7px}\n.say-row{display:flex;gap:5px}\n.say-row .inp{padding:6px 9px;font-size:11.5px}\n.pwr-row{display:grid;grid-template-columns:1.45fr 1fr;gap:6px}\n.pwr-main{\n  padding:9px 8px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.04em;\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;\n  box-shadow:0 4px 14px var(--pink-a38);transition:all .14s;\n}\n.pwr-main.casting{background:linear-gradient(135deg,#b845e5,#e5488f)}\n.pwr-main:active{transform:scale(.97)}\n.pwr-sub{\n  padding:9px 6px;border-radius:12px;font-size:11px;font-weight:800;\n  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--pink-deep);transition:all .14s;\n}\n.pwr-sub.armed{background:#ecfdf5;border-color:var(--ok);color:var(--ok)}\n.pwr-sub:active{transform:scale(.97)}\n.pwr-main:disabled,.pwr-sub:disabled{opacity:.55;cursor:not-allowed}\n.tabs{display:flex;align-items:stretch;gap:4px}\n.tab{\n  flex:1;padding:5px 2px;border-radius:10px;font-size:10px;color:var(--dim);\n  display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;transition:all .14s;\n}\n.tab b{font-size:14px;line-height:1}\n.tab.on{background:var(--pink-soft);color:var(--pink-deep)}\n\n/* ---------- 弹窗 & 吐司 ---------- */\n.modal-mask{\n  position:absolute;inset:0;z-index:20;background:rgba(46,16,32,.56);\n  backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;\n}\n.modal-mask[hidden]{display:none}\n.modal-card{\n  width:100%;max-width:340px;padding:14px;border-radius:18px;\n  background:#fff;border:2px solid var(--pink);box-shadow:0 20px 50px rgba(52,21,38,.4);\n}\n.modal-card h4{margin:0 0 6px;font-size:13.5px;color:var(--pink-deep)}\n.modal-card p{margin:0 0 10px;font-size:11px;color:var(--dim);line-height:1.5}\n.toast{\n  position:absolute;left:50%;bottom:124px;transform:translateX(-50%) translateY(12px);\n  z-index:30;pointer-events:none;opacity:0;transition:opacity .22s,transform .22s;\n  max-width:88%;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;\n  background:rgba(52,21,38,.92);border:1.5px solid var(--pink);color:#fff;\n  box-shadow:0 10px 26px rgba(52,21,38,.4);text-align:center;\n}\n.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}\n\n/* ---------- 正文位置 5 秒施术 & 成败横幅（预览与酒馆正文共源样式） ---------- */\n@keyframes hlfxPulse{0%{transform:scale(.62);opacity:.92}100%{transform:scale(1.55);opacity:0}}\n@keyframes hlfxSpin{to{transform:rotate(360deg)}}\n@keyframes hlfxStripe{from{background-position:0 0}to{background-position:28px 0}}\n@keyframes hlfxBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}\n@keyframes hlfxBurst{0%{box-shadow:0 0 0 0 rgba(255,104,174,.78)}100%{box-shadow:0 0 0 18px rgba(255,104,174,0)}}\n@keyframes hlfxDots{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}\n@keyframes hlfxFailShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}\n.hlfx-wrap{margin:0 0 10px;position:relative;font-family:var(--font,\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif)}\n.hlfx-card{\n  position:relative;overflow:hidden;border-radius:14px;padding:9px 11px;\n  background:linear-gradient(135deg,rgba(255,250,253,.96),rgba(255,232,244,.94));\n  border:1.5px solid rgba(229,72,143,.48);color:#341526;\n  box-shadow:0 5px 18px rgba(229,72,143,.18);transition:opacity .25s,border-color .25s,box-shadow .25s;\n}\n.hlfx-card.is-live::before{\n  content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.14;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#fff 7px 14px);\n  background-size:28px 28px;animation:hlfxStripe 1.0s linear infinite;\n}\n.hlfx-card.is-burst{animation:hlfxBurst .65s ease-out}\n.hlfx-card.is-success{\n  background:linear-gradient(135deg,rgba(255,248,253,.97),rgba(243,254,248,.96));\n  border-color:rgba(27,156,104,.55);box-shadow:0 5px 18px rgba(27,156,104,.18);\n}\n.hlfx-card.is-fail{\n  background:linear-gradient(135deg,rgba(255,244,246,.97),rgba(255,225,232,.95));\n  border-color:rgba(223,56,90,.62);color:#5c1122;box-shadow:0 5px 18px rgba(223,56,90,.22);\n  animation:hlfxFailShake .42s ease;\n}\n.hlfx-card.is-user{\n  background:linear-gradient(135deg,rgba(255,244,247,.96),rgba(255,220,231,.95));\n  border-color:rgba(216,42,92,.58);box-shadow:0 5px 18px rgba(216,42,92,.22);\n}\n.hlfx-card.is-frozen{\n  background:linear-gradient(135deg,rgba(242,250,255,.96),rgba(222,243,255,.95));\n  border-color:rgba(76,169,224,.55);color:#14354d;box-shadow:0 5px 16px rgba(76,169,224,.20);\n}\n.hlfx-card.is-armed{\n  background:linear-gradient(135deg,rgba(244,254,249,.96),rgba(228,250,240,.95));\n  border-color:rgba(27,156,104,.52);color:#134a33;\n}\n.hlfx-card.is-done{\n  opacity:.82;padding:6px 10px;background:rgba(255,248,252,.88);\n  border-color:rgba(229,72,143,.24);box-shadow:none;\n}\n.hlfx-top{position:relative;z-index:1;display:flex;align-items:center;gap:9px}\n.hlfx-orb{\n  position:relative;width:32px;height:32px;flex:none;border-radius:50%;\n  background:#fff;border:2px solid #341526;display:grid;place-items:center;\n}\n.hlfx-orb i{position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff78b8;opacity:0;pointer-events:none}\n.hlfx-card.is-live .hlfx-orb i.r1{animation:hlfxPulse 1.3s ease-out infinite}\n.hlfx-card.is-live .hlfx-orb i.r2{animation:hlfxPulse 1.3s ease-out .65s infinite}\n.hlfx-card.is-fail .hlfx-orb i{border-color:#df385a}\n.hlfx-card.is-success .hlfx-orb i{border-color:#1b9c68}\n.hlfx-card.is-frozen .hlfx-orb i{border-color:#5eb8eb;animation:none;opacity:.45}\n.hlfx-orb svg{width:22px;height:22px;display:block}\n.hlfx-card.is-live .hlfx-orb .hlfx-heart{transform-origin:50% 50%;animation:hlfxBeat .9s ease-in-out infinite}\n.hlfx-card.is-live .hlfx-orb .hlfx-dash{transform-origin:50% 50%;animation:hlfxSpin 3.6s linear infinite}\n.hlfx-main{flex:1;min-width:0}\n.hlfx-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n.hlfx-title{font-size:12.5px;font-weight:900;color:#c92472;letter-spacing:.03em}\n.hlfx-card.is-success .hlfx-title{color:#15784f}\n.hlfx-card.is-fail .hlfx-title{color:#be123c}\n.hlfx-card.is-frozen .hlfx-title{color:#1b6fa3}\n.hlfx-card.is-armed .hlfx-title{color:#15784f}\n.hlfx-card.is-done .hlfx-title{font-size:11.5px;color:#7c4a64}\n.hlfx-badge{\n  font-size:10px;font-weight:800;padding:1.5px 7px;border-radius:999px;\n  background:#fff;border:1px solid rgba(229,72,143,.35);color:#7c4a64;white-space:nowrap;\n}\n.hlfx-badge.gen{background:#e5488f;border-color:#e5488f;color:#fff}\n.hlfx-badge.ok{background:#1b9c68;border-color:#1b9c68;color:#fff}\n.hlfx-badge.fail{background:#df385a;border-color:#df385a;color:#fff}\n.hlfx-dots{display:inline-flex;gap:2px;margin-left:3px;vertical-align:middle}\n.hlfx-dots b{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;display:inline-block;animation:hlfxDots 1.0s infinite}\n.hlfx-dots b:nth-child(2){animation-delay:.18s}\n.hlfx-dots b:nth-child(3){animation-delay:.36s}\n.hlfx-sub{font-size:10.5px;color:#7c4a64;margin-top:2px;font-weight:600;line-height:1.35}\n.hlfx-card.is-fail .hlfx-sub{color:#9f1b38}\n.hlfx-card.is-frozen .hlfx-sub{color:#3c6a8a}\n.hlfx-card.is-armed .hlfx-sub{color:#206d4d}\n.hlfx-bar{position:relative;z-index:1;height:6px;margin-top:7px;border-radius:99px;background:rgba(229,72,143,.16);overflow:hidden}\n.hlfx-bar i{\n  display:block;height:100%;border-radius:99px;transition:width .12s linear;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#e5488f 7px 14px);background-size:28px 28px;\n}\n.hlfx-card.is-live .hlfx-bar i{animation:hlfxStripe .75s linear infinite}\n.hlfx-card.is-success .hlfx-bar i{background:linear-gradient(90deg,#34d399,#1b9c68);animation:none}\n.hlfx-card.is-fail .hlfx-bar i{background:linear-gradient(90deg,#fb7185,#df385a);animation:none}\n.hlfx-card.is-frozen .hlfx-bar i{background:linear-gradient(90deg,#7ecdf8,#3b9bd9);animation:none}\n.hlfx-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}\n.hlfx-tags span{\n  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:6px;\n  background:rgba(255,255,255,.88);border:1px solid rgba(229,72,143,.28);color:#8f3060;\n}\n.hlfx-acts{display:flex;align-items:center;gap:4px;flex:none}\n.hlfx-btn{\n  font-size:10px;font-weight:800;padding:3px 7px;border-radius:8px;cursor:pointer;\n  background:#fff;border:1px solid rgba(229,72,143,.35);color:#c92472;line-height:1.2;\n}\n.hlfx-btn:hover{background:#ffe6f2}\n.hlfx-card.is-slim{padding:6px 10px}\n.hlfx-card.is-slim .hlfx-orb{width:24px;height:24px}\n.hlfx-card.is-slim .hlfx-orb svg{width:16px;height:16px}\n.hlfx-card.is-slim .hlfx-bar,.hlfx-card.is-slim .hlfx-tags,.hlfx-card.is-done .hlfx-bar,.hlfx-card.is-done .hlfx-tags{display:none}\n\n@media (prefers-reduced-motion:reduce){\n  *{transition-duration:.01ms !important;animation-duration:.01ms !important}\n  .hlfx-card::before,.hlfx-orb i,.hlfx-orb .hlfx-heart,.hlfx-orb .hlfx-dash,.hlfx-bar i,.hlfx-dots b,.hero-prog-fill{animation:none !important}\n}\n";
-  var HTML = "<div id=\"shell\">\n  <div class=\"phone-cam\" aria-hidden=\"true\"></div>\n  <canvas id=\"full-cv\"></canvas>\n\n  <!-- ============ 顶栏 ============ -->\n  <header class=\"bar\">\n    <div class=\"brand\">\n      <div class=\"logo\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 28 28\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"14\" cy=\"14\" r=\"12\" fill=\"#fff\"/>\n          <circle cx=\"14\" cy=\"14\" r=\"10.2\" fill=\"none\" stroke=\"#ff83bc\" stroke-width=\"2.4\"/>\n          <circle cx=\"14\" cy=\"14\" r=\"6\" fill=\"none\" stroke=\"#ff83bc\" stroke-width=\"2.2\"/>\n          <path d=\"M14 16.8s-3.6-2.3-3.6-4.4a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 2.1-3.6 4.4-3.6 4.4z\" fill=\"#e5488f\"/>\n        </svg>\n      </div>\n      <div class=\"brand-txt\">\n        <b>HYPNO<i>·</i>LINK</b>\n        <small id=\"brand-sub\">v0.7.0 · 轻量多人×5秒判定仪</small>\n      </div>\n    </div>\n    <span class=\"pill-stat\" id=\"run-pill\"><i></i><span id=\"run-pill-txt\">待施术</span></span>\n    <button class=\"bar-btn\" id=\"btn-pure\" type=\"button\" title=\"纯屏放映（切换全屏粉白同心环）\" aria-label=\"纯屏放映\">◎</button>\n    <button class=\"bar-btn\" id=\"btn-size\" type=\"button\" title=\"切换全屏/窗口\" aria-label=\"切换全屏\">⤢</button>\n    <button class=\"bar-btn\" id=\"btn-close\" type=\"button\" aria-label=\"收起面板\">✕</button>\n  </header>\n\n  <!-- ============ 作用对象两段切换 ============ -->\n  <div class=\"tgtbar\" id=\"tgt-bar\" role=\"tablist\" aria-label=\"催眠操控关系\">\n    <button type=\"button\" data-tgt=\"char\" class=\"on\">你催眠 TA</button>\n    <button type=\"button\" data-tgt=\"user\">TA 催眠你</button>\n  </div>\n\n  <!-- ============ 页签一：单次施术台 ============ -->\n  <section class=\"stage\" id=\"v-console\">\n    <div class=\"subject-deck\" id=\"subject-deck\">\n      <div class=\"subject-strip\" id=\"subject-strip\" hidden>\n        <span class=\"subject-main-txt\">受术目标：<b id=\"subject-label\">未指定</b></span>\n        <div class=\"subject-acts\">\n          <button type=\"button\" id=\"btn-pick-subject\">换人</button>\n          <button type=\"button\" id=\"btn-add-target\" title=\"添加同场人物独立追踪（最多5人）\">+ 加人</button>\n          <button type=\"button\" class=\"tbtn-group\" id=\"btn-toggle-group\" title=\"切换对在场全员群体施术\">🌐 全员</button>\n        </div>\n      </div>\n      <div class=\"target-chips-row\" id=\"target-chips-row\" hidden></div>\n      <div class=\"group-roll-bar\" id=\"group-roll-bar\" hidden>\n        <span class=\"grb-lbl\">群体判定</span>\n        <div class=\"chips\" id=\"group-roll-chips\"></div>\n        <div class=\"group-roll-hint\" id=\"group-roll-hint\" hidden></div>\n      </div>\n    </div>\n\n    <!-- 5 秒施术回显屏（操控者护眼局部小屏 / 受术者破框全屏） -->\n    <div class=\"hero-card\" id=\"hero-stage\" title=\"轻点小屏预览波纹；施术中可点击读条旁快进\">\n      <canvas id=\"mini-cv\"></canvas>\n      <div class=\"hero-inner\">\n        <div class=\"hero-badges\">\n          <span class=\"hero-pill\" id=\"hero-spell-tag\">术式：<b>绝对服从</b></span>\n          <button type=\"button\" class=\"hero-pill\" id=\"hero-rate-tag\" title=\"点击前往设置页调整成功率与失败后果\">成功率 <b>75%</b> ⚙</button>\n        </div>\n        <div class=\"hero-row\">\n          <div class=\"medallion-wrap\" id=\"medallion-wrap\">\n            <svg class=\"medallion-ring\" viewBox=\"0 0 146 146\" aria-hidden=\"true\">\n              <circle class=\"trk\" cx=\"73\" cy=\"73\" r=\"66\"/>\n              <circle class=\"cast-arc\" id=\"ring-cast\" cx=\"73\" cy=\"73\" r=\"66\" stroke-dasharray=\"0 414.7\"/>\n            </svg>\n            <div class=\"core-medallion\" id=\"core-medallion\"></div>\n            <div class=\"pct-float\" id=\"hero-pct-pill\"><b id=\"val-pct\">待命</b></div>\n          </div>\n          <div class=\"hero-txt\">\n            <div class=\"comic-caption\" id=\"comic-caption\">准备施术~</div>\n            <div class=\"comic-sub\" id=\"val-status-sub\">选好术式与意识层次，5 秒直出成败</div>\n          </div>\n        </div>\n      </div>\n      <div class=\"hero-prog\" id=\"hero-prog\" hidden>\n        <div class=\"hero-prog-track\"><div class=\"hero-prog-fill\" id=\"hero-prog-fill\"></div></div>\n        <button type=\"button\" class=\"hero-prog-btn\" id=\"btn-skip-cast\">快进</button>\n        <button type=\"button\" class=\"hero-prog-btn\" id=\"btn-cancel-cast\">中止</button>\n      </div>\n    </div>\n\n    <div class=\"console-controls\">\n      <!-- 当前已生效催眠效果槽 -->\n      <div class=\"active-strip\" id=\"active-strip\" hidden>\n        <div class=\"active-hd\">\n          <span id=\"active-strip-title\">当前已生效催眠（0 项）</span>\n          <div class=\"active-hd-acts\">\n            <button type=\"button\" id=\"btn-clear-effects\">全部解除</button>\n            <button type=\"button\" id=\"btn-clear-all-targets\" hidden>全员清空</button>\n          </div>\n        </div>\n        <div class=\"effect-pills\" id=\"effect-pills\"></div>\n        <div class=\"other-active-bar\" id=\"other-active-bar\" hidden></div>\n      </div>\n\n      <!-- 施术失败警报条 -->\n      <div class=\"fail-alert\" id=\"fail-alert\" hidden>\n        <div>\n          <b id=\"fail-alert-title\">✕ 上次施术失败</b>\n          <span id=\"fail-alert-desc\"></span>\n        </div>\n        <div class=\"fail-alert-acts\">\n          <button type=\"button\" id=\"btn-rescue-target\" class=\"rescue-btn\" hidden>切去救场</button>\n          <button type=\"button\" id=\"btn-dismiss-fail\">知道了</button>\n        </div>\n      </div>\n\n      <!-- 8 种独立催眠术式 -->\n      <div class=\"panel\" id=\"spells-panel\">\n        <h3>选择催眠术式（一击施术完毕） <span class=\"badge\" id=\"spell-badge\">绝对服从</span></h3>\n        <div class=\"spells-grid\" id=\"spells-grid\"></div>\n        <div class=\"mode-desc\" id=\"spell-desc\"></div>\n        <div class=\"sub-box\" id=\"ignore-subbar\" hidden>\n          <div class=\"sub-hd\"><span>认知蒙蔽模式</span><small>可对单个旁观者破口制造抓包反差</small></div>\n          <div class=\"chips\" id=\"ignore-mode-chips\"></div>\n          <div class=\"expose-row\" id=\"expose-row\" hidden>\n            <input class=\"inp\" id=\"inp-expose-who\" placeholder=\"指定要解除遮蔽的旁观者（如：推门进来的同事/路过好友）\">\n          </div>\n        </div>\n        <div class=\"sub-box\" id=\"layer-box\">\n          <div class=\"sub-hd\"><span>受术意识层次（体感反差）</span><small id=\"layer-badge\">随术式默认</small></div>\n          <div class=\"chips\" id=\"layer-chips\"></div>\n          <div class=\"mode-desc\" id=\"layer-desc\" style=\"margin-top:6px\"></div>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- ============ 页签二：暗示与常识改写库 ============ -->\n  <section class=\"stage\" id=\"v-imprint\" hidden>\n    <div class=\"subject-strip\" id=\"content-mode-bar\">\n      <span>当前内容档位：<b id=\"content-mode-txt\">自适应 · NSFW · 常规露骨</b></span>\n      <button type=\"button\" id=\"btn-goto-cfg\">开关设置</button>\n    </div>\n\n    <div class=\"panel\">\n      <h3>后催眠触发词库（供「⚡ 后催眠」术式植入） <span class=\"badge\" id=\"cnt-triggers\">0 已勾选</span></h3>\n      <div class=\"rule-list\" id=\"list-triggers\"></div>\n      <div class=\"add-row\">\n        <input class=\"inp\" id=\"inp-trig-key\" placeholder=\"触发词/动作（如：弹响指）\" style=\"max-width:42%\">\n        <input class=\"inp\" id=\"inp-trig-eff\" placeholder=\"条件反射反应…\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-add-trig\">添</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>常识改写规则库（供「✦ 常识改写」术式刻入） <span class=\"badge\" id=\"cnt-rewrites\">0 已勾选</span></h3>\n      <div class=\"rule-list\" id=\"list-rewrites\"></div>\n      <div class=\"add-row\">\n        <input class=\"inp\" id=\"inp-rw-title\" placeholder=\"规则名\" style=\"max-width:34%\">\n        <input class=\"inp\" id=\"inp-rw-desc\" placeholder=\"改写后的常识或认知内容…\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-add-rw\">添</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>唤醒解除后的记忆残留</h3>\n      <div class=\"chips\" id=\"post-chips\"></div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>潜意识已刻录档案 <span class=\"badge\" id=\"cnt-imprints\">0 条</span></h3>\n      <div class=\"imprint-log\" id=\"imprint-log\"></div>\n      <div class=\"btn-row\" style=\"margin-top:8px\">\n        <button type=\"button\" class=\"sbtn ghost\" id=\"btn-clear-imprints\">清空档案</button>\n      </div>\n    </div>\n  </section>\n\n  <!-- ============ 页签三：实况与模拟正文 ============ -->\n  <section class=\"stage\" id=\"v-mind\" hidden>\n    <div class=\"panel\" style=\"margin-bottom:8px\">\n      <h3>附带施术指令 / 口头命令 <span class=\"badge\" id=\"mind-env-badge\">本地模拟</span></h3>\n      <div class=\"add-row\" style=\"margin-top:0\">\n        <input class=\"inp\" id=\"mind-input\" placeholder=\"输入具体催眠命令（如：忘了刚才的事、原地站好…）\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-mind-send\">施术</button>\n      </div>\n      <div class=\"chips\" id=\"quick-whispers\" style=\"margin-top:7px\"></div>\n      <div class=\"tpl-box\">\n        <div class=\"sub-hd\"><span>场景导演模板（点选填框后改括号内容）</span><small>自动切至对应术式</small></div>\n        <div class=\"tpl-grid\" id=\"scene-templates\"></div>\n      </div>\n    </div>\n\n    <div id=\"preview-chat-fx\"></div>\n    <div class=\"mind-feed\" id=\"mind-feed\"></div>\n  </section>\n\n  <!-- ============ 页签四：设置与世界书 ============ -->\n  <section class=\"stage\" id=\"v-config\" hidden>\n    <div class=\"mount-box\">\n      <div class=\"mount-hd\">\n        <b>当前角色卡 · 催眠世界书装配</b>\n        <span class=\"tag-st off\" id=\"wb-status-tag\">本地预览</span>\n      </div>\n      <div class=\"mount-note\" id=\"wb-status-note\">未检测到酒馆助手，当前为全功能离线模拟预览模式；导入酒馆助手后将自动同步至当前角色卡。</div>\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-mount\">装配到当前卡</button>\n        <button type=\"button\" class=\"sbtn danger\" id=\"btn-unmount\">彻底清理并解绑</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>成人内容与尺度开关 <span class=\"badge\" id=\"cfg-tier-badge\">NSFW · 常规露骨</span></h3>\n      <div class=\"row-sw\">\n        <div><b>NSFW 成人内容</b><small>总开关：开启解锁成人情欲术式与互动描写；关闭切为纯心理催眠（SFW）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-nsfw\" aria-label=\"NSFW 成人内容开关\"></button>\n      </div>\n      <div class=\"row-sw\" id=\"row-explicit\">\n        <div><b>露骨直写（关＝忍耐暗爽）</b><small>仅 NSFW 下生效：关闭后不直写器官体液，改写失焦、腿软、语滞与克制不住的服从</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-explicit\" aria-label=\"露骨直写开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>极限支配与改造</b><small>默认关闭；开启后展开高阶内容面板，支持按个人偏好逐项启用或屏蔽（开启将联动启用 NSFW）</small></div>\n        <button type=\"button\" class=\"sw\" id=\"sw-heavy\" aria-label=\"极限支配与改造开关\"></button>\n      </div>\n      <div class=\"heavy-drawer\" id=\"heavy-drawer\" hidden>\n        <div class=\"heavy-drawer-hd\">\n          <span>已展开 · 极限支配与改造子项 <b id=\"heavy-cnt-txt\">(4/4)</b></span>\n          <div class=\"heavy-drawer-acts\">\n            <button type=\"button\" id=\"btn-heavy-all\">全选</button>\n            <button type=\"button\" id=\"btn-heavy-imprint\">去暗示页</button>\n          </div>\n        </div>\n        <div class=\"rule-list\" id=\"heavy-opts-list\"></div>\n        <div class=\"heavy-drawer-note\" id=\"heavy-drawer-note\">未勾选的子项将自动写入 AI 禁止清单并同步隐藏对应暗示条目；已装配角色卡请点上方「装配到当前卡」刷新。</div>\n      </div>\n      <div class=\"row-sw\" style=\"display:block\">\n        <div style=\"margin-bottom:6px\"><b>受术者生理适配</b><small>默认「自适应」完全跟角色卡原设性别与关系走，也可显式指定女体 / 男体 / 双性</small></div>\n        <div class=\"chips\" id=\"body-chips\"></div>\n      </div>\n    </div>\n\n    <!-- 成功率与失败后果控制（默认 75%） -->\n    <div class=\"panel\" id=\"rate-panel\">\n      <h3>施术成功率 &amp; 失败后果 <span class=\"badge\" id=\"rate-tier-badge\">高概率成功</span></h3>\n      <div class=\"rate-row\">\n        <div class=\"rate-num\" id=\"rate-num\">75%</div>\n        <div class=\"rate-sl\">\n          <input type=\"range\" id=\"rng-rate\" min=\"0\" max=\"100\" step=\"5\" value=\"75\" aria-label=\"施术成功率\">\n        </div>\n      </div>\n      <div class=\"chips\" id=\"rate-presets\" style=\"margin-bottom:9px\"></div>\n      <div style=\"font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px\">失败时触发的效果分支</div>\n      <div class=\"chips\" id=\"fail-mode-chips\"></div>\n      <div class=\"mode-desc\" id=\"fail-mode-desc\" style=\"margin-top:6px\"></div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>施术动画与正文特效</h3>\n      <div class=\"row-sw\">\n        <div><b>正文位置 5 秒动效横幅</b><small>发动催眠时在酒馆正文同步展示 5 秒「XXX 启动中…」流光读条，结束即时定格成功或失败结果（纯 DOM，零污染 AI）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-chatfx\" aria-label=\"正文位置动效横幅开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>「唤醒解除」免判定必成</b><small>开启后「☀ 唤醒解除」固定 100% 成功；关闭则按当前成功率判定（可演“催眠太深叫不醒”）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-wake-sure\" aria-label=\"唤醒解除必成开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>反抗按钮劫持演出</b><small>「TA 催眠你」且已中催眠时，连点「挣扎脱离」会触发故障抖动并将按钮篡改为顺从指令（点唤醒或全部解除即复原）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-hijack\" aria-label=\"反抗按钮劫持演出开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>正文横幅样式</b><small>标准流光横幅（含 5 秒进度条与标签）或极简单行流光条</small></div>\n        <div class=\"chips\" id=\"fxstyle-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>同心环流动方向</b><small>小窗与全屏均生效：向外荡漾扩散或向内吸魂收缩</small></div>\n        <div class=\"chips\" id=\"flow-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>中心圆徽章样式</b><small>状态变脸眼眸（清醒 / 施术旋涡 / 成功爱心眼 / 失败警觉眼）或经典爱心旋纹</small></div>\n        <div class=\"chips\" id=\"icon-chips\"></div>\n      </div>\n      <div class=\"btn-row\" style=\"margin-top:8px\">\n        <button type=\"button\" class=\"sbtn ghost\" id=\"btn-demo-fx\">✦ 模拟 5 秒施术与正文特效</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>与角色卡的联动</h3>\n      <div class=\"ctl\">\n        <div class=\"ctl-hd\"><span>受术者 / 对方名字（多人卡留空用卡名）</span><button type=\"button\" class=\"sbtn ghost\" id=\"btn-scan-chars\" style=\"padding:2px 7px;font-size:10px\">扫描候选</button></div>\n        <input class=\"inp\" id=\"inp-holder\" placeholder=\"留空自动使用角色卡名称\">\n      </div>\n      <div class=\"row-sw\">\n        <div><b>提取角色隐秘心声（&lt;HYPNO&gt;）</b><small>允许 AI 在文末附带角色内心独白并自动从正文剥离显示在「实况」页</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-heart\" aria-label=\"心声提取开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>直接生成触发方式</b><small>5 秒施术结束后自动生成正文走的通道</small></div>\n        <div class=\"chips\" id=\"sendmode-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>单次实时注入</b><small>关闭时仅靠世界书读取聊天变量</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-inject\" aria-label=\"实时注入开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>沉浸防出戏守则（世界书条目）</b><small>开启后额外写入防元词出戏与去生硬套话守则；若当前预设已自带同类文风约束，保持关闭即可避免冲突</small></div>\n        <button type=\"button\" class=\"sw\" id=\"sw-antiooc\" aria-label=\"沉浸防出戏守则开关\"></button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>感官声效 &amp; 界面偏好</h3>\n      <div class=\"row-sw\">\n        <div><b>Web Audio 施术声效</b><small>5 秒蓄能波纹、成功和弦或失败警报破裂音，平时零持续噪音</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-audio\" aria-label=\"催眠声效开关\"></button>\n      </div>\n      <div class=\"ctl\" style=\"margin-top:8px\">\n        <div class=\"ctl-hd\"><span>音效音量</span><b id=\"lbl-vol\">45%</b></div>\n        <input type=\"range\" id=\"rng-vol\" min=\"5\" max=\"100\" value=\"45\">\n      </div>\n      <div class=\"row-sw\">\n        <div><b>按键触觉微震</b><small>Android 支持；iOS / 桌面端自动由音效兜底</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-hap\" aria-label=\"按键微震开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>全屏形态（底部安全区出口）</b><small>顶栏 ⤢ 被遮挡时也可从这里退出全屏</small></div>\n        <button type=\"button\" class=\"sw\" id=\"s-fit\" aria-label=\"全屏切换\"></button>\n      </div>\n      <div class=\"row-sw\" style=\"display:block\">\n        <div style=\"margin-bottom:6px\"><b>悬浮球偏好（脚本版生效）</b><small>仅存本机 localStorage，不影响聊天记录</small></div>\n        <div class=\"chips\" id=\"ball-chips\"></div>\n      </div>\n    </div>\n\n    <details class=\"fold\">\n      <summary>实时状态快照（AI 本轮读到的内容） <span id=\"snap-len\">0 字</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-snapshot\"></pre>\n        <div class=\"btn-row\" style=\"margin-top:7px\">\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-copy-snap\">复制快照</button>\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-sync-now\">立即同步变量</button>\n        </div>\n      </div>\n    </details>\n\n    <details class=\"fold\">\n      <summary>内置世界书条目预览 <span id=\"wb-preview-meta\">0 条</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-wb\"></pre>\n      </div>\n    </details>\n\n    <details class=\"fold\">\n      <summary>运行诊断日志 <span id=\"log-cnt\">0 条</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-log\"></pre>\n        <div class=\"btn-row\" style=\"margin-top:7px\">\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-copy-log\">复制日志</button>\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-clear-log\">清空</button>\n        </div>\n      </div>\n    </details>\n  </section>\n\n  <!-- ============ 底部施术操作栏 & 导航 ============ -->\n  <footer class=\"dock\">\n    <div class=\"resist-bar\" id=\"resist-bar\" hidden>\n      <button type=\"button\" class=\"sbtn\" id=\"btn-resist\" style=\"flex:1\">咬牙稳神（下轮成功率 -15%）</button>\n      <button type=\"button\" class=\"sbtn danger\" id=\"btn-beg-stop\">挣扎脱离</button>\n    </div>\n\n    <div class=\"pwr-wrap\" id=\"pwr-wrap\">\n      <div class=\"draft-box\" id=\"draft-box\">\n        <span id=\"draft-txt\">待施术：<b>绝对服从</b>（成功率 75% · 5 秒判定）</span>\n        <button type=\"button\" id=\"btn-unarm\" hidden>撤回挂载</button>\n      </div>\n      <div class=\"say-row\">\n        <input class=\"inp\" id=\"quick-say\" placeholder=\"附一句催眠命令或情境提示（选填）…\">\n      </div>\n      <div class=\"pwr-row\">\n        <button type=\"button\" class=\"pwr-main\" id=\"btn-cast-now\">✦ 发动催眠（5秒直出结果）</button>\n        <button type=\"button\" class=\"pwr-sub\" id=\"btn-arm-next\">↓ 施术后挂下轮</button>\n      </div>\n    </div>\n\n    <nav class=\"tabs\" id=\"nav-tabs\">\n      <button type=\"button\" class=\"tab on\" data-go=\"console\"><b>◎</b>施术</button>\n      <button type=\"button\" class=\"tab\" data-go=\"imprint\"><b>✦</b>暗示</button>\n      <button type=\"button\" class=\"tab\" data-go=\"mind\"><b>◈</b>实况</button>\n      <button type=\"button\" class=\"tab\" data-go=\"config\"><b>⚙</b>设置</button>\n      <button class=\"tab\" id=\"tab-hide\" type=\"button\" aria-label=\"收起面板\"><b>⌄</b>收起</button>\n  </nav>\n  </footer>\n\n  <!-- ============ 装配 / 选人确认窗 ============ -->\n  <div class=\"modal-mask\" id=\"modal-mask\" hidden>\n    <div class=\"modal-card\">\n      <h4 id=\"modal-title\">装配催眠设定到当前角色卡</h4>\n      <p id=\"modal-desc\">首次发动催眠将写入精简世界书「HYPNO·LINK 催眠设定」并同步状态变量；也可先仅本地试玩不改动角色卡。</p>\n      <div class=\"chips\" id=\"modal-chars\" style=\"margin-bottom:8px\"></div>\n      <input class=\"inp\" id=\"modal-name-inp\" placeholder=\"留空默认用当前角色卡名\" style=\"margin-bottom:10px\">\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"modal-ok\" style=\"flex:1\">装配并发动</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"modal-trial\">仅本地试玩</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"modal-cancel\">取消</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ============ 极限支配与改造 · 首次开启注意说明弹窗 ============ -->\n  <div class=\"modal-mask\" id=\"heavy-modal-mask\" hidden>\n    <div class=\"modal-card heavy-warn\">\n      <h4>开启「极限支配与改造」前请确认</h4>\n      <p>本扩展档位包含刺激度更高的成人支配与感官改造设定，默认处于折叠隐藏状态：</p>\n      <ul class=\"modal-note-list\">\n        <li>展开后提供 4 项独立子开关（默认全选），可随时取消任意不喜欢的子项，未勾项将自动禁止生成；</li>\n        <li>开启本档位将自动联动启用 NSFW 成人内容；若当前角色卡已装配世界书，调整后记得点「装配到当前卡」刷新；</li>\n        <li>本提示仅首次开启时弹出一次，确认后本机将自动记住不再重复打扰。</li>\n      </ul>\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"heavy-modal-ok\" style=\"flex:1\">我已知晓并展开</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"heavy-modal-cancel\">暂不开启</button>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n</div>";
+  var CSS = ":host{\n  position:fixed;inset:0;z-index:2147483001;display:block;color-scheme:light;\n  --bg:#fff5fa;--pink:#ff83bc;--pink-deep:#e5488f;--pink-soft:#ffe6f2;\n  --pink-a12:rgba(255,131,188,.12);--pink-a22:rgba(255,131,188,.22);--pink-a38:rgba(255,131,188,.38);--pink-a60:rgba(255,131,188,.60);\n  --card:rgba(255,255,255,.88);--card-2:rgba(255,244,250,.94);\n  --line:rgba(229,72,143,.22);--line-2:rgba(229,72,143,.42);\n  --acc:#a84ee0;--acc-a14:rgba(168,78,224,.14);--acc-a38:rgba(168,78,224,.38);\n  --danger:#df385a;--danger-a14:rgba(223,56,90,.14);--ok:#1fa66f;\n  --ink:#341526;--dim:#7c4a64;--dim-2:#a2748c;\n  --r:16px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);\n  --font:\"PingFang SC\",\"HarmonyOS Sans SC\",\"Hiragino Sans GB\",\"Source Han Sans SC\",\"Microsoft YaHei\",system-ui,-apple-system,sans-serif;\n}\n#btn-close{display:none}\n\n/* ============================================================\n   HYPNO·LINK 催眠操控台 v0.6.3（单次 5 秒施术判定 · 意识层次 · 极限支配分项扩展）\n   单文件前端卡，零构建、零依赖、零位图。运行环境：浏览器预览 / 酒馆助手 iframe\n\n   核心逻辑：\n     · 选定催眠术式（8 种独立效果 + 定向解除遮蔽）、受术意识层次与可调成功率（0%~100%）\n     · 点击发动后，面板回显屏与酒馆正文同步播放 5.0 秒「启动中…」同心环读条动效\n     · 5 秒结束掷骰判定：\n         - 成功：该催眠术式立刻彻底生效，直接写入已生效槽位并传入正文演绎\n         - 失败：触发对应失败分支（察觉异样 / 发现被催眠不知施术人 / 当场抓包是你 / 反噬走偏）\n   ============================================================ */\n:root{\n  --bg:#fff7fb;\n  --pink:#ff83bc;\n  --pink-deep:#e5488f;\n  --pink-soft:#ffe8f3;\n  --pink-a12:rgba(255,131,188,.12);\n  --pink-a22:rgba(255,131,188,.22);\n  --pink-a38:rgba(255,131,188,.38);\n  --card:rgba(255,255,255,.94);\n  --card-2:#fff3f9;\n  --line:rgba(229,72,143,.18);\n  --line-2:rgba(229,72,143,.36);\n  --acc:#9e42d9;\n  --acc-a14:rgba(158,66,217,.12);\n  --acc-a38:rgba(158,66,217,.36);\n  --danger:#df385a;\n  --danger-a14:rgba(223,56,90,.12);\n  --warn:#d97706;\n  --warn-bg:#fffbeb;\n  --ok:#1b9c68;\n  --ok-a14:rgba(27,156,104,.13);\n  --ink:#341526;\n  --dim:#794c63;\n  --dim-2:#a2768c;\n  --r:15px;\n  --safe-t:env(safe-area-inset-top,0px);\n  --safe-b:env(safe-area-inset-bottom,0px);\n  --font:\"PingFang SC\",\"HarmonyOS Sans SC\",\"Hiragino Sans GB\",\"Source Han Sans SC\",\"Microsoft YaHei\",\"Segoe UI Emoji\",\"Apple Color Emoji\",\"Noto Color Emoji\",system-ui,-apple-system,sans-serif;\n}\n\n/* 权力反转：TA 催眠你（魅红全屏沉浸态） */\n#shell.tgt-user{\n  --bg:#fff0f4;\n  --pink:#e64676;\n  --pink-deep:#b81f4d;\n  --pink-soft:#ffdde7;\n  --pink-a12:rgba(230,70,118,.12);\n  --pink-a22:rgba(230,70,118,.22);\n  --pink-a38:rgba(230,70,118,.38);\n  --card:rgba(255,255,255,.86);\n  --line:rgba(184,31,77,.24);\n  --line-2:rgba(184,31,77,.46);\n  --ink:#36101c;\n  --dim:#853b52;\n  --dim-2:#aa697d;\n}\n\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\nhtml,body{height:100%;margin:0}\nbody{\n  font-family:var(--font);color:var(--ink);background:#1b1118;\n  overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;\n}\nbutton,input,select,textarea{font-family:inherit;color:inherit}\nbutton{border:0;background:none;cursor:pointer}\n\n/* ---------- 外壳与分层画布 ---------- */\n#shell{\n  position:relative;width:100%;height:100vh;height:100dvh;min-height:0;\n  display:flex;flex-direction:column;overflow:hidden;\n  font-family:var(--font);color:var(--ink);\n  background:linear-gradient(180deg,#fffafd 0%,#fff2f8 58%,#ffeaf4 100%);\n}\n#full-cv{\n  position:absolute;inset:0;width:100%;height:100%;display:none;\n  z-index:0;pointer-events:none;\n}\n#shell.tgt-user #full-cv,\n#shell.pure-mode #full-cv{display:block}\n\n.phone-cam{\n  display:none;position:absolute;top:7px;left:50%;transform:translateX(-50%);\n  width:10px;height:10px;border-radius:50%;background:#1e1319;\n  box-shadow:0 0 0 2px rgba(255,255,255,.45);z-index:12;pointer-events:none;\n}\n@media (min-width:860px){\n  body{\n    display:grid;place-items:center;\n    background:radial-gradient(circle at 50% 18%,#3a1d31 0%,#140b12 72%);\n  }\n  #shell{\n    width:394px;height:min(836px,93vh);max-height:93vh;min-height:0;\n    border-radius:32px;border:5px solid #24141e;\n    box-shadow:0 34px 96px rgba(0,0,0,.68),0 0 0 1px rgba(255,168,210,.25);\n  }\n  #shell:not(.fit) .phone-cam{display:block}\n}\n#shell.fit{\n  width:100%;height:100vh;height:100dvh;max-height:none;min-height:0;\n  border-radius:0;border:0;box-shadow:none;\n}\n\n/* ---------- 顶栏 ---------- */\n.bar{\n  position:relative;z-index:6;flex:none;\n  display:flex;align-items:center;gap:6px;\n  padding:calc(var(--safe-t) + 17px) 12px 7px;\n  background:rgba(255,252,254,.86);border-bottom:1px solid var(--line);\n  backdrop-filter:blur(8px);\n}\n#shell.fit .bar{padding-top:calc(var(--safe-t) + 9px)}\n#shell.tgt-user .bar,#shell.pure-mode .bar{\n  background:linear-gradient(180deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.28) 90%,transparent 100%);\n  border-bottom-color:transparent;\n}\n.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}\n.logo{\n  width:27px;height:27px;flex:none;display:grid;place-items:center;\n  border-radius:50%;background:#fff;border:2px solid var(--pink-deep);\n  box-shadow:0 2px 6px rgba(229,72,143,.22);\n}\n.logo svg{width:21px;height:21px;display:block}\n.brand-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}\n.brand-txt b{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--ink);white-space:nowrap}\n.brand-txt b i{font-style:normal;color:var(--pink-deep)}\n.brand-txt small{font-size:9.5px;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.pill-stat{\n  font-size:10px;padding:3px 8px;border-radius:999px;white-space:nowrap;font-weight:800;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--dim);\n  display:inline-flex;align-items:center;gap:5px;\n}\n.pill-stat i{width:6px;height:6px;border-radius:50%;background:var(--dim-2);display:block}\n.pill-stat.casting{border-color:var(--pink-deep);color:var(--pink-deep);background:#fff0f7}\n.pill-stat.casting i{background:var(--pink-deep);box-shadow:0 0 8px var(--pink)}\n.pill-stat.live{border-color:var(--ok);color:var(--ok);background:#f2fdf8}\n.pill-stat.live i{background:var(--ok)}\n.pill-stat.fail{border-color:var(--danger);color:var(--danger);background:#fff1f3}\n.pill-stat.fail i{background:var(--danger)}\n.bar-btn{\n  width:28px;height:28px;border-radius:10px;flex:none;\n  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);\n  background:#fff;border:1.5px solid var(--line-2);transition:transform .14s,background .15s;\n}\n.bar-btn:hover{border-color:var(--pink-deep);background:var(--pink-soft)}\n.bar-btn:active{transform:scale(.92)}\n.bar-btn.on{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep)}\n\n/* ---------- 作用对象两段切换 ---------- */\n.tgtbar{\n  position:relative;z-index:5;flex:none;\n  margin:7px 12px 6px;padding:3px;border-radius:12px;\n  display:grid;grid-template-columns:repeat(2,1fr);gap:3px;\n  background:rgba(255,255,255,.88);border:1.5px solid var(--line-2);\n  backdrop-filter:blur(8px);\n}\n.tgtbar button{\n  padding:5.5px 4px;border-radius:9px;font-size:11px;font-weight:700;\n  color:var(--dim);transition:all .16s;white-space:nowrap;\n}\n.tgtbar button.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;\n  box-shadow:0 2px 8px var(--pink-a38);\n}\n\n/* ---------- 内容舞台 ---------- */\n.stage{\n  position:relative;z-index:2;flex:1 1 auto;min-height:0;\n  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;\n  padding:2px 12px 14px;scrollbar-width:none;\n}\n.stage::-webkit-scrollbar{display:none}\n.stage[hidden]{display:none}\n#shell.tgt-user #v-imprint,#shell.tgt-user #v-mind,#shell.tgt-user #v-config{\n  background:rgba(255,244,248,.82);backdrop-filter:blur(8px);padding-top:8px;\n}\n\n.subject-deck{margin-bottom:7px}\n.subject-strip{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;\n  padding:6px 9px;margin-bottom:7px;border-radius:11px;\n  background:var(--card);border:1.5px solid var(--line);font-size:11px;color:var(--dim);\n}\n.subject-deck .subject-strip{margin-bottom:0}\n.subject-strip[hidden]{display:none}\n.subject-strip b{color:var(--ink)}\n.subject-main-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.subject-acts{display:flex;align-items:center;gap:4px;flex:none}\n.subject-strip button{\n  font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px;white-space:nowrap;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n.subject-strip button.tbtn-group.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;\n  box-shadow:0 2px 7px var(--pink-a38);\n}\n.target-chips-row{\n  display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;padding:5px 7px;border-radius:10px;\n  background:rgba(255,255,255,.88);border:1px solid var(--line);\n}\n.target-chips-row[hidden]{display:none}\n.tchip{\n  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;\n  font-size:10.5px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--ink);\n  transition:all .15s;\n}\n.tchip.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;\n  box-shadow:0 2px 8px var(--pink-a38);\n}\n.tchip.is-group{border-style:dashed;border-color:var(--pink)}\n.tchip.is-group.on{border-style:solid}\n.tchip .tdot{width:6px;height:6px;border-radius:50%;flex:none;background:#d6b8c7}\n.tchip .tdot.live{background:#1b9c68}\n.tchip .tdot.ice{background:#3b9bd9}\n.tchip .tdot.fail{background:#df385a}\n.tchip.on .tdot{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}\n.tchip .tcnt{font-size:9px;opacity:.85}\n.tchip .tchip-rm{\n  font-size:10px;line-height:1;padding:0 1px 0 2px;margin-left:1px;color:inherit;opacity:.7;\n}\n.tchip .tchip-rm:hover{opacity:1;color:var(--danger)}\n.tchip.on .tchip-rm:hover{color:#fff}\n.group-roll-bar{\n  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;\n  margin-top:5px;padding:5px 8px;border-radius:10px;\n  background:linear-gradient(135deg,#fff5fa,#fff);border:1px dashed var(--line-2);\n  font-size:10px;color:var(--dim);\n}\n.group-roll-bar[hidden]{display:none}\n.group-roll-bar .grb-lbl{font-weight:800;color:var(--pink-deep);white-space:nowrap}\n.group-roll-bar .chips{gap:4px}\n.group-roll-bar .chip{font-size:10px;padding:2.5px 7px}\n.group-roll-hint{width:100%;font-size:9.5px;color:var(--dim);line-height:1.35}\n\n/* ---------- 核心视窗：5 秒施术动画 + 结果反馈 ---------- */\n@keyframes heroShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}\n.hero-card{\n  position:relative;height:178px;border-radius:20px;overflow:hidden;\n  margin-bottom:8px;border:2px solid #341526;background:#fff;\n  box-shadow:0 8px 22px rgba(229,72,143,.18);\n  display:flex;align-items:center;justify-content:center;\n  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;\n  transition:box-shadow .25s,border-color .25s;\n}\n.hero-card.is-casting{\n  border-color:var(--pink-deep);\n  box-shadow:0 0 0 4px rgba(255,131,188,.5),0 10px 28px rgba(229,72,143,.34);\n}\n.hero-card.is-success{\n  border-color:#1b9c68;\n  box-shadow:0 0 0 4px rgba(27,156,104,.35),0 10px 28px rgba(27,156,104,.24);\n}\n.hero-card.is-partial{\n  border-color:#d97706;\n  box-shadow:0 0 0 4px rgba(245,158,11,.36),0 10px 28px rgba(229,72,143,.24);\n}\n.hero-card.is-fail{\n  border-color:var(--danger);\n  box-shadow:0 0 0 4px rgba(223,56,90,.42),0 10px 28px rgba(223,56,90,.28);\n  animation:heroShake .42s ease;\n}\n#mini-cv{\n  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;\n}\n#shell.tgt-user .hero-card,\n#shell.pure-mode .hero-card{\n  border-color:transparent;background:transparent;box-shadow:none;overflow:visible;\n}\n#shell.tgt-user #mini-cv,\n#shell.pure-mode #mini-cv{display:none}\n#shell.tgt-user .hero-card{height:224px}\n\n.hero-inner{\n  position:relative;z-index:2;width:100%;height:100%;padding:8px 10px;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;\n}\n.hero-badges{\n  position:absolute;top:7px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;gap:6px;\n}\n.hero-pill{\n  font-size:10px;font-weight:800;padding:2.5px 8px;border-radius:999px;\n  background:rgba(255,255,255,.94);border:1.5px solid var(--line-2);color:var(--ink);\n  box-shadow:0 2px 8px rgba(52,21,38,.12);\n}\n.hero-pill b{color:var(--pink-deep)}\n.hero-pill.frozen{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.hero-pill.ok{background:#ecfdf5;border-color:#1b9c68;color:#15784f}\n.hero-pill.fail{background:#fff1f3;border-color:var(--danger);color:var(--danger)}\n\n.hero-row{\n  display:flex;align-items:center;gap:14px;margin-top:8px;\n}\n#shell.tgt-user .hero-row,#shell.pure-mode .hero-row{\n  flex-direction:column;gap:8px;margin-top:4px;\n}\n\n.medallion-wrap{\n  position:relative;width:96px;height:96px;flex:none;display:grid;place-items:center;\n  transition:transform .16s cubic-bezier(.34,1.56,.64,1);\n}\n#shell.tgt-user .medallion-wrap,#shell.pure-mode .medallion-wrap{width:122px;height:122px}\n.medallion-wrap.pop{transform:scale(.90)}\n.medallion-ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;transform:rotate(-90deg)}\n.medallion-ring circle{fill:none;stroke-linecap:round}\n.medallion-ring .trk{stroke:rgba(255,255,255,.82);stroke-width:5.5}\n.medallion-ring .cast-arc{stroke:var(--pink-deep);stroke-width:6;transition:stroke .2s}\n.hero-card.is-success .medallion-ring .cast-arc{stroke:#1b9c68}\n.hero-card.is-fail .medallion-ring .cast-arc{stroke:var(--danger)}\n.core-medallion{\n  position:relative;width:88px;height:88px;border-radius:50%;\n  background:#fff;border:3px solid #341526;\n  box-shadow:0 6px 18px rgba(176,34,102,.28),inset 0 0 0 2.5px var(--pink-soft);\n  display:grid;place-items:center;overflow:hidden;\n}\n#shell.tgt-user .core-medallion,#shell.pure-mode .core-medallion{width:110px;height:110px;border-width:3.5px}\n.core-medallion svg{width:76px;height:76px;display:block}\n#shell.tgt-user .core-medallion svg,#shell.pure-mode .core-medallion svg{width:92px;height:92px}\n.pct-float{\n  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);\n  padding:1.5px 8px;border-radius:999px;font-size:11px;font-weight:800;\n  background:#341526;color:#fff;border:2px solid #fff;white-space:nowrap;font-variant-numeric:tabular-nums;\n}\n.pct-float span{color:#ff9ccc;margin-left:1px;font-size:9.5px}\n\n.hero-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:196px}\n#shell.tgt-user .hero-txt,#shell.pure-mode .hero-txt{align-items:center;text-align:center;max-width:280px}\n.comic-caption{\n  font-size:19px;font-weight:900;letter-spacing:.05em;color:#fff;line-height:1.18;\n  text-shadow:\n    -2px -2px 0 #341526, 2px -2px 0 #341526,\n    -2px  2px 0 #341526, 2px  2px 0 #341526,\n     0px -2px 0 #341526, 0px  2px 0 #341526,\n    -2px  0px 0 #341526, 2px  0px 0 #341526,\n     0px  4px 12px rgba(180,32,102,.42);\n}\n.comic-sub{\n  margin-top:5px;padding:2.5px 9px;border-radius:999px;font-size:10.5px;font-weight:700;\n  background:rgba(255,255,255,.94);color:var(--ink);border:1.5px solid var(--line-2);\n}\n\n/* 5 秒施术底部流光读条 */\n.hero-prog{\n  position:absolute;left:10px;right:10px;bottom:8px;z-index:3;\n  display:flex;align-items:center;gap:6px;\n}\n.hero-prog[hidden]{display:none}\n.hero-prog-track{\n  flex:1;height:8px;border-radius:999px;background:rgba(52,21,38,.18);\n  border:1.5px solid rgba(255,255,255,.9);overflow:hidden;\n}\n.hero-prog-fill{\n  height:100%;width:0%;border-radius:999px;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#e5488f 7px 14px);\n  background-size:28px 28px;animation:hlfxStripe .7s linear infinite;\n}\n.hero-prog-btn{\n  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--pink-deep);white-space:nowrap;\n}\n\n/* 纯屏放映沉浸态 */\n#shell.pure-mode .tgtbar,\n#shell.pure-mode .console-controls,\n#shell.pure-mode .subject-deck,\n#shell.pure-mode .subject-strip{display:none !important}\n#shell.pure-mode #v-console{display:flex;flex-direction:column;justify-content:center}\n#shell.pure-mode .hero-card{height:360px;margin-bottom:0}\n#shell.pure-mode .medallion-wrap{transform:scale(1.16)}\n#shell.pure-mode .comic-caption{font-size:27px;margin-top:14px}\n\n/* ---------- 已生效催眠槽位 & 失败警报条 ---------- */\n.active-strip{\n  padding:7px 9px;border-radius:12px;margin-bottom:8px;\n  background:rgba(255,255,255,.94);border:1.5px solid var(--line);\n}\n.active-strip[hidden]{display:none}\n.active-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px}\n.active-hd-acts{display:flex;align-items:center;gap:4px;flex:none}\n.active-hd button{font-size:10px;font-weight:800;color:var(--danger);padding:1px 6px;border-radius:6px;background:var(--danger-a14)}\n.active-hd button[hidden]{display:none}\n.effect-pills{display:flex;flex-wrap:wrap;gap:5px}\n.effect-pills:empty{display:none}\n.other-active-bar{\n  margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);\n  display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px;color:var(--dim);\n}\n.other-active-bar.solo{margin-top:0;padding-top:0;border-top:0}\n.other-active-bar[hidden]{display:none}\n.other-pill{\n  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;\n  font-size:10px;font-weight:700;background:#fff5fa;border:1px solid var(--line-2);color:var(--ink);\n}\n.other-pill.ice{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.other-pill.fail{background:#fff1f3;border-color:rgba(223,56,90,.46);color:#9f1b38}\n.fail-alert-acts{display:flex;flex-direction:column;gap:4px;flex:none}\n.fail-alert button.rescue-btn{background:var(--pink-soft);border-color:var(--line-2);color:var(--pink-deep)}\n.epill{\n  display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;\n  font-size:10.5px;font-weight:800;background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n.epill.ice{background:#eef8ff;border-color:#5eb8eb;color:#1b6fa3}\n.epill button{font-size:10px;color:var(--dim);padding:0 2px;line-height:1}\n.epill button:hover{color:var(--danger)}\n\n.fail-alert{\n  padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:11px;line-height:1.45;\n  background:#fff1f3;border:1.5px solid rgba(223,56,90,.46);color:#9f1b38;\n  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;\n}\n.fail-alert[hidden]{display:none}\n.fail-alert b{display:block;font-size:11.5px;margin-bottom:2px}\n.fail-alert button{\n  flex:none;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;\n  background:#fff;border:1px solid rgba(223,56,90,.42);color:#b91c3c;\n}\n\n/* ---------- 通用护眼卡片 ---------- */\n.panel{\n  padding:10px 11px;border-radius:var(--r);background:var(--card);\n  border:1.5px solid var(--line);margin-bottom:8px;\n  box-shadow:0 3px 12px rgba(229,72,143,.06);\n}\n.panel h3{\n  margin:0 0 8px;font-size:11.5px;letter-spacing:.04em;color:var(--ink);\n  display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:800;\n}\n.panel h3 span.badge{\n  font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);letter-spacing:0;\n}\n\n/* ---------- 8 种差异化催眠术式网格 ---------- */\n.spells-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}\n.sp-btn{\n  padding:7px 3px 6px;border-radius:11px;background:var(--card-2);\n  border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;\n  color:var(--dim);font-size:10px;font-weight:800;transition:all .14s;text-align:center;\n}\n.sp-btn b{font-size:14px;line-height:1;color:var(--pink-deep)}\n.sp-btn.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:var(--pink-deep);\n  color:#fff;box-shadow:0 4px 12px var(--pink-a38);\n}\n.sp-btn.on b{color:#fff}\n.sp-btn.ice b{color:#2185c5}\n.sp-btn.ice.on{background:linear-gradient(135deg,#66bdf0,#2185c5);border-color:#2185c5}\n.sp-btn.purp b{color:var(--acc)}\n.sp-btn.purp.on{background:linear-gradient(135deg,#b568e8,#8d32cf);border-color:#8d32cf}\n.sp-btn.wake b{color:#d97706}\n.sp-btn.wake.on{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#d97706}\n.sp-btn:disabled{opacity:.48;cursor:not-allowed}\n.mode-desc{\n  margin-top:7px;font-size:11px;color:var(--dim);line-height:1.45;\n  padding:6px 8px;border-radius:10px;background:var(--pink-soft);border:1px solid var(--line);\n}\n.mode-desc b{color:var(--pink-deep)}\n.sub-box{\n  margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);\n}\n.sub-box[hidden]{display:none}\n.sub-hd{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;\n  font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px;\n}\n.sub-hd small{font-size:9.5px;font-weight:700;color:var(--dim-2)}\n.expose-row{display:flex;gap:5px;margin-top:6px}\n.expose-row[hidden]{display:none}\n.expose-row .inp{padding:5.5px 8px;font-size:11px}\n.tpl-box{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2)}\n.tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}\n.tpl-btn{\n  padding:6px 7px;border-radius:10px;text-align:left;\n  background:#fff;border:1.5px solid var(--line);transition:all .14s;\n  display:flex;flex-direction:column;gap:2px;\n}\n.tpl-btn:hover{border-color:var(--pink-deep);background:var(--pink-soft)}\n.tpl-btn:active{transform:scale(.97)}\n.tpl-btn b{font-size:10.5px;color:var(--ink);font-weight:800;line-height:1.25}\n.tpl-btn small{font-size:9.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}\n\n/* ---------- 成功率调节 & 失败后果选择 ---------- */\n.rate-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}\n.rate-num{\n  font-size:20px;font-weight:900;color:var(--pink-deep);min-width:56px;\n  font-variant-numeric:tabular-nums;line-height:1;\n}\n.rate-num.low{color:var(--danger)}\n.rate-num.ok{color:var(--ok)}\n.rate-sl{flex:1}\n.chips{display:flex;flex-wrap:wrap;gap:5px}\n.chip{\n  padding:4.5px 8.5px;border-radius:9px;font-size:10.5px;font-weight:700;color:var(--dim);\n  background:var(--card-2);border:1.5px solid var(--line);transition:all .14s;\n}\n.chip.on{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}\n.chip:disabled{opacity:.45;cursor:not-allowed}\n\n/* ---------- 待传正文摘要草稿盒 ---------- */\n.draft-box{\n  padding:7px 10px;border-radius:11px;margin-bottom:7px;font-size:10.5px;line-height:1.45;\n  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--ink);\n  display:flex;align-items:center;justify-content:space-between;gap:8px;\n}\n.draft-box.armed{background:#ecfdf5;border-color:rgba(27,156,104,.5);color:#12593b}\n.draft-box.armed-fail{background:#fff1f3;border-color:rgba(223,56,90,.5);color:#9f1b38}\n.draft-box b{color:var(--pink-deep)}\n.draft-box.armed b{color:var(--ok)}\n.draft-box.armed-fail b{color:var(--danger)}\n.draft-box button{\n  flex:none;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;\n  background:#fff;border:1px solid var(--line-2);color:var(--pink-deep);\n}\n\n/* ---------- 暗示、实况、设置通用 ---------- */\n.rule-list{display:flex;flex-direction:column;gap:6px}\n.rule-item{\n  display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:11px;\n  background:#fff;border:1.5px solid var(--line);transition:all .15s;cursor:pointer;\n}\n.rule-item.on{background:var(--pink-soft);border-color:var(--pink-deep)}\n.rule-item.heavy.on{background:rgba(246,232,255,.94);border-color:var(--acc)}\n.rule-chk{\n  width:16px;height:16px;border-radius:5px;flex:none;margin-top:1px;\n  border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:transparent;background:#fff;\n}\n.rule-item.on .rule-chk{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff;font-weight:800}\n.rule-item.heavy.on .rule-chk{background:var(--acc);border-color:var(--acc);color:#fff}\n.rule-body{flex:1;min-width:0}\n.rule-title{font-size:11.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}\n.rule-title em{\n  font-style:normal;font-size:9.5px;padding:1px 6px;border-radius:6px;\n  background:var(--acc-a14);color:var(--acc);border:1px solid var(--acc-a38);\n}\n.rule-desc{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.45}\n.rule-del{font-size:11px;color:var(--dim-2);padding:2px 5px;border-radius:6px;flex:none}\n.rule-del:hover{color:var(--danger);background:var(--danger-a14)}\n.add-row{display:flex;gap:6px;margin-top:8px}\n.inp{\n  width:100%;padding:7px 9px;border-radius:10px;font-size:11.5px;\n  background:#fff;border:1.5px solid var(--line-2);color:var(--ink);outline:none;\n}\n.inp:focus{border-color:var(--pink-deep);box-shadow:0 0 0 3px var(--pink-a12)}\n.sbtn{\n  padding:7px 11px;border-radius:10px;font-size:11.5px;font-weight:800;white-space:nowrap;\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border:1px solid var(--pink-deep);\n  color:#fff;transition:all .14s;box-shadow:0 2px 8px var(--pink-a22);\n}\n.sbtn:active{transform:scale(.96)}\n.sbtn.ghost{background:#fff;border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}\n.sbtn.danger{background:var(--danger);border-color:var(--danger);color:#fff}\n.imprint-log{display:flex;flex-direction:column;gap:5px;max-height:168px;overflow-y:auto}\n.imp-row{\n  display:flex;justify-content:space-between;align-items:flex-start;gap:6px;\n  padding:6px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:10.5px;line-height:1.4;\n}\n.imp-row time{font-size:9.5px;color:var(--dim-2);white-space:nowrap}\n\n.mind-feed{display:flex;flex-direction:column;gap:8px}\n.msg-card{\n  padding:10px 11px;border-radius:13px;background:#fff;border:1.5px solid var(--line);\n  font-size:12px;line-height:1.62;color:var(--ink);box-shadow:0 3px 10px rgba(229,72,143,.07);\n}\n.msg-card.user{background:var(--pink-soft);border-color:var(--line-2)}\n.msg-card.fail{background:#fff4f6;border-color:rgba(223,56,90,.42)}\n.msg-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:var(--dim-2);margin-bottom:5px}\n.msg-meta b{color:var(--pink-deep);font-size:10.5px}\n.msg-card.fail .msg-meta b{color:var(--danger)}\n.msg-delta{\n  display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:7px;\n  background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--line);\n}\n.msg-card.fail .msg-delta{background:#ffe6eb;color:var(--danger);border-color:rgba(223,56,90,.3)}\n.msg-heart{\n  margin-top:7px;padding:6px 9px;border-radius:9px;\n  background:rgba(248,236,255,.92);border:1px solid var(--acc-a38);\n  font-size:11px;color:#5e2285;line-height:1.45;font-weight:600;\n}\n.msg-heart b{color:var(--acc);font-size:10px;margin-right:4px}\n.empty-tip{text-align:center;padding:28px 14px;color:var(--dim);font-size:11.5px;line-height:1.6}\n\n.mount-box{\n  padding:10px 11px;border-radius:14px;background:#fff;border:1.5px solid var(--line-2);margin-bottom:9px;\n}\n.mount-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}\n.mount-hd b{font-size:12px}\n.tag-st{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:800}\n.tag-st.ok{background:var(--ok-a14);color:var(--ok);border:1px solid rgba(27,156,104,.4)}\n.tag-st.off{background:var(--pink-soft);color:var(--pink-deep);border:1px solid var(--line-2)}\n.mount-note{font-size:10.5px;color:var(--dim);line-height:1.5;margin-bottom:8px}\n.btn-row{display:flex;gap:6px;flex-wrap:wrap}\n.row-sw{\n  display:flex;justify-content:space-between;align-items:center;gap:10px;\n  padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px;\n}\n.row-sw:last-child{border-bottom:0;padding-bottom:0}\n.row-sw small{display:block;font-size:10px;color:var(--dim);margin-top:2px;line-height:1.35}\n.sw{\n  width:42px;height:23px;border-radius:99px;flex:none;position:relative;\n  background:rgba(124,74,100,.22);border:1.5px solid var(--line-2);transition:background .2s;\n}\n.sw::after{\n  content:\"\";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;\n  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .2s;\n}\n.sw.on{background:var(--pink-deep);border-color:var(--pink-deep)}\n.sw.on::after{transform:translateX(19px)}\n.heavy-drawer{\n  margin:4px 0 8px;padding:9px 10px;border-radius:12px;\n  background:rgba(248,238,255,.92);border:1.5px solid var(--acc-a38);\n}\n.heavy-drawer[hidden]{display:none}\n.heavy-drawer-hd{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;\n  font-size:11px;font-weight:800;color:var(--acc);\n}\n.heavy-drawer-acts{display:flex;align-items:center;gap:5px}\n.heavy-drawer-acts button{\n  font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;\n  background:#fff;border:1px solid var(--acc-a38);color:var(--acc);\n}\n.heavy-drawer-note{\n  margin-top:7px;font-size:10px;line-height:1.45;color:var(--dim);\n}\n.heavy-drawer-note.warn{color:var(--danger);font-weight:700}\n.modal-card.heavy-warn{border-color:var(--acc)}\n.modal-card.heavy-warn h4{color:var(--acc)}\n.modal-note-list{\n  margin:0 0 11px;padding:8px 10px 8px 22px;border-radius:10px;\n  background:rgba(248,238,255,.88);border:1px solid var(--acc-a38);\n  font-size:10.5px;line-height:1.55;color:var(--ink);\n}\n.modal-note-list li{margin-bottom:3px}\n.modal-note-list li:last-child{margin-bottom:0}\n.ctl{margin-bottom:9px}\n.ctl:last-child{margin-bottom:0}\n.ctl-hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);font-weight:700;margin-bottom:4px}\n.ctl-hd b{color:var(--pink-deep);font-variant-numeric:tabular-nums}\ninput[type=range]{\n  width:100%;height:6px;-webkit-appearance:none;appearance:none;\n  border-radius:99px;background:rgba(229,72,143,.22);outline:none;cursor:pointer;\n}\ninput[type=range]::-webkit-slider-thumb{\n  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;\n  background:var(--pink-deep);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(229,72,143,.45);\n}\ndetails.fold{\n  border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);\n  margin-bottom:8px;overflow:hidden;\n}\ndetails.fold summary{\n  list-style:none;cursor:pointer;padding:9px 11px;font-size:11.5px;font-weight:800;\n  color:var(--ink);display:flex;justify-content:space-between;align-items:center;\n}\ndetails.fold summary::-webkit-details-marker{display:none}\ndetails.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--line)}\n.fold-body{padding:9px 11px}\n.pre-box{\n  margin:0;padding:8px 9px;border-radius:10px;background:#fff;\n  border:1px solid var(--line);font-size:10.5px;line-height:1.5;color:var(--ink);\n  white-space:pre-wrap;word-break:break-word;max-height:240px;overflow-y:auto;\n  font-family:ui-monospace,Consolas,monospace;\n}\n\n/* ---------- 底部施术操作栏 & 导航 ---------- */\n.dock{\n  position:relative;z-index:6;flex:none;\n  border-top:1.5px solid var(--line-2);\n  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);\n  padding:8px 12px calc(var(--safe-b) + 6px);\n}\n@keyframes resistGlitch{\n  0%,100%{transform:translate(0,0)}\n  20%{transform:translate(-4px,1px)}\n  40%{transform:translate(4px,-1px)}\n  60%{transform:translate(-3px,-1px)}\n  80%{transform:translate(3px,1px)}\n}\n.resist-bar{display:flex;gap:6px;margin-bottom:7px}\n.resist-bar[hidden]{display:none}\n.resist-bar.is-glitch{animation:resistGlitch .34s linear 2}\n.sbtn.hijacked{\n  background:linear-gradient(135deg,#ff6eb4,#c82368);border-color:#c82368;color:#fff;\n  box-shadow:0 0 14px rgba(229,72,143,.52);\n}\n.pwr-wrap{display:flex;flex-direction:column;gap:6px;margin-bottom:7px}\n.say-row{display:flex;gap:5px}\n.say-row .inp{padding:6px 9px;font-size:11.5px}\n.pwr-row{display:grid;grid-template-columns:1.45fr 1fr;gap:6px}\n.pwr-main{\n  padding:9px 8px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.04em;\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;\n  box-shadow:0 4px 14px var(--pink-a38);transition:all .14s;\n}\n.pwr-main.casting{background:linear-gradient(135deg,#b845e5,#e5488f)}\n.pwr-main:active{transform:scale(.97)}\n.pwr-sub{\n  padding:9px 6px;border-radius:12px;font-size:11px;font-weight:800;\n  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--pink-deep);transition:all .14s;\n}\n.pwr-sub.armed{background:#ecfdf5;border-color:var(--ok);color:var(--ok)}\n.pwr-sub:active{transform:scale(.97)}\n.pwr-main:disabled,.pwr-sub:disabled{opacity:.55;cursor:not-allowed}\n.tabs{display:flex;align-items:stretch;gap:4px}\n.tab{\n  flex:1;padding:5px 2px;border-radius:10px;font-size:10px;color:var(--dim);\n  display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;transition:all .14s;\n}\n.tab b{font-size:14px;line-height:1}\n.tab.on{background:var(--pink-soft);color:var(--pink-deep)}\n\n/* ---------- 弹窗 & 吐司 ---------- */\n.modal-mask{\n  position:absolute;inset:0;z-index:20;background:rgba(46,16,32,.56);\n  backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;\n}\n.modal-mask[hidden]{display:none}\n.modal-card{\n  width:100%;max-width:340px;padding:14px;border-radius:18px;\n  background:#fff;border:2px solid var(--pink);box-shadow:0 20px 50px rgba(52,21,38,.4);\n}\n.modal-card h4{margin:0 0 6px;font-size:13.5px;color:var(--pink-deep)}\n.modal-card p{margin:0 0 10px;font-size:11px;color:var(--dim);line-height:1.5}\n.toast{\n  position:absolute;left:50%;bottom:124px;transform:translateX(-50%) translateY(12px);\n  z-index:30;pointer-events:none;opacity:0;transition:opacity .22s,transform .22s;\n  max-width:88%;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;\n  background:rgba(52,21,38,.92);border:1.5px solid var(--pink);color:#fff;\n  box-shadow:0 10px 26px rgba(52,21,38,.4);text-align:center;\n}\n.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}\n\n/* ---------- 正文位置 5 秒施术 & 成败横幅（预览与酒馆正文共源样式） ---------- */\n@keyframes hlfxPulse{0%{transform:scale(.62);opacity:.92}100%{transform:scale(1.55);opacity:0}}\n@keyframes hlfxSpin{to{transform:rotate(360deg)}}\n@keyframes hlfxStripe{from{background-position:0 0}to{background-position:28px 0}}\n@keyframes hlfxBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}\n@keyframes hlfxBurst{0%{box-shadow:0 0 0 0 rgba(255,104,174,.78)}100%{box-shadow:0 0 0 18px rgba(255,104,174,0)}}\n@keyframes hlfxDots{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}\n@keyframes hlfxFailShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}\n.hlfx-wrap{margin:0 0 10px;position:relative;font-family:var(--font,\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif)}\n.hlfx-card{\n  position:relative;overflow:hidden;border-radius:14px;padding:9px 11px;\n  background:linear-gradient(135deg,rgba(255,250,253,.96),rgba(255,232,244,.94));\n  border:1.5px solid rgba(229,72,143,.48);color:#341526;\n  box-shadow:0 5px 18px rgba(229,72,143,.18);transition:opacity .25s,border-color .25s,box-shadow .25s;\n}\n.hlfx-card.is-live::before{\n  content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.14;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#fff 7px 14px);\n  background-size:28px 28px;animation:hlfxStripe 1.0s linear infinite;\n}\n.hlfx-card.is-burst{animation:hlfxBurst .65s ease-out}\n.hlfx-card.is-success{\n  background:linear-gradient(135deg,rgba(255,248,253,.97),rgba(243,254,248,.96));\n  border-color:rgba(27,156,104,.55);box-shadow:0 5px 18px rgba(27,156,104,.18);\n}\n.hlfx-card.is-fail{\n  background:linear-gradient(135deg,rgba(255,244,246,.97),rgba(255,225,232,.95));\n  border-color:rgba(223,56,90,.62);color:#5c1122;box-shadow:0 5px 18px rgba(223,56,90,.22);\n  animation:hlfxFailShake .42s ease;\n}\n.hlfx-card.is-user{\n  background:linear-gradient(135deg,rgba(255,244,247,.96),rgba(255,220,231,.95));\n  border-color:rgba(216,42,92,.58);box-shadow:0 5px 18px rgba(216,42,92,.22);\n}\n.hlfx-card.is-frozen{\n  background:linear-gradient(135deg,rgba(242,250,255,.96),rgba(222,243,255,.95));\n  border-color:rgba(76,169,224,.55);color:#14354d;box-shadow:0 5px 16px rgba(76,169,224,.20);\n}\n.hlfx-card.is-armed{\n  background:linear-gradient(135deg,rgba(244,254,249,.96),rgba(228,250,240,.95));\n  border-color:rgba(27,156,104,.52);color:#134a33;\n}\n.hlfx-card.is-done{\n  opacity:.82;padding:6px 10px;background:rgba(255,248,252,.88);\n  border-color:rgba(229,72,143,.24);box-shadow:none;\n}\n.hlfx-top{position:relative;z-index:1;display:flex;align-items:center;gap:9px}\n.hlfx-orb{\n  position:relative;width:32px;height:32px;flex:none;border-radius:50%;\n  background:#fff;border:2px solid #341526;display:grid;place-items:center;\n}\n.hlfx-orb i{position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff78b8;opacity:0;pointer-events:none}\n.hlfx-card.is-live .hlfx-orb i.r1{animation:hlfxPulse 1.3s ease-out infinite}\n.hlfx-card.is-live .hlfx-orb i.r2{animation:hlfxPulse 1.3s ease-out .65s infinite}\n.hlfx-card.is-fail .hlfx-orb i{border-color:#df385a}\n.hlfx-card.is-success .hlfx-orb i{border-color:#1b9c68}\n.hlfx-card.is-frozen .hlfx-orb i{border-color:#5eb8eb;animation:none;opacity:.45}\n.hlfx-orb svg{width:22px;height:22px;display:block}\n.hlfx-card.is-live .hlfx-orb .hlfx-heart{transform-origin:50% 50%;animation:hlfxBeat .9s ease-in-out infinite}\n.hlfx-card.is-live .hlfx-orb .hlfx-dash{transform-origin:50% 50%;animation:hlfxSpin 3.6s linear infinite}\n.hlfx-main{flex:1;min-width:0}\n.hlfx-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}\n.hlfx-title{font-size:12.5px;font-weight:900;color:#c92472;letter-spacing:.03em}\n.hlfx-card.is-success .hlfx-title{color:#15784f}\n.hlfx-card.is-fail .hlfx-title{color:#be123c}\n.hlfx-card.is-frozen .hlfx-title{color:#1b6fa3}\n.hlfx-card.is-armed .hlfx-title{color:#15784f}\n.hlfx-card.is-done .hlfx-title{font-size:11.5px;color:#7c4a64}\n.hlfx-badge{\n  font-size:10px;font-weight:800;padding:1.5px 7px;border-radius:999px;\n  background:#fff;border:1px solid rgba(229,72,143,.35);color:#7c4a64;white-space:nowrap;\n}\n.hlfx-badge.gen{background:#e5488f;border-color:#e5488f;color:#fff}\n.hlfx-badge.ok{background:#1b9c68;border-color:#1b9c68;color:#fff}\n.hlfx-badge.fail{background:#df385a;border-color:#df385a;color:#fff}\n.hlfx-dots{display:inline-flex;gap:2px;margin-left:3px;vertical-align:middle}\n.hlfx-dots b{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;display:inline-block;animation:hlfxDots 1.0s infinite}\n.hlfx-dots b:nth-child(2){animation-delay:.18s}\n.hlfx-dots b:nth-child(3){animation-delay:.36s}\n.hlfx-sub{font-size:10.5px;color:#7c4a64;margin-top:2px;font-weight:600;line-height:1.35}\n.hlfx-card.is-fail .hlfx-sub{color:#9f1b38}\n.hlfx-card.is-frozen .hlfx-sub{color:#3c6a8a}\n.hlfx-card.is-armed .hlfx-sub{color:#206d4d}\n.hlfx-bar{position:relative;z-index:1;height:6px;margin-top:7px;border-radius:99px;background:rgba(229,72,143,.16);overflow:hidden}\n.hlfx-bar i{\n  display:block;height:100%;border-radius:99px;transition:width .12s linear;\n  background:repeating-linear-gradient(-45deg,#ff83bc 0 7px,#e5488f 7px 14px);background-size:28px 28px;\n}\n.hlfx-card.is-live .hlfx-bar i{animation:hlfxStripe .75s linear infinite}\n.hlfx-card.is-success .hlfx-bar i{background:linear-gradient(90deg,#34d399,#1b9c68);animation:none}\n.hlfx-card.is-fail .hlfx-bar i{background:linear-gradient(90deg,#fb7185,#df385a);animation:none}\n.hlfx-card.is-frozen .hlfx-bar i{background:linear-gradient(90deg,#7ecdf8,#3b9bd9);animation:none}\n.hlfx-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}\n.hlfx-tags span{\n  font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:6px;\n  background:rgba(255,255,255,.88);border:1px solid rgba(229,72,143,.28);color:#8f3060;\n}\n.hlfx-acts{display:flex;align-items:center;gap:4px;flex:none}\n.hlfx-btn{\n  font-size:10px;font-weight:800;padding:3px 7px;border-radius:8px;cursor:pointer;\n  background:#fff;border:1px solid rgba(229,72,143,.35);color:#c92472;line-height:1.2;\n}\n.hlfx-btn:hover{background:#ffe6f2}\n.hlfx-card.is-slim{padding:6px 10px}\n.hlfx-card.is-slim .hlfx-orb{width:24px;height:24px}\n.hlfx-card.is-slim .hlfx-orb svg{width:16px;height:16px}\n.hlfx-card.is-slim .hlfx-bar,.hlfx-card.is-slim .hlfx-tags,.hlfx-card.is-done .hlfx-bar,.hlfx-card.is-done .hlfx-tags{display:none}\n\n/* ---------- 剧情引入按钮 & 弹窗 & 世界观/皮肤包管理卡片 ---------- */\n.say-row{display:flex;align-items:center;gap:6px}\n.say-row .inp{flex:1;min-width:0}\n.intro-trigger{\n  flex:none;font-size:10.5px;font-weight:800;padding:7px 9px;border-radius:10px;white-space:nowrap;\n  background:var(--pink-soft);border:1.5px solid var(--line-2);color:var(--pink-deep);\n}\n.intro-trigger.on{\n  background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff;\n  box-shadow:0 2px 8px var(--pink-a38);\n}\n.world-pill{\n  font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n  margin-left:4px;vertical-align:middle;\n}\n.world-custom-row{display:flex;flex-direction:column;gap:6px;margin-top:7px}\n.world-custom-row[hidden]{display:none}\n.skin-pack-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}\n.skin-card{\n  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;\n  background:var(--card-2);border:1.5px solid var(--line);transition:border-color .15s,box-shadow .15s;\n}\n.skin-card.active{border-color:var(--pink-deep);box-shadow:0 3px 12px var(--pink-a22)}\n.skin-swatches{display:flex;align-items:center;flex:none}\n.skin-swatches i{\n  width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.92);\n  box-shadow:0 1px 4px rgba(0,0,0,.18);margin-left:-5px;display:block;\n}\n.skin-swatches i:first-child{margin-left:0}\n.skin-meta{flex:1;min-width:0}\n.skin-meta b{display:block;font-size:11.5px;color:var(--ink);line-height:1.25}\n.skin-meta small{display:block;font-size:9.5px;color:var(--dim);margin-top:2px;line-height:1.35}\n.skin-acts{display:flex;align-items:center;gap:4px;flex:none}\n.skin-btn{\n  font-size:10px;font-weight:800;padding:4px 8px;border-radius:8px;white-space:nowrap;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n.skin-btn.primary{background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-color:transparent;color:#fff}\n.skin-btn.ok{background:var(--ok-a14);border-color:rgba(27,156,104,.35);color:var(--ok)}\n.skin-btn.del{background:var(--danger-a14);border-color:rgba(223,56,90,.28);color:var(--danger)}\n.skin-btn:disabled{opacity:.55;cursor:wait}\n.intro-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}\n.intro-preset{\n  text-align:left;padding:7px 8px;border-radius:10px;background:var(--card-2);\n  border:1.5px solid var(--line);transition:border-color .15s;\n}\n.intro-preset.on,.intro-preset:hover{border-color:var(--pink-deep);background:var(--pink-soft)}\n.intro-preset b{display:block;font-size:11px;color:var(--ink)}\n.intro-preset small{display:block;font-size:9.5px;color:var(--dim);margin-top:2px;line-height:1.3}\n.intro-ta{\n  width:100%;min-height:74px;padding:8px 10px;border-radius:10px;resize:vertical;\n  background:#fff;border:1.5px solid var(--line-2);font-size:11.5px;line-height:1.45;color:var(--ink);\n  margin-bottom:9px;\n}\n.intro-holder-bar{\n  display:flex;align-items:center;justify-content:space-between;gap:6px;\n  padding:6px 8px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);\n  font-size:10.5px;color:var(--dim);margin-bottom:8px;\n}\n.intro-holder-bar b{color:var(--ink)}\n.intro-holder-bar button{\n  font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;\n  background:var(--pink-soft);border:1px solid var(--line-2);color:var(--pink-deep);\n}\n\n@media (prefers-reduced-motion:reduce){\n  *{transition-duration:.01ms !important;animation-duration:.01ms !important}\n  .hlfx-card::before,.hlfx-orb i,.hlfx-orb .hlfx-heart,.hlfx-orb .hlfx-dash,.hlfx-bar i,.hlfx-dots b,.hero-prog-fill{animation:none !important}\n}\n";
+  var HTML = "<div id=\"shell\" data-skin=\"modern\">\n  <style id=\"skin-pack-style\"></style>\n  <div class=\"phone-cam\" aria-hidden=\"true\"></div>\n  <canvas id=\"full-cv\"></canvas>\n\n  <!-- ============ 顶栏 ============ -->\n  <header class=\"bar\">\n    <div class=\"brand\">\n      <div class=\"logo\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 28 28\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"14\" cy=\"14\" r=\"12\" fill=\"#fff\"/>\n          <circle cx=\"14\" cy=\"14\" r=\"10.2\" fill=\"none\" stroke=\"#ff83bc\" stroke-width=\"2.4\"/>\n          <circle cx=\"14\" cy=\"14\" r=\"6\" fill=\"none\" stroke=\"#ff83bc\" stroke-width=\"2.2\"/>\n          <path d=\"M14 16.8s-3.6-2.3-3.6-4.4a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 2.1-3.6 4.4-3.6 4.4z\" fill=\"#e5488f\"/>\n        </svg>\n      </div>\n      <div class=\"brand-txt\">\n        <b>HYPNO<i>·</i>LINK</b>\n        <small id=\"brand-sub\">v0.8.0 · 世界观×多人判定仪</small>\n      </div>\n    </div>\n    <span class=\"pill-stat\" id=\"run-pill\"><i></i><span id=\"run-pill-txt\">待施术</span></span>\n    <button class=\"bar-btn\" id=\"btn-pure\" type=\"button\" title=\"纯屏放映（切换全屏粉白同心环）\" aria-label=\"纯屏放映\">◎</button>\n    <button class=\"bar-btn\" id=\"btn-size\" type=\"button\" title=\"切换全屏/窗口\" aria-label=\"切换全屏\">⤢</button>\n    <button class=\"bar-btn\" id=\"btn-close\" type=\"button\" aria-label=\"收起面板\">✕</button>\n  </header>\n\n  <!-- ============ 作用对象两段切换 ============ -->\n  <div class=\"tgtbar\" id=\"tgt-bar\" role=\"tablist\" aria-label=\"催眠操控关系\">\n    <button type=\"button\" data-tgt=\"char\" class=\"on\">你催眠 TA</button>\n    <button type=\"button\" data-tgt=\"user\">TA 催眠你</button>\n  </div>\n\n  <!-- ============ 页签一：单次施术台 ============ -->\n  <section class=\"stage\" id=\"v-console\">\n    <div class=\"subject-deck\" id=\"subject-deck\">\n      <div class=\"subject-strip\" id=\"subject-strip\" hidden>\n        <span class=\"subject-main-txt\">受术目标：<b id=\"subject-label\">未指定</b><button type=\"button\" class=\"world-pill\" id=\"btn-world-jump\" title=\"切换世界观介质与皮肤\">◎ 现代</button></span>\n        <div class=\"subject-acts\">\n          <button type=\"button\" id=\"btn-pick-subject\">换人</button>\n          <button type=\"button\" id=\"btn-add-target\" title=\"添加同场人物独立追踪（最多5人）\">+ 加人</button>\n          <button type=\"button\" class=\"tbtn-group\" id=\"btn-toggle-group\" title=\"切换对在场全员群体施术\">🌐 全员</button>\n        </div>\n      </div>\n      <div class=\"target-chips-row\" id=\"target-chips-row\" hidden></div>\n      <div class=\"group-roll-bar\" id=\"group-roll-bar\" hidden>\n        <span class=\"grb-lbl\">群体判定</span>\n        <div class=\"chips\" id=\"group-roll-chips\"></div>\n        <div class=\"group-roll-hint\" id=\"group-roll-hint\" hidden></div>\n      </div>\n    </div>\n\n    <!-- 5 秒施术回显屏（操控者护眼局部小屏 / 受术者破框全屏） -->\n    <div class=\"hero-card\" id=\"hero-stage\" title=\"轻点小屏预览波纹；施术中可点击读条旁快进\">\n      <canvas id=\"mini-cv\"></canvas>\n      <div class=\"hero-inner\">\n        <div class=\"hero-badges\">\n          <span class=\"hero-pill\" id=\"hero-spell-tag\">术式：<b>绝对服从</b></span>\n          <button type=\"button\" class=\"hero-pill\" id=\"hero-rate-tag\" title=\"点击前往设置页调整成功率与失败后果\">成功率 <b>75%</b> ⚙</button>\n        </div>\n        <div class=\"hero-row\">\n          <div class=\"medallion-wrap\" id=\"medallion-wrap\">\n            <svg class=\"medallion-ring\" viewBox=\"0 0 146 146\" aria-hidden=\"true\">\n              <circle class=\"trk\" cx=\"73\" cy=\"73\" r=\"66\"/>\n              <circle class=\"cast-arc\" id=\"ring-cast\" cx=\"73\" cy=\"73\" r=\"66\" stroke-dasharray=\"0 414.7\"/>\n            </svg>\n            <div class=\"core-medallion\" id=\"core-medallion\"></div>\n            <div class=\"pct-float\" id=\"hero-pct-pill\"><b id=\"val-pct\">待命</b></div>\n          </div>\n          <div class=\"hero-txt\">\n            <div class=\"comic-caption\" id=\"comic-caption\">准备施术~</div>\n            <div class=\"comic-sub\" id=\"val-status-sub\">选好术式与意识层次，5 秒直出成败</div>\n          </div>\n        </div>\n      </div>\n      <div class=\"hero-prog\" id=\"hero-prog\" hidden>\n        <div class=\"hero-prog-track\"><div class=\"hero-prog-fill\" id=\"hero-prog-fill\"></div></div>\n        <button type=\"button\" class=\"hero-prog-btn\" id=\"btn-skip-cast\">快进</button>\n        <button type=\"button\" class=\"hero-prog-btn\" id=\"btn-cancel-cast\">中止</button>\n      </div>\n    </div>\n\n    <div class=\"console-controls\">\n      <!-- 当前已生效催眠效果槽 -->\n      <div class=\"active-strip\" id=\"active-strip\" hidden>\n        <div class=\"active-hd\">\n          <span id=\"active-strip-title\">当前已生效催眠（0 项）</span>\n          <div class=\"active-hd-acts\">\n            <button type=\"button\" id=\"btn-clear-effects\">全部解除</button>\n            <button type=\"button\" id=\"btn-clear-all-targets\" hidden>全员清空</button>\n          </div>\n        </div>\n        <div class=\"effect-pills\" id=\"effect-pills\"></div>\n        <div class=\"other-active-bar\" id=\"other-active-bar\" hidden></div>\n      </div>\n\n      <!-- 施术失败警报条 -->\n      <div class=\"fail-alert\" id=\"fail-alert\" hidden>\n        <div>\n          <b id=\"fail-alert-title\">✕ 上次施术失败</b>\n          <span id=\"fail-alert-desc\"></span>\n        </div>\n        <div class=\"fail-alert-acts\">\n          <button type=\"button\" id=\"btn-rescue-target\" class=\"rescue-btn\" hidden>切去救场</button>\n          <button type=\"button\" id=\"btn-dismiss-fail\">知道了</button>\n        </div>\n      </div>\n\n      <!-- 8 种独立催眠术式 -->\n      <div class=\"panel\" id=\"spells-panel\">\n        <h3>选择催眠术式（一击施术完毕） <span class=\"badge\" id=\"spell-badge\">绝对服从</span></h3>\n        <div class=\"spells-grid\" id=\"spells-grid\"></div>\n        <div class=\"mode-desc\" id=\"spell-desc\"></div>\n        <div class=\"sub-box\" id=\"ignore-subbar\" hidden>\n          <div class=\"sub-hd\"><span>认知蒙蔽模式</span><small>可对单个旁观者破口制造抓包反差</small></div>\n          <div class=\"chips\" id=\"ignore-mode-chips\"></div>\n          <div class=\"expose-row\" id=\"expose-row\" hidden>\n            <input class=\"inp\" id=\"inp-expose-who\" placeholder=\"指定要解除遮蔽的旁观者（如：推门进来的同事/路过好友）\">\n          </div>\n        </div>\n        <div class=\"sub-box\" id=\"layer-box\">\n          <div class=\"sub-hd\"><span>受术意识层次（体感反差）</span><small id=\"layer-badge\">随术式默认</small></div>\n          <div class=\"chips\" id=\"layer-chips\"></div>\n          <div class=\"mode-desc\" id=\"layer-desc\" style=\"margin-top:6px\"></div>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- ============ 页签二：暗示与常识改写库 ============ -->\n  <section class=\"stage\" id=\"v-imprint\" hidden>\n    <div class=\"subject-strip\" id=\"content-mode-bar\">\n      <span>当前内容档位：<b id=\"content-mode-txt\">自适应 · NSFW · 常规露骨</b></span>\n      <button type=\"button\" id=\"btn-goto-cfg\">开关设置</button>\n    </div>\n\n    <div class=\"panel\">\n      <h3>后催眠触发词库（供「⚡ 后催眠」术式植入） <span class=\"badge\" id=\"cnt-triggers\">0 已勾选</span></h3>\n      <div class=\"rule-list\" id=\"list-triggers\"></div>\n      <div class=\"add-row\">\n        <input class=\"inp\" id=\"inp-trig-key\" placeholder=\"触发词/动作（如：弹响指）\" style=\"max-width:42%\">\n        <input class=\"inp\" id=\"inp-trig-eff\" placeholder=\"条件反射反应…\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-add-trig\">添</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>常识改写规则库（供「✦ 常识改写」术式刻入） <span class=\"badge\" id=\"cnt-rewrites\">0 已勾选</span></h3>\n      <div class=\"rule-list\" id=\"list-rewrites\"></div>\n      <div class=\"add-row\">\n        <input class=\"inp\" id=\"inp-rw-title\" placeholder=\"规则名\" style=\"max-width:34%\">\n        <input class=\"inp\" id=\"inp-rw-desc\" placeholder=\"改写后的常识或认知内容…\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-add-rw\">添</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>唤醒解除后的记忆残留</h3>\n      <div class=\"chips\" id=\"post-chips\"></div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>潜意识已刻录档案 <span class=\"badge\" id=\"cnt-imprints\">0 条</span></h3>\n      <div class=\"imprint-log\" id=\"imprint-log\"></div>\n      <div class=\"btn-row\" style=\"margin-top:8px\">\n        <button type=\"button\" class=\"sbtn ghost\" id=\"btn-clear-imprints\">清空档案</button>\n      </div>\n    </div>\n  </section>\n\n  <!-- ============ 页签三：实况与模拟正文 ============ -->\n  <section class=\"stage\" id=\"v-mind\" hidden>\n    <div class=\"panel\" style=\"margin-bottom:8px\">\n      <h3>附带施术指令 / 口头命令 <span class=\"badge\" id=\"mind-env-badge\">本地模拟</span></h3>\n      <div class=\"add-row\" style=\"margin-top:0\">\n        <input class=\"inp\" id=\"mind-input\" placeholder=\"输入具体催眠命令（如：忘了刚才的事、原地站好…）\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-mind-send\">施术</button>\n      </div>\n      <div class=\"chips\" id=\"quick-whispers\" style=\"margin-top:7px\"></div>\n      <div class=\"tpl-box\">\n        <div class=\"sub-hd\"><span>场景导演模板（点选填框后改括号内容）</span><small>自动切至对应术式</small></div>\n        <div class=\"tpl-grid\" id=\"scene-templates\"></div>\n      </div>\n    </div>\n\n    <div id=\"preview-chat-fx\"></div>\n    <div class=\"mind-feed\" id=\"mind-feed\"></div>\n  </section>\n\n  <!-- ============ 页签四：设置与世界书 ============ -->\n  <section class=\"stage\" id=\"v-config\" hidden>\n    <div class=\"mount-box\">\n      <div class=\"mount-hd\">\n        <b>当前角色卡 · 催眠世界书装配</b>\n        <span class=\"tag-st off\" id=\"wb-status-tag\">本地预览</span>\n      </div>\n      <div class=\"mount-note\" id=\"wb-status-note\">未检测到酒馆助手，当前为全功能离线模拟预览模式；导入酒馆助手后将自动同步至当前角色卡。</div>\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"btn-mount\">装配到当前卡</button>\n        <button type=\"button\" class=\"sbtn danger\" id=\"btn-unmount\">彻底清理并解绑</button>\n      </div>\n    </div>\n\n    <!-- 世界观介质（极省 Token 动态注入） & 扩展皮肤包（按需下载/卸载） -->\n    <div class=\"panel\" id=\"world-skin-panel\">\n      <h3>世界观介质 &amp; 整套皮肤包 <span class=\"badge\" id=\"skin-storage-badge\">本地占用 0 KB</span></h3>\n      <div style=\"font-size:10.5px;color:var(--dim);margin-bottom:6px;line-height:1.4\">\n        <b>当前世界观与催眠介质</b>（仅向 AI 注入当前所选的 ~65 字规则，不堆砌多份世界书，极致省 Token）\n      </div>\n      <div class=\"chips\" id=\"world-chips\"></div>\n      <div class=\"world-custom-row\" id=\"world-custom-row\" hidden>\n        <input class=\"inp\" id=\"inp-custom-world\" placeholder=\"自定义世界观（如：克苏鲁民国 / 校园怪谈 / 蒸汽朋克）\">\n        <input class=\"inp\" id=\"inp-custom-medium\" placeholder=\"自定义催眠介质（如：镀银怀表 / 红色眼镜 / 灵异磁带）\">\n      </div>\n      <div class=\"mode-desc\" id=\"world-medium-desc\" style=\"margin-top:6px\"></div>\n      <div class=\"row-sw\" style=\"margin-top:8px\">\n        <div><b>切换世界观时自动启用已下载皮肤</b><small>未下载的扩展皮肤不会强制下载，可按喜好手动挑选占用空间</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-skin-follow\" aria-label=\"世界观联动皮肤开关\"></button>\n      </div>\n      <div class=\"skin-pack-list\" id=\"skin-pack-list\"></div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>成人内容与尺度开关 <span class=\"badge\" id=\"cfg-tier-badge\">NSFW · 常规露骨</span></h3>\n      <div class=\"row-sw\">\n        <div><b>NSFW 成人内容</b><small>总开关：开启解锁成人情欲术式与互动描写；关闭切为纯心理催眠（SFW）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-nsfw\" aria-label=\"NSFW 成人内容开关\"></button>\n      </div>\n      <div class=\"row-sw\" id=\"row-explicit\">\n        <div><b>露骨直写（关＝忍耐暗爽）</b><small>仅 NSFW 下生效：关闭后不直写器官体液，改写失焦、腿软、语滞与克制不住的服从</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-explicit\" aria-label=\"露骨直写开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>极限支配与改造</b><small>默认关闭；开启后展开高阶内容面板，支持按个人偏好逐项启用或屏蔽（开启将联动启用 NSFW）</small></div>\n        <button type=\"button\" class=\"sw\" id=\"sw-heavy\" aria-label=\"极限支配与改造开关\"></button>\n      </div>\n      <div class=\"heavy-drawer\" id=\"heavy-drawer\" hidden>\n        <div class=\"heavy-drawer-hd\">\n          <span>已展开 · 极限支配与改造子项 <b id=\"heavy-cnt-txt\">(4/4)</b></span>\n          <div class=\"heavy-drawer-acts\">\n            <button type=\"button\" id=\"btn-heavy-all\">全选</button>\n            <button type=\"button\" id=\"btn-heavy-imprint\">去暗示页</button>\n          </div>\n        </div>\n        <div class=\"rule-list\" id=\"heavy-opts-list\"></div>\n        <div class=\"heavy-drawer-note\" id=\"heavy-drawer-note\">未勾选的子项将自动写入 AI 禁止清单并同步隐藏对应暗示条目；已装配角色卡请点上方「装配到当前卡」刷新。</div>\n      </div>\n      <div class=\"row-sw\" style=\"display:block\">\n        <div style=\"margin-bottom:6px\"><b>受术者生理适配</b><small>默认「自适应」完全跟角色卡原设性别与关系走，也可显式指定女体 / 男体 / 双性</small></div>\n        <div class=\"chips\" id=\"body-chips\"></div>\n      </div>\n    </div>\n\n    <!-- 成功率与失败后果控制（默认 75%） -->\n    <div class=\"panel\" id=\"rate-panel\">\n      <h3>施术成功率 &amp; 失败后果 <span class=\"badge\" id=\"rate-tier-badge\">高概率成功</span></h3>\n      <div class=\"rate-row\">\n        <div class=\"rate-num\" id=\"rate-num\">75%</div>\n        <div class=\"rate-sl\">\n          <input type=\"range\" id=\"rng-rate\" min=\"0\" max=\"100\" step=\"5\" value=\"75\" aria-label=\"施术成功率\">\n        </div>\n      </div>\n      <div class=\"chips\" id=\"rate-presets\" style=\"margin-bottom:9px\"></div>\n      <div style=\"font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:5px\">失败时触发的效果分支</div>\n      <div class=\"chips\" id=\"fail-mode-chips\"></div>\n      <div class=\"mode-desc\" id=\"fail-mode-desc\" style=\"margin-top:6px\"></div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>施术动画与正文特效</h3>\n      <div class=\"row-sw\">\n        <div><b>正文位置 5 秒动效横幅</b><small>发动催眠时在酒馆正文同步展示 5 秒「XXX 启动中…」流光读条，结束即时定格成功或失败结果（纯 DOM，零污染 AI）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-chatfx\" aria-label=\"正文位置动效横幅开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>「唤醒解除」免判定必成</b><small>开启后「☀ 唤醒解除」固定 100% 成功；关闭则按当前成功率判定（可演“催眠太深叫不醒”）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-wake-sure\" aria-label=\"唤醒解除必成开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>反抗按钮劫持演出</b><small>「TA 催眠你」且已中催眠时，连点「挣扎脱离」会触发故障抖动并将按钮篡改为顺从指令（点唤醒或全部解除即复原）</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-hijack\" aria-label=\"反抗按钮劫持演出开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>正文横幅样式</b><small>标准流光横幅（含 5 秒进度条与标签）或极简单行流光条</small></div>\n        <div class=\"chips\" id=\"fxstyle-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>同心环流动方向</b><small>小窗与全屏均生效：向外荡漾扩散或向内吸魂收缩</small></div>\n        <div class=\"chips\" id=\"flow-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>中心圆徽章样式</b><small>状态变脸眼眸（清醒 / 施术旋涡 / 成功爱心眼 / 失败警觉眼）或经典爱心旋纹</small></div>\n        <div class=\"chips\" id=\"icon-chips\"></div>\n      </div>\n      <div class=\"btn-row\" style=\"margin-top:8px\">\n        <button type=\"button\" class=\"sbtn ghost\" id=\"btn-demo-fx\">✦ 模拟 5 秒施术与正文特效</button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>与角色卡的联动</h3>\n      <div class=\"ctl\">\n        <div class=\"ctl-hd\"><span>受术者 / 对方名字（多人卡留空用卡名）</span><button type=\"button\" class=\"sbtn ghost\" id=\"btn-scan-chars\" style=\"padding:2px 7px;font-size:10px\">扫描候选</button></div>\n        <input class=\"inp\" id=\"inp-holder\" placeholder=\"留空自动使用角色卡名称\">\n      </div>\n      <div class=\"row-sw\">\n        <div><b>提取角色隐秘心声（&lt;HYPNO&gt;）</b><small>允许 AI 在文末附带角色内心独白并自动从正文剥离显示在「实况」页</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-heart\" aria-label=\"心声提取开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>直接生成触发方式</b><small>5 秒施术结束后自动生成正文走的通道</small></div>\n        <div class=\"chips\" id=\"sendmode-chips\"></div>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>单次实时注入</b><small>关闭时仅靠世界书读取聊天变量</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-inject\" aria-label=\"实时注入开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>沉浸防出戏守则（世界书条目）</b><small>开启后额外写入防元词出戏与去生硬套话守则；若当前预设已自带同类文风约束，保持关闭即可避免冲突</small></div>\n        <button type=\"button\" class=\"sw\" id=\"sw-antiooc\" aria-label=\"沉浸防出戏守则开关\"></button>\n      </div>\n    </div>\n\n    <div class=\"panel\">\n      <h3>感官声效 &amp; 界面偏好</h3>\n      <div class=\"row-sw\">\n        <div><b>Web Audio 施术声效</b><small>5 秒蓄能波纹、成功和弦或失败警报破裂音，平时零持续噪音</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-audio\" aria-label=\"催眠声效开关\"></button>\n      </div>\n      <div class=\"ctl\" style=\"margin-top:8px\">\n        <div class=\"ctl-hd\"><span>音效音量</span><b id=\"lbl-vol\">45%</b></div>\n        <input type=\"range\" id=\"rng-vol\" min=\"5\" max=\"100\" value=\"45\">\n      </div>\n      <div class=\"row-sw\">\n        <div><b>按键触觉微震</b><small>Android 支持；iOS / 桌面端自动由音效兜底</small></div>\n        <button type=\"button\" class=\"sw on\" id=\"sw-hap\" aria-label=\"按键微震开关\"></button>\n      </div>\n      <div class=\"row-sw\">\n        <div><b>全屏形态（底部安全区出口）</b><small>顶栏 ⤢ 被遮挡时也可从这里退出全屏</small></div>\n        <button type=\"button\" class=\"sw\" id=\"s-fit\" aria-label=\"全屏切换\"></button>\n      </div>\n      <div class=\"row-sw\" style=\"display:block\">\n        <div style=\"margin-bottom:6px\"><b>悬浮球偏好（脚本版生效）</b><small>仅存本机 localStorage，不影响聊天记录</small></div>\n        <div class=\"chips\" id=\"ball-chips\"></div>\n      </div>\n    </div>\n\n    <details class=\"fold\">\n      <summary>实时状态快照（AI 本轮读到的内容） <span id=\"snap-len\">0 字</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-snapshot\"></pre>\n        <div class=\"btn-row\" style=\"margin-top:7px\">\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-copy-snap\">复制快照</button>\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-sync-now\">立即同步变量</button>\n        </div>\n      </div>\n    </details>\n\n    <details class=\"fold\">\n      <summary>内置世界书条目预览 <span id=\"wb-preview-meta\">0 条</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-wb\"></pre>\n      </div>\n    </details>\n\n    <details class=\"fold\">\n      <summary>运行诊断日志 <span id=\"log-cnt\">0 条</span></summary>\n      <div class=\"fold-body\">\n        <pre class=\"pre-box\" id=\"pre-log\"></pre>\n        <div class=\"btn-row\" style=\"margin-top:7px\">\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-copy-log\">复制日志</button>\n          <button type=\"button\" class=\"sbtn ghost\" id=\"btn-clear-log\">清空</button>\n        </div>\n      </div>\n    </details>\n  </section>\n\n  <!-- ============ 底部施术操作栏 & 导航 ============ -->\n  <footer class=\"dock\">\n    <div class=\"resist-bar\" id=\"resist-bar\" hidden>\n      <button type=\"button\" class=\"sbtn\" id=\"btn-resist\" style=\"flex:1\">咬牙稳神（下轮成功率 -15%）</button>\n      <button type=\"button\" class=\"sbtn danger\" id=\"btn-beg-stop\">挣扎脱离</button>\n    </div>\n\n    <div class=\"pwr-wrap\" id=\"pwr-wrap\">\n      <div class=\"draft-box\" id=\"draft-box\">\n        <span id=\"draft-txt\">待施术：<b>绝对服从</b>（成功率 75% · 5 秒判定）</span>\n        <button type=\"button\" id=\"btn-unarm\" hidden>撤回挂载</button>\n      </div>\n      <div class=\"say-row\">\n        <input class=\"inp\" id=\"quick-say\" placeholder=\"附一句催眠命令或情境提示（选填）…\">\n        <button type=\"button\" class=\"intro-trigger\" id=\"btn-intro-open\" title=\"剧情引入前戏（不立即催眠，填入酒馆输入框可自由编辑）\">❖ 引入</button>\n      </div>\n      <div class=\"pwr-row\">\n        <button type=\"button\" class=\"pwr-main\" id=\"btn-cast-now\">✦ 发动催眠（5秒直出结果）</button>\n        <button type=\"button\" class=\"pwr-sub\" id=\"btn-arm-next\">✎ 施术后填输入框</button>\n      </div>\n    </div>\n\n    <nav class=\"tabs\" id=\"nav-tabs\">\n      <button type=\"button\" class=\"tab on\" data-go=\"console\"><b>◎</b>施术</button>\n      <button type=\"button\" class=\"tab\" data-go=\"imprint\"><b>✦</b>暗示</button>\n      <button type=\"button\" class=\"tab\" data-go=\"mind\"><b>◈</b>实况</button>\n      <button type=\"button\" class=\"tab\" data-go=\"config\"><b>⚙</b>设置</button>\n      <button class=\"tab\" id=\"tab-hide\" type=\"button\" aria-label=\"收起面板\"><b>⌄</b>收起</button>\n  </nav>\n  </footer>\n\n  <!-- ============ 装配 / 选人确认窗 ============ -->\n  <div class=\"modal-mask\" id=\"modal-mask\" hidden>\n    <div class=\"modal-card\">\n      <h4 id=\"modal-title\">装配催眠设定到当前角色卡</h4>\n      <p id=\"modal-desc\">首次发动催眠将写入精简世界书「HYPNO·LINK 催眠设定」并同步状态变量；也可先仅本地试玩不改动角色卡。</p>\n      <div class=\"chips\" id=\"modal-chars\" style=\"margin-bottom:8px\"></div>\n      <input class=\"inp\" id=\"modal-name-inp\" placeholder=\"留空默认用当前角色卡名\" style=\"margin-bottom:10px\">\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"modal-ok\" style=\"flex:1\">装配并发动</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"modal-trial\">仅本地试玩</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"modal-cancel\">取消</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ============ 极限支配与改造 · 首次开启注意说明弹窗 ============ -->\n  <div class=\"modal-mask\" id=\"heavy-modal-mask\" hidden>\n    <div class=\"modal-card heavy-warn\">\n      <h4>开启「极限支配与改造」前请确认</h4>\n      <p>本扩展档位包含刺激度更高的成人支配与感官改造设定，默认处于折叠隐藏状态：</p>\n      <ul class=\"modal-note-list\">\n        <li>展开后提供 4 项独立子开关（默认全选），可随时取消任意不喜欢的子项，未勾项将自动禁止生成；</li>\n        <li>开启本档位将自动联动启用 NSFW 成人内容；若当前角色卡已装配世界书，调整后记得点「装配到当前卡」刷新；</li>\n        <li>本提示仅首次开启时弹出一次，确认后本机将自动记住不再重复打扰。</li>\n      </ul>\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"heavy-modal-ok\" style=\"flex:1\">我已知晓并展开</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"heavy-modal-cancel\">暂不开启</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ============ 剧情引入（暂不催眠 · 填入酒馆输入框自由编辑）弹窗 ============ -->\n  <div class=\"modal-mask\" id=\"intro-modal-mask\" hidden>\n    <div class=\"modal-card\">\n      <h4>❖ 剧情引入前戏（暂不发动催眠）</h4>\n      <p>自然引入催眠介质的出场、掉落或初见摸索；挂起后 AI 严禁抢跑催眠、严禁提前抓包或颠倒道具归属方。</p>\n      <div class=\"intro-holder-bar\">\n        <span>道具持有方：<b id=\"intro-holder-lbl\">玩家</b> ｜ 介质：<b id=\"intro-medium-lbl\">催眠手机</b></span>\n        <button type=\"button\" id=\"btn-intro-flip\">互换归属</button>\n      </div>\n      <div class=\"intro-presets\" id=\"intro-presets\"></div>\n      <textarea class=\"intro-ta\" id=\"intro-draft-inp\" placeholder=\"可自由编辑引入剧情，点击下方按钮将自动填入酒馆输入框（不自动发送）…\"></textarea>\n      <div class=\"btn-row\">\n        <button type=\"button\" class=\"sbtn\" id=\"intro-modal-ok\" style=\"flex:1\">✎ 填入酒馆输入框（挂起引入）</button>\n        <button type=\"button\" class=\"sbtn ghost\" id=\"intro-modal-cancel\">取消</button>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n</div>";
 
   var host = DOC.createElement("div");
   host.id = "__hypnolink_host__";
@@ -280,12 +280,16 @@ function HYPNOLINK_BOOT() {
 (function () {
   'use strict';
 
-  var VERSION = '0.7.0';
+  var VERSION = '0.8.0';
   var CAST_DURATION_MS = 5000;
   var WB_NAME = 'HYPNO·LINK 催眠设定';
   var INJECT_ID = 'hypnolink_live_state';
   var STORAGE_LOCAL = 'hypnolink_local_v5';
   var STORAGE_PREF = 'hypnolink_pref_v5';
+  var SKIN_PACK_PREFIX = 'hypnolink_skin_pack_v1_';
+  var SKIN_REPO_OWNER = 'fJForever';
+  var SKIN_REPO_NAME = 'HYPNO-LINK';
+  var SKIN_REPO_BRANCH = 'main';
   var FIT_KEY = 'hypnolink_fit_mode';
   var BALL_PREF_KEY = 'hypnolink_ball_pref';
 
@@ -504,10 +508,10 @@ function HYPNOLINK_BOOT() {
     },
     {
       id: 'caught', ico: '🚨', name: '当场抓包是你',
-      short: '当场发现你尝试催眠 TA',
-      desc: '重度失败：对象直勾勾盯住你亮着同心环的手机或小动作，当场抓包正是你在试图催眠 TA！',
-      promptChar: '【施术失败 · 当场抓包发现你尝试催眠】本次催眠彻底失败且暴露！受术者眼尖看清了玩家举着亮着粉白同心环的手机（或施术时的古怪举动与命令），瞬间识破正是玩家在试图催眠自己！受术者按原设性格立刻激烈反应（震怒质问、冷笑逼近、伸手抢夺手机、拉开距离戒备或反过来审问你究竟想干什么）。',
-      promptUser: '【TA 施术失败 · 你当场抓包 TA】你一眼看穿 TA 藏在手里的粉白同心环屏幕，当场识破 TA 正想催眠你！主动权瞬间回到你手里，TA 露出慌乱、狡辩或索性撕破脸的反应。'
+      short: '当场发现试图催眠并暴露介质',
+      desc: '重度失败：对方直勾勾盯住施术者藏匿或举起的催眠介质与小动作，当场抓包识破催眠意图！',
+      promptChar: '【施术失败 · 当场抓包发现你尝试催眠】本次催眠彻底失败且暴露！受术者眼尖看清了玩家暗中动用的「{{MEDIUM_VISUAL}}」（或施术时的古怪举动与命令），瞬间识破正是玩家在试图催眠自己！受术者按原设性格立刻激烈反应（震怒质问、冷笑逼近、伸手抢夺介质、拉开距离戒备或反过来审问你究竟想干什么）。',
+      promptUser: '【TA 施术失败 · 你当场抓包 TA】你一眼看穿 TA 暗中举起的「{{MEDIUM_VISUAL}}」，当场识破 TA 正想催眠你！主动权瞬间回到你手里，TA 露出慌乱、狡辩或索性撕破脸的反应。'
     },
     {
       id: 'backfire', ico: '🌀', name: '反噬 / 将计就计',
@@ -531,6 +535,123 @@ function HYPNOLINK_BOOT() {
     if (ratio <= 0.60) return getFailMode('unknown');
     if (ratio <= 0.88) return getFailMode('caught');
     return getFailMode('backfire');
+  }
+
+  /* ---------- 世界观介质目录（仅动态注入当前选中的 1 条 ~65 字规则，不堆叠多份世界书） ---------- */
+  var WORLDS = [
+    {
+      id: 'modern', ico: '◎', name: '现代都市', short: '现代手机', recSkin: 'modern',
+      medium: '催眠手机 APP',
+      mediumVisual: '亮着粉白同心环波纹的手机屏幕',
+      rule: '【世界观：现代都市】催眠介质为「粉白同心环催眠手机 APP」，通过亮屏旋转波纹 5 秒施术。'
+    },
+    {
+      id: 'ancient', ico: '❖', name: '古代 / 仙侠', short: '古代古镜', recSkin: 'ancient',
+      medium: '蚀心青玉古镜',
+      mediumVisual: '泛起朱砂符纹与水墨灵晕的青玉铜镜/古玉佩',
+      rule: '【世界观：古代/仙侠】催眠介质为「蚀心青玉古镜（或迷魂古玉/缠丝香铃）」，借铜镜折光与朱砂灵纹 5 秒摄魂；严禁出现手机、屏幕、APP 等现代电子词！'
+    },
+    {
+      id: 'fantasy', ico: '◷', name: '西幻 / 复古', short: '西幻怀表', recSkin: 'fantasy',
+      medium: '鎏金催眠怀表',
+      mediumVisual: '系着金链规律摆动、表盘泛起柔光的鎏金怀表',
+      rule: '【世界观：西幻/复古欧风】催眠介质为「鎏金催眠怀表（或魔导挂坠）」，借金链摆动与柔光表盘 5 秒定神；严禁出现现代智能手机词！'
+    },
+    {
+      id: 'cyber', ico: '◈', name: '未来 / 赛博', short: '未来终端', recSkin: 'cyber',
+      medium: '神经全息终端',
+      mediumVisual: '直投视网膜的冷青全息扫描光环与脑机脉冲',
+      rule: '【世界观：未来/赛博星际】催眠介质为「神经侵入全息终端」，通过全息视网膜扫描光环与神经同步脉冲 5 秒覆写意识。'
+    },
+    {
+      id: 'custom', ico: '✦', name: '自定义世界观', short: '自定义', recSkin: 'modern',
+      medium: '神秘催眠法器',
+      mediumVisual: '泛起微光的奇异催眠媒介',
+      rule: ''
+    }
+  ];
+
+  var SKIN_CATALOG = [
+    {
+      id: 'modern', name: '现代 · 糖果粉白催眠手机', badge: '内置核心',
+      worldId: 'modern', builtin: true, estKb: 0,
+      swatches: ['#fff7fb', '#ff83bc', '#e5488f'],
+      desc: '经典淡樱奶白护眼底 × 粉白同心环波纹，零额外占用。'
+    },
+    {
+      id: 'ancient', name: '古代 · 宣纸青玉蚀心镜', badge: '古风 / 仙侠',
+      worldId: 'ancient', builtin: false, estKb: 21,
+      swatches: ['#f7f1e3', '#2e7d6b', '#b83b32'],
+      desc: '宣纸底纹 × 青玉朱砂印章 × 旋转八卦青玉古镜动效。'
+    },
+    {
+      id: 'fantasy', name: '西幻 · 鎏金羊皮怀表', badge: '西幻 / 复古',
+      worldId: 'fantasy', builtin: false, estKb: 22,
+      swatches: ['#fcf8ef', '#ba8650', '#5e819f'],
+      desc: '油画暖金羊皮纸 × 雾蓝撞色 × 实时摆动鎏金怀表表盘。'
+    },
+    {
+      id: 'cyber', name: '未来 · 深海松石神经终端', badge: '未来 / 赛博',
+      worldId: 'cyber', builtin: false, estKb: 22,
+      swatches: ['#071A33', '#0ABAB5', '#4CE2DA'],
+      desc: '午夜深蓝玻璃 HUD × 镜面松石光环 × 全息视网膜扫描仪。'
+    }
+  ];
+
+  function getWorld(id) {
+    for (var i = 0; i < WORLDS.length; i++) if (WORLDS[i].id === id) return WORLDS[i];
+    return WORLDS[0];
+  }
+  function activeWorldInfo() {
+    var w = getWorld(S.worldId);
+    if (w.id !== 'custom') return w;
+    var wn = (S.customWorld || '').trim() || '自定义世界观';
+    var med = (S.customMedium || '').trim() || '奇异催眠媒介';
+    return {
+      id: 'custom', ico: '✨', name: wn, short: wn.length > 5 ? wn.slice(0, 5) : wn, recSkin: S.skin || 'modern',
+      medium: med,
+      mediumVisual: '散发奇异波动的「' + med + '」',
+      rule: '【世界观：' + wn + '】催眠介质为「' + med + '」，请完全按该世界观语境描写 5 秒施术过程，严禁出现违背时代背景的出戏词！'
+    };
+  }
+  function renderMediumTpl(str) {
+    var w = activeWorldInfo();
+    return String(str || '')
+      .replace(/\{\{MEDIUM\}\}/g, w.medium)
+      .replace(/\{\{MEDIUM_VISUAL\}\}/g, w.mediumVisual);
+  }
+  function getIntroPresets() {
+    var w = activeWorldInfo();
+    var charNm = roleName();
+    var isTaHold = S.target === 'user';
+    var holderTxt = isTaHold ? charNm : '我';
+    var otherTxt = isTaHold ? '我' : charNm;
+    return [
+      {
+        id: 'drop', title: '睡前掉落 / 意外露出', sub: '从衣袋或袖中滑落，暂未施术',
+        text: isTaHold
+          ? ('夜深准备歇息时，一件泛着微光的「' + w.medium + '」不经意从' + charNm + '的衣袖/随身物件里滑落出来。' + charNm + '微微一怔，俯身将它拾回掌心端详，眼中掠过一丝好奇与犹疑（此时尚未发动任何催眠）。')
+          : ('睡前整理随身物品时，我无意间将那件「' + w.medium + '」放到了手边，自己低头端详着它奇特的纹路，心中暗自琢磨用法（此时尚未对' + otherTxt + '发动催眠）。')
+      },
+      {
+        id: 'obtain', title: '偶得异物 / 神秘来历', sub: '意外拾获或收到陌生来物',
+        text: isTaHold
+          ? (charNm + '偶然得到了一件来历不明的「' + w.medium + '」，正独自翻看上面若隐若现的奇异旋纹与说明，好奇它是否真能影响人心，尚未正式使用。')
+          : ('我偶然得到了一件来历不明的「' + w.medium + '」，看着上面奇异的旋纹，暂时只是收在手里暗自观察' + otherTxt + '，还没决定要不要试一试。')
+      },
+      {
+        id: 'appear', title: '莫名现身 / 悄然绑定', sub: '突然出现在随身行囊或手机里',
+        text: isTaHold
+          ? (charNm + '发现随身物件中莫名多出了这件「' + w.medium + '」，似乎丢不掉也甩不开，只隐约透出令人心悸的暗示之力，' + charNm + '若有所思地朝我瞥了一眼，但尚未出手。')
+          : ('我发现随身物品里莫名多出了这件「' + w.medium + '」，透着一股难以言喻的奇异引力，我先不动声色地将它藏好，照常和' + otherTxt + '搭话。')
+      },
+      {
+        id: 'hesitate', title: '初识用法 / 欲试未试', sub: '刚弄懂规则，暗自犹豫试探',
+        text: isTaHold
+          ? (charNm + '刚刚弄明白手中这件「' + w.medium + '」的奇特功用，指尖轻轻摩挲着它，看着面前的我露出玩味又克制的神色，正在犹豫要不要找机会悄悄试一次（本轮暂不直接催眠）。')
+          : ('我刚摸清手里这件「' + w.medium + '」的奇特用法，心跳微微加快，表面不动声色地靠近' + otherTxt + '，先借日常对话试探反应（本轮暂不直接催眠）。')
+      }
+    ];
   }
 
   /* ---------- 生理适配 & 暗示规则库（绝不出现字面禁忌词） ---------- */
@@ -640,6 +761,14 @@ function HYPNOLINK_BOOT() {
     rewrites: JSON.parse(JSON.stringify(DEFAULT_REWRITES)),
     imprints: [],
     feed: [],
+    /* 世界观介质 & 扩展皮肤包（按需下载） & 剧情引入防抢跑 */
+    worldId: 'modern',       // modern | ancient | fantasy | cyber | custom
+    customWorld: '',
+    customMedium: '',
+    skin: 'modern',          // modern(内置) | ancient | fantasy | cyber(按需下载)
+    skinFollowWorld: true,
+    introPending: false,     // 是否挂起「剧情引入（暂不催眠）」保护态
+    introNote: '',           // 本轮剧情引入情境摘要
     /* 成人内容与尺度开关 */
     nsfw: true,
     heavy: false,
@@ -712,6 +841,212 @@ function HYPNOLINK_BOOT() {
     }
     return 'NSFW · 常规露骨';
   }
+  /* ---------- 按需下载皮肤包引擎（内置现代粉白 0 负担；扩展皮肤从本地/CDN 按需下载并可随时卸载释放空间） ---------- */
+  var SKIN_MGR = (function () {
+    var compiledFns = {};
+    var loadedPacks = {};
+    var busyMap = {};
+
+    function storageKey(id) { return SKIN_PACK_PREFIX + id; }
+    function readStored(id) {
+      if (id === 'modern') return null;
+      if (loadedPacks[id]) return loadedPacks[id];
+      try {
+        var raw = localStorage.getItem(storageKey(id));
+        if (!raw) return null;
+        var obj = JSON.parse(raw);
+        if (obj && obj.id === id && typeof obj.css === 'string') {
+          loadedPacks[id] = obj;
+          return obj;
+        }
+      } catch (e) {}
+      return null;
+    }
+    function isInstalled(id) {
+      if (id === 'modern') return true;
+      return !!readStored(id);
+    }
+    function packBytes(id) {
+      if (id === 'modern') return 0;
+      try {
+        var raw = localStorage.getItem(storageKey(id));
+        if (!raw) return 0;
+        if (typeof Blob !== 'undefined') return new Blob([raw]).size;
+        return unescape(encodeURIComponent(raw)).length;
+      } catch (e) { return 0; }
+    }
+    function totalBytes() {
+      var sum = 0;
+      SKIN_CATALOG.forEach(function (c) { if (!c.builtin) sum += packBytes(c.id); });
+      return sum;
+    }
+    function formatKb(bytes) {
+      if (!bytes) return '0 KB';
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+    function compileCanvas(pack) {
+      if (!pack || !pack.canvasScript) return null;
+      var k = pack.id + ':' + (pack.version || '1');
+      if (compiledFns[k] !== undefined) return compiledFns[k];
+      try {
+        compiledFns[k] = new Function('ctx', 'w', 'h', 'st', pack.canvasScript);
+      } catch (e) {
+        log('皮肤画布脚本受限，已启用安全降级：' + e.message);
+        compiledFns[k] = null;
+      }
+      return compiledFns[k];
+    }
+    function applyActive() {
+      var sh = $('#shell');
+      var stEl = $('#skin-pack-style');
+      var id = S.skin || 'modern';
+      if (id !== 'modern' && !isInstalled(id)) {
+        id = 'modern';
+        S.skin = 'modern';
+      }
+      var pack = id === 'modern' ? null : readStored(id);
+      if (sh) sh.setAttribute('data-skin', id);
+      if (stEl) stEl.textContent = pack ? (pack.css || '') : '';
+      if (pack) compileCanvas(pack);
+    }
+    function installPackObject(pack) {
+      if (!pack || !pack.id || typeof pack.css !== 'string') throw new Error('皮肤包格式不完整');
+      loadedPacks[pack.id] = pack;
+      try { localStorage.setItem(storageKey(pack.id), JSON.stringify(pack)); } catch (e) {
+        throw new Error('本地存储空间不足，无法写入皮肤包');
+      }
+      compileCanvas(pack);
+      return pack;
+    }
+    function candidateUrls(id) {
+      var rel = 'themes/theme-' + id + '.json';
+      var urls = [];
+      try {
+        var loc = window.location;
+        if (!BRIDGE.isTavern && loc && (loc.protocol === 'http:' || loc.protocol === 'https:')) {
+          urls.push('./' + rel + '?v=' + encodeURIComponent(VERSION));
+        }
+      } catch (e) {}
+      urls.push('https://fastly.jsdelivr.net/gh/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '@' + SKIN_REPO_BRANCH + '/' + rel);
+      urls.push('https://cdn.jsdelivr.net/gh/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '@' + SKIN_REPO_BRANCH + '/' + rel);
+      urls.push('https://raw.githubusercontent.com/' + SKIN_REPO_OWNER + '/' + SKIN_REPO_NAME + '/' + SKIN_REPO_BRANCH + '/' + rel);
+      return urls;
+    }
+    function fetchWithFallback(urls, idx) {
+      if (idx >= urls.length) return Promise.reject(new Error('所有下载源均不可达（离线双击文件请先推上线或通过本地服务预览）'));
+      return fetch(urls[idx], { cache: 'no-store' }).then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      }).catch(function () {
+        return fetchWithFallback(urls, idx + 1);
+      });
+    }
+    function downloadAndEnable(id) {
+      if (id === 'modern') {
+        S.skin = 'modern';
+        applyActive(); saveAll(); renderAll();
+        return Promise.resolve(true);
+      }
+      if (busyMap[id]) return Promise.resolve(false);
+      busyMap[id] = true;
+      renderConfigMeta();
+      return fetchWithFallback(candidateUrls(id), 0).then(function (pack) {
+        installPackObject(pack);
+        S.skin = id;
+        busyMap[id] = false;
+        applyActive(); saveAll(); renderAll();
+        toast('✓ 已下载并启用皮肤「' + (pack.name || id) + '」（' + formatKb(packBytes(id)) + '）');
+        log('已下载扩展皮肤包：' + id + '（' + formatKb(packBytes(id)) + '）');
+        return true;
+      }).catch(function (err) {
+        busyMap[id] = false;
+        renderConfigMeta();
+        toast('皮肤下载失败：' + (err && err.message ? err.message : '网络异常'));
+        log('皮肤下载失败(' + id + ')：' + (err && err.message ? err.message : err));
+        return false;
+      });
+    }
+    function uninstall(id) {
+      if (id === 'modern') return false;
+      delete loadedPacks[id];
+      try { localStorage.removeItem(storageKey(id)); } catch (e) {}
+      if (S.skin === id) S.skin = 'modern';
+      applyActive(); saveAll(); renderAll();
+      toast('已卸载皮肤包并释放本地空间');
+      return true;
+    }
+    function draw(ctx, w, h, st) {
+      if (!S.skin || S.skin === 'modern') return false;
+      var pack = readStored(S.skin);
+      if (!pack) return false;
+      var fn = compileCanvas(pack);
+      if (!fn) return false;
+      try {
+        fn(ctx, w, h, st);
+        return true;
+      } catch (e) { return false; }
+    }
+    function medallion(mode, st) {
+      if (!S.skin || S.skin === 'modern') return '';
+      var pack = readStored(S.skin);
+      if (!pack || !pack.medallionSvg) return '';
+      var svg = pack.medallionSvg[mode] || pack.medallionSvg.idle || '';
+      if (!svg) return '';
+      return svg.replace(/\{\{ACCENT\}\}/g, st.accent || '#e5488f');
+    }
+    return {
+      isInstalled: isInstalled,
+      isBusy: function (id) { return !!busyMap[id]; },
+      packBytes: packBytes,
+      totalBytes: totalBytes,
+      formatKb: formatKb,
+      applyActive: applyActive,
+      installPackObject: installPackObject,
+      downloadAndEnable: downloadAndEnable,
+      uninstall: uninstall,
+      draw: draw,
+      medallion: medallion,
+      getActivePack: function () { return S.skin === 'modern' ? null : readStored(S.skin); }
+    };
+  })();
+
+  /* ---------- 自动填入酒馆输入框（不自动发送，供玩家自由编辑润色） ---------- */
+  function fillTavernInput(text) {
+    var msg = String(text || '').trim();
+    if (!msg) return false;
+    var hd = hostDoc();
+    var ta = hd ? (hd.querySelector('#send_textarea') || hd.querySelector('textarea[name="send_textarea"]')) : null;
+    if (ta) {
+      var prev = (ta.value || '').trim();
+      ta.value = prev && prev !== msg ? (prev + '\n' + msg) : msg;
+      try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      try { ta.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+      try { if (window.__HYPNOLINK__ && window.__HYPNOLINK__.close) window.__HYPNOLINK__.close(); } catch (e) {}
+      return true;
+    }
+    if ($('#quick-say')) $('#quick-say').value = msg;
+    return false;
+  }
+
+  function buildCastInputDraft(out) {
+    var w = activeWorldInfo();
+    var tgt = (out && out.targetName) ? out.targetName : getSelectedTargetInfo().name;
+    var charNm = roleName();
+    if (out && out.said) return out.said;
+    if (S.target === 'user') {
+      return out && out.ok
+        ? ('（' + charNm + '缓缓举起手中的「' + w.medium + '」，向我发动了「' + out.label + '」，我只觉视线不由自主被吸引过去…）')
+        : ('（' + charNm + '试图借「' + w.medium + '」对我发动「' + out.label + '」，但我察觉到了异样——' + (out ? out.failShort : '并未中招') + '…）');
+    }
+    if (out && out.partial) {
+      return '（我亮出「' + w.medium + '」对在场众人施放了「' + out.label + '」，' + out.partialSummary + '…）';
+    }
+    return out && out.ok
+      ? ('（我将「' + w.medium + '」对准' + tgt + '，发动了「' + out.label + '」…）')
+      : ('（我试图用「' + w.medium + '」对' + tgt + '发动「' + out.label + '」，但似乎失手了——' + (out ? out.failShort : '未能生效') + '…）');
+  }
+
   /* ---------- 轻量多人分槽助手（单人零负担，'primary' 直接复用 S 本身以 100% 兼容既有接口） ---------- */
   var MAX_EXTRA_TARGETS = 4;
   function ensureGroupState() {
@@ -942,7 +1277,7 @@ function HYPNOLINK_BOOT() {
         return {
           targetId: m.id, targetName: m.name, ok: false, roll: rVal, rate: mRate,
           unfreezing: false, effectDetail: '',
-          failId: mFm.id, failName: mFm.name, failShort: mFm.short, failPrompt: mFm.promptChar
+          failId: mFm.id, failName: mFm.name, failShort: mFm.short, failPrompt: renderMediumTpl(mFm.promptChar)
         };
       });
       var okList = groupResults.filter(function (x) { return x.ok; });
@@ -1054,7 +1389,7 @@ function HYPNOLINK_BOOT() {
       failId: fm.id,
       failName: fm.name,
       failShort: fm.short,
-      failPrompt: S.target === 'user' ? fm.promptUser : fm.promptChar,
+      failPrompt: renderMediumTpl(S.target === 'user' ? fm.promptUser : fm.promptChar),
       time: tNow
     };
   }
@@ -1147,14 +1482,22 @@ function HYPNOLINK_BOOT() {
         enH.map(function (m) { return m.allowTxt; }).join('、') + '。';
     }
 
+    var wInfo = activeWorldInfo();
     var lines = [
       '【HYPNO·LINK 单次催眠装置 · 实时场景（第 ' + S.round + ' 次施术）】',
+      wInfo.rule,
       '主从归属：' + ownerLine,
       '生理适配：' + body.name + '（' + body.note + '）',
       tierLine
     ];
 
-    if (out) {
+    if (S.introPending && !customOutcome) {
+      var holderWho = S.target === 'user' ? ('【' + charNm + '】（你的角色）') : '【玩家】';
+      lines.push('【当前阶段：📖 剧情引入前戏（尚未发动任何催眠！）】');
+      lines.push('道具归属裁决：当前「' + wInfo.medium + '」归属于' + holderWho + '（严禁颠倒持有者归属写成另一方的东西！）。');
+      lines.push('本轮严格禁令：此刻尚未发动催眠术式，严禁提前发动催眠、严禁无端触发“当场抓包/翻车”！请老实配合玩家描写介质自然出现、掉落、拾获或好奇试探的过程。');
+      if (S.introNote) lines.push('本轮引入情境：「' + S.introNote + '」');
+    } else if (out) {
       var tgtPrefix = (multi && out.targetName) ? ('对【' + out.targetName + '】') : '';
       if (out.isGroup && Array.isArray(out.groupResults) && out.groupResults.length) {
         var gOk = out.groupResults.filter(function (x) { return x.ok; });
@@ -1267,10 +1610,6 @@ function HYPNOLINK_BOOT() {
             : ('当前为 NSFW 极限支配与改造（全项开启）：在勾选对应规则时，允许直白描写' +
                 enH.map(function (m) { return m.allowTxt; }).join('、') + '。'))));
 
-    var targetRule = S.target === 'user'
-      ? '操控者是【角色】，受术者是【玩家】。按本轮判定演绎你向玩家展示粉白同心环的成败结果，并为玩家保留回应余地。'
-      : '操控者是【玩家】，受术者是【角色】。当系统判定「✓ 一次催眠成功」时，该术式立刻全面生效，不可拖延或自行免疫；当判定「✕ 催眠失败」时，必须严格按指定的失败分支（察觉异样 / 不知施术人 / 当场抓包 / 反噬）演出高张力剧情。';
-
     var baseExtra = { hypnolink_managed: VERSION };
     function mk(uid, name, depth, order, content) {
       return {
@@ -1293,8 +1632,9 @@ function HYPNOLINK_BOOT() {
         '1. 严格遵循角色卡原设性别、称谓、性格与人际关系，当前生理适配：' + body.name + '（' + body.note + '）。\n' +
         '2. 机制为「单次 5 秒施术即决胜负」：每次施术只有成功（立刻彻底生效）或失败（触发具体失败后果），无需拖沓多轮累加。\n' +
         '3. 保留角色主体性与性格底色：催眠生效后仍须体现原设说话习惯与心理合理化/细微拉扯，禁止写成空洞机械的工具人；未受催眠的路人与旁观者须严格遵循日常常理，绝不无故倒贴。\n' +
-        '4. ' + targetRule + '\n' +
-        '5. 多人分槽与群体判定：若状态快照按人名分列各自术式，或标注群体施术中有人命中、有人漏网未中招，须严格按各人独立状态分别演绎，严禁混淆受术对象。'),
+        '4. 主从归属与世界观介质：操控方、受术方、当前世界观及催眠载体一律以【实时状态快照 {{getvar::hypno_state}}】为唯一权威依据；若处于古代/西幻等非现代世界观，严禁出现手机、屏幕、APP 等出戏词。\n' +
+        '5. 剧情引入与待命防抢跑：若快照标注「📖 剧情引入前戏」或「待命（尚未施术）」，严禁抢跑催眠、严禁无端触发抓包或颠倒道具持有者，须配合描写自然获得与试探过程。\n' +
+        '6. 多人分槽与群体判定：若快照按人名分列各自术式，或标注群体施术中有人命中、有人漏网未中招，须严格按各人独立状态分别演绎，严禁混淆受术对象。'),
       mk(9102, 'HYPNO·尺度与内容边界', 2, 101,
         '【HYPNO·LINK 内容尺度总纲】\n' + tierPolicy + '\n始终贴合剧情氛围，严禁在正文里播报成功率百分比或骰点数字。'),
       mk(9103, 'HYPNO·术式效果与意识层次', 2, 102,
@@ -1312,11 +1652,11 @@ function HYPNOLINK_BOOT() {
         '· 认知覆写：真心认同扭曲设定，若试图深究违和处会短暂思维阻滞并自动合理化；\n' +
         '· 感知盲区：完全意识不到施术者存在或贴身交互本身，自以为独自维持寻常状态。'),
       mk(9104, 'HYPNO·失败后果四分支演绎', 1, 103,
-        '【施术失败时的四类剧情张力】\n' +
-        '· 察觉异样：突然晃神发懵、心悸发软，觉得自己不太对劲但没联想到催眠；\n' +
-        '· 不知施术人：惊醒识破遭到催眠干涉、四处戒备，但完全不知道施术者就是面前的玩家；\n' +
-        '· 当场抓包是你：眼尖看到亮着粉白圆环的手机或动作，当场识破你在尝试催眠并强烈反击/质问；\n' +
-        '· 反噬/将计就计：波纹畸变半失效，或看穿后故意假装中招等你凑近再反杀。'),
+        '【施术失败时的四类剧情张力（主从与介质均以实时快照为准）】\n' +
+        '· 察觉异样：受术方突然晃神发懵、心悸发软，觉得状态不对劲但尚未联想到催眠；\n' +
+        '· 不知施术人：受术方惊醒识破遭到催眠干涉、四处戒备，但完全不知道施术者是谁；\n' +
+        '· 当场抓包暴露：受术方敏锐察觉施术方暗中动用的催眠介质或古怪举动，当场识破意图并强烈质问或反制；\n' +
+        '· 反噬/将计就计：介质波动畸变半失效，或看穿后故意假装中招待对方凑近再反杀。'),
       mk(9105, 'HYPNO·隐秘心声提取格式', 1, 104,
         '【心声格式】若快照开启心声提取，请在回复最末行附带：<HYPNO>心声=角色此刻最隐秘的一句内心独白</HYPNO>，勿在正文中解释此标签。'),
       mk(9106, 'HYPNO·变量实时状态读取', 0, 105,
@@ -1574,6 +1914,19 @@ function HYPNOLINK_BOOT() {
 
     var isUser = S.target === 'user';
     var isFailFlash = !S.casting && curSlot.lastOutcome && !curSlot.lastOutcome.ok && S.castBurst > 0.1;
+    var o = ringOrigin(cvEl, w, h);
+
+    if (S.skin && S.skin !== 'modern') {
+      var skinSt = {
+        cx: o.cx, cy: o.cy, phase: ringPhase, dt: dt, ts: ts || 0,
+        useFull: useFull, isUser: isUser, frozen: !!(curSlot.frozen && !S.casting),
+        casting: !!S.casting, castProgress: S.castProgress, castBurst: S.castBurst,
+        isFail: isFailFlash, isPartial: !!(curSlot.lastOutcome && curSlot.lastOutcome.partial),
+        isSuccess: !!(curSlot.activeEffects.length > 0 || (curSlot.lastOutcome && curSlot.lastOutcome.ok && curSlot.lastOutcome.spellId !== 'wake'))
+      };
+      if (SKIN_MGR.draw(ctx, w, h, skinSt)) return;
+    }
+
     var band = useFull ? 19 : 14;
     var pair = band * 2;
     var pinkCol = isFailFlash ? '#f43f5e' : (curSlot.frozen && !S.casting ? '#7ecdf8' : (isUser ? '#e64676' : '#ff83bc'));
@@ -1582,7 +1935,6 @@ function HYPNOLINK_BOOT() {
     ctx.fillStyle = lightCol;
     ctx.fillRect(0, 0, w, h);
 
-    var o = ringOrigin(cvEl, w, h);
     var maxR = Math.hypot(Math.max(o.cx, w - o.cx), Math.max(o.cy, h - o.cy)) + pair * 2;
     var off = ringPhase * pair;
 
@@ -1617,6 +1969,12 @@ function HYPNOLINK_BOOT() {
         : (curSlot.activeEffects.length > 0 || (curSlot.lastOutcome && curSlot.lastOutcome.ok && curSlot.lastOutcome.spellId !== 'wake') ? 'success' : 'idle'));
     var pink = mode === 'fail' ? '#df385a' : (curSlot.frozen && !S.casting ? '#3b9bd9' : (S.target === 'user' ? '#d42e60' : '#e5488f'));
     var soft = mode === 'fail' ? '#ffe0e7' : (curSlot.frozen && !S.casting ? '#d9f2ff' : '#ffcce5');
+
+    var customSvg = SKIN_MGR.medallion(mode, { accent: pink, frozen: !!(curSlot.frozen && !S.casting), isUser: S.target === 'user' });
+    if (customSvg) {
+      box.innerHTML = customSvg;
+      return;
+    }
 
     if (S.iconStyle === 'heart') {
       box.innerHTML =
@@ -2421,13 +2779,18 @@ function HYPNOLINK_BOOT() {
     if (job.mode === 'arm') {
       S.armed = true;
       S.armedOutcome = out;
+      S.introPending = false;
+      var draftText = buildCastInputDraft(out);
       syncVars(true, out, false).then(function () {
         CHAT_FX.showPending({ phase: out.ok ? 'success' : 'fail', outcome: out, armed: true, burst: true });
+        var filled = fillTavernInput(draftText);
         saveAll();
         renderAll();
+        toast(filled ? '已填入酒馆输入框（未自动发送，可编辑后再发）' : '已生成可编辑草稿并填入下方指令框');
       });
       return;
     }
+    S.introPending = false;
 
     // 立即传入正文并生成回复
     S.generating = true;
@@ -2481,15 +2844,17 @@ function HYPNOLINK_BOOT() {
   }
 
   function unarmNext() {
-    if (!S.armed) return;
+    if (!S.armed && !S.introPending) return;
     S.armed = false;
     S.armedOutcome = null;
+    S.introPending = false;
+    S.introNote = '';
     if (BRIDGE.isTavern) BRIDGE.call('uninjectPrompts', [INJECT_ID]);
     CHAT_FX.clearPending();
     syncVars(false);
     saveAll();
     renderAll();
-    toast('已撤回挂载');
+    toast('已撤回挂载与引入状态');
   }
 
   /* ---------- 酒馆消息完成监听（处理挂载项落位 + 剥离心声标签 + 挂载正文横幅） ---------- */
@@ -2500,6 +2865,8 @@ function HYPNOLINK_BOOT() {
     var hadArmed = S.armed;
     S.armed = false;
     S.armedOutcome = null;
+    S.introPending = false;
+    S.introNote = '';
     S.generating = false;
 
     BRIDGE.call('getLastMessageId').then(function (lid) {
@@ -2621,12 +2988,16 @@ function HYPNOLINK_BOOT() {
       } else {
         $('#subject-label').textContent = curTgt.name + (members.length > 1 ? ('（共 ' + members.length + ' 人）') : '');
       }
-      var bAdd = $('#btn-add-target'), bGrp = $('#btn-toggle-group');
+      var bAdd = $('#btn-add-target'), bGrp = $('#btn-toggle-group'), bWld = $('#btn-world-jump');
       if (bAdd) { bAdd.hidden = isUser; bAdd.disabled = S.casting; }
       if (bGrp) {
         bGrp.hidden = isUser;
         bGrp.disabled = S.casting;
         bGrp.classList.toggle('on', curTgt.isGroup);
+      }
+      if (bWld) {
+        var wi = activeWorldInfo();
+        bWld.textContent = wi.ico + ' ' + wi.short;
       }
     }
 
@@ -2902,11 +3273,18 @@ function HYPNOLINK_BOOT() {
     /* 底部草稿盒与按钮 */
     var lbl = spellItemTitle(S.spell);
     var dBox = $('#draft-box'), dTxt = $('#draft-txt'), unBtn = $('#btn-unarm');
-    if (S.armed && S.armedOutcome) {
+    var introBtn = $('#btn-intro-open');
+    if (introBtn) introBtn.classList.toggle('on', !!S.introPending);
+    if (S.introPending) {
+      var wCur = activeWorldInfo();
+      dBox.className = 'draft-box armed';
+      dTxt.innerHTML = '📖 剧情引入挂起（暂不催眠）：<b>' + escHtml(wCur.medium) + '</b> · 请在酒馆输入框编辑发送';
+      unBtn.hidden = false;
+    } else if (S.armed && S.armedOutcome) {
       var ao = S.armedOutcome;
       var aoWho = (multi && ao.targetName) ? ('[' + ao.targetName + '] ') : '';
       dBox.className = 'draft-box ' + (ao.ok && !ao.partial ? 'armed' : 'armed-fail');
-      dTxt.innerHTML = '已挂载下轮：<b>' + escHtml(aoWho + (ao.partial ? ('⚡ 部分命中·') : (ao.ok ? '✓ 成功·' : ('✕ 失败·' + ao.failName + '·'))) + ao.label) + '</b>';
+      dTxt.innerHTML = '已填输入框并挂载：<b>' + escHtml(aoWho + (ao.partial ? ('⚡ 部分命中·') : (ao.ok ? '✓ 成功·' : ('✕ 失败·' + ao.failName + '·'))) + ao.label) + '</b>';
       unBtn.hidden = false;
     } else {
       var draftWho = multi ? ('对 ' + (curTgt.isGroup ? '🌐 在场全员' : curTgt.name) + ' · ') : '';
@@ -2937,8 +3315,8 @@ function HYPNOLINK_BOOT() {
     bMain.textContent = S.casting
       ? ('◎ 施术判定中… ' + S.castRemainSec.toFixed(1) + 's')
       : (isUser ? '✦ 让 TA 发动催眠（5秒判定）' : '✦ 发动催眠（5秒直出结果）');
-    bSub.textContent = S.armed ? '✓ 已挂载（重掷）' : '↓ 施术后挂下轮';
-    bSub.classList.toggle('armed', S.armed);
+    bSub.textContent = S.armed && !S.introPending ? '✓ 已填框（重掷）' : '✎ 施术后填输入框';
+    bSub.classList.toggle('armed', S.armed && !S.introPending);
   }
 
   function renderImprintTab() {
@@ -3081,6 +3459,92 @@ function HYPNOLINK_BOOT() {
         note.textContent = '尚未向当前角色卡写入世界书；首次点「发动催眠」时会自动弹窗确认。';
       }
     }
+    /* 世界观介质 & 扩展皮肤包按需管理 */
+    var wChips = $('#world-chips');
+    if (wChips) {
+      wChips.innerHTML = WORLDS.map(function (w) {
+        return '<button type="button" class="chip' + (S.worldId === w.id ? ' on' : '') + '" data-wid="' + w.id + '">' + w.ico + ' ' + escHtml(w.name) + '</button>';
+      }).join('');
+      $$('#world-chips .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var wid = b.getAttribute('data-wid');
+          S.worldId = wid;
+          var wObj = getWorld(wid);
+          if (S.skinFollowWorld && wObj && wObj.recSkin) {
+            if (SKIN_MGR.isInstalled(wObj.recSkin)) {
+              S.skin = wObj.recSkin;
+              SKIN_MGR.applyActive();
+            } else {
+              toast('已切至「' + wObj.name + '」介质（可在下方按需下载配套皮肤）');
+            }
+          }
+          HAP.tap(10);
+          saveAll(); renderAll(); syncVars(S.armed);
+        });
+      });
+    }
+    var wCust = $('#world-custom-row');
+    if (wCust) {
+      wCust.hidden = S.worldId !== 'custom';
+      var icw = $('#inp-custom-world'), icm = $('#inp-custom-medium');
+      if (icw && icw.value !== (S.customWorld || '')) icw.value = S.customWorld || '';
+      if (icm && icm.value !== (S.customMedium || '')) icm.value = S.customMedium || '';
+    }
+    var wInfo = activeWorldInfo();
+    var wDesc = $('#world-medium-desc');
+    if (wDesc) {
+      wDesc.innerHTML = '<b>当前介质 · ' + escHtml(wInfo.medium) + '：</b>' + escHtml(wInfo.rule) + '（仅占 ' + wInfo.rule.length + ' 字）';
+    }
+    var swSf = $('#sw-skin-follow');
+    if (swSf) swSf.classList.toggle('on', !!S.skinFollowWorld);
+    var stBadge = $('#skin-storage-badge');
+    if (stBadge) stBadge.textContent = '本地占用 ' + SKIN_MGR.formatKb(SKIN_MGR.totalBytes());
+    var skList = $('#skin-pack-list');
+    if (skList) {
+      skList.innerHTML = SKIN_CATALOG.map(function (c) {
+        var inst = SKIN_MGR.isInstalled(c.id);
+        var act = (S.skin || 'modern') === c.id;
+        var busy = SKIN_MGR.isBusy(c.id);
+        var szTxt = c.builtin ? '内置核心 · 0 KB' : (inst ? ('已下载 · ' + SKIN_MGR.formatKb(SKIN_MGR.packBytes(c.id))) : ('未下载 · 约 ' + c.estKb + ' KB'));
+        var swHtml = '<div class="skin-swatches">' + c.swatches.map(function (col) { return '<i style="background:' + col + '"></i>'; }).join('') + '</div>';
+        var actsHtml = '';
+        if (act) {
+          actsHtml += '<span class="skin-btn ok">✓ 使用中</span>';
+        } else if (inst) {
+          actsHtml += '<button type="button" class="skin-btn primary" data-skin-use="' + c.id + '">启用</button>';
+        } else {
+          actsHtml += '<button type="button" class="skin-btn primary" data-skin-dl="' + c.id + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '下载中…' : '⬇ 下载启用') + '</button>';
+        }
+        if (!c.builtin && inst) {
+          actsHtml += '<button type="button" class="skin-btn del" data-skin-del="' + c.id + '" title="卸载并释放空间">卸载</button>';
+        }
+        return '<div class="skin-card' + (act ? ' active' : '') + '">' +
+          swHtml +
+          '<div class="skin-meta"><b>' + escHtml(c.name) + '</b><small>' + escHtml(szTxt + ' ｜ ' + c.desc) + '</small></div>' +
+          '<div class="skin-acts">' + actsHtml + '</div>' +
+        '</div>';
+      }).join('');
+      $$('#skin-pack-list [data-skin-use]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.skin = b.getAttribute('data-skin-use');
+          SKIN_MGR.applyActive();
+          HAP.tap(10);
+          saveAll(); renderAll();
+          toast('已切换主题皮肤');
+        });
+      });
+      $$('#skin-pack-list [data-skin-dl]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          SKIN_MGR.downloadAndEnable(b.getAttribute('data-skin-dl'));
+        });
+      });
+      $$('#skin-pack-list [data-skin-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          SKIN_MGR.uninstall(b.getAttribute('data-skin-del'));
+        });
+      });
+    }
+
     $('#cfg-tier-badge').textContent = contentTierLabel();
     $('#sw-nsfw').classList.toggle('on', S.nsfw);
     $('#sw-heavy').classList.toggle('on', S.heavy);
@@ -3208,6 +3672,8 @@ function HYPNOLINK_BOOT() {
         chatFx: S.chatFx, chatFxStyle: S.chatFxStyle, flow: S.flow, iconStyle: S.iconStyle,
         wakeSure: S.wakeSure, hijackFx: S.hijackFx, antiOocGuard: S.antiOocGuard,
         extractHeart: S.extractHeart, sendMode: S.sendMode, inject: S.inject,
+        worldId: S.worldId, customWorld: S.customWorld, customMedium: S.customMedium,
+        skin: S.skin, skinFollowWorld: S.skinFollowWorld,
         audio: S.audio, vol: S.vol, hap: S.hap, ballSize: S.ballSize
       }));
       localStorage.setItem(STORAGE_LOCAL, JSON.stringify({
@@ -3226,7 +3692,7 @@ function HYPNOLINK_BOOT() {
     try {
       var pref = JSON.parse(localStorage.getItem(STORAGE_PREF) || 'null');
       if (pref && typeof pref === 'object') {
-        ['nsfw', 'explicit', 'body', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
+        ['nsfw', 'explicit', 'body', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'worldId', 'customWorld', 'customMedium', 'skin', 'skinFollowWorld', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
           if (pref[k] !== undefined) S[k] = pref[k];
         });
         /* 从旧版迁移到分项扩展抽屉时默认关闭，确保首次展开可见注意说明 */
@@ -3435,6 +3901,77 @@ function HYPNOLINK_BOOT() {
     $('#btn-arm-next').addEventListener('click', function () { startCastRitual('arm'); });
     $('#btn-unarm').addEventListener('click', function () { unarmNext(); });
     $('#quick-say').addEventListener('keydown', function (e) { if (e.key === 'Enter') startCastRitual('now'); });
+
+    /* 剧情引入（暂不催眠）弹窗交互 */
+    var selectedIntroPreset = 'drop';
+    function renderIntroModal() {
+      var w = activeWorldInfo();
+      var presets = getIntroPresets();
+      var holderTxt = S.target === 'user' ? ('TA（' + roleName() + '）') : '玩家（你）';
+      $('#intro-holder-lbl').textContent = holderTxt;
+      $('#intro-medium-lbl').textContent = w.medium;
+      $('#intro-presets').innerHTML = presets.map(function (p) {
+        return '<button type="button" class="intro-preset' + (selectedIntroPreset === p.id ? ' on' : '') + '" data-ip="' + p.id + '">' +
+          '<b>' + escHtml(p.title) + '</b><small>' + escHtml(p.sub) + '</small></button>';
+      }).join('');
+      $$('#intro-presets .intro-preset').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selectedIntroPreset = b.getAttribute('data-ip');
+          var hit = presets.filter(function (x) { return x.id === selectedIntroPreset; })[0];
+          if (hit) $('#intro-draft-inp').value = hit.text;
+          renderIntroModal();
+        });
+      });
+      var curP = presets.filter(function (x) { return x.id === selectedIntroPreset; })[0] || presets[0];
+      if (!$('#intro-draft-inp').value.trim() && curP) $('#intro-draft-inp').value = curP.text;
+    }
+    $('#btn-intro-open').addEventListener('click', function () {
+      $('#intro-draft-inp').value = '';
+      renderIntroModal();
+      $('#intro-modal-mask').hidden = false;
+    });
+    $('#btn-intro-flip').addEventListener('click', function () {
+      S.target = S.target === 'user' ? 'char' : 'user';
+      if (S.target !== 'user') resetHijackState();
+      $('#intro-draft-inp').value = '';
+      saveAll(); renderAll(); renderIntroModal();
+    });
+    $('#intro-modal-ok').addEventListener('click', function () {
+      var txt = $('#intro-draft-inp').value.trim();
+      if (!txt) { toast('请先选一个引入模板或填写引入剧情'); return; }
+      S.introPending = true;
+      S.introNote = txt;
+      S.armed = true;
+      S.armedOutcome = null;
+      $('#intro-modal-mask').hidden = true;
+      syncVars(true, null, false).then(function () {
+        var filled = fillTavernInput(txt);
+        saveAll(); renderAll();
+        toast(filled ? '已填入酒馆输入框并挂起「剧情引入」（暂不催眠，请编辑后自行发送）' : '已挂起「剧情引入」防抢跑状态并写入草稿框');
+      });
+    });
+    $('#intro-modal-cancel').addEventListener('click', function () { $('#intro-modal-mask').hidden = true; });
+    $('#intro-modal-mask').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
+    $('#btn-world-jump').addEventListener('click', function (e) {
+      e.stopPropagation();
+      S.tab = 'config';
+      S.pure = false;
+      renderAll();
+      setTimeout(function () {
+        try { var wp = $('#world-skin-panel'); if (wp && wp.scrollIntoView) wp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+      }, 40);
+    });
+    $('#sw-skin-follow').addEventListener('click', function () {
+      S.skinFollowWorld = !S.skinFollowWorld;
+      saveAll(); renderConfigMeta();
+    });
+    $('#inp-custom-world').addEventListener('change', function () {
+      S.customWorld = this.value.trim(); saveAll(); renderAll(); syncVars(S.armed);
+    });
+    $('#inp-custom-medium').addEventListener('change', function () {
+      S.customMedium = this.value.trim(); saveAll(); renderAll(); syncVars(S.armed);
+    });
 
     $('#btn-resist').addEventListener('click', function () {
       if (S.target === 'user' && S.hijackFx && S.activeEffects.length > 0) {
@@ -3702,6 +4239,12 @@ function HYPNOLINK_BOOT() {
     getSelectedTargetInfo: getSelectedTargetInfo,
     isMultiMode: isMultiMode,
     clearAllTargetSlots: clearAllTargetSlots,
+    worlds: WORLDS,
+    skinCatalog: SKIN_CATALOG,
+    skinMgr: SKIN_MGR,
+    activeWorldInfo: activeWorldInfo,
+    fillTavernInput: fillTavernInput,
+    buildCastInputDraft: buildCastInputDraft,
     logText: function () { return LOGS.join('\n'); },
     disposeInner: function () {
       cancelCasting(true);
@@ -3715,6 +4258,7 @@ function HYPNOLINK_BOOT() {
   /* ---------- 启动（保留 readyState 契约锚点兼容 LINK·OS） ---------- */
   function boot() {
     loadAll();
+    SKIN_MGR.applyActive();
     var fitSaved = null;
     try { fitSaved = localStorage.getItem(FIT_KEY); } catch (e) {}
     var useFit = fitSaved === null ? (viewport().w < 860) : (fitSaved === '1');
@@ -3790,7 +4334,7 @@ function HYPNOLINK_BOOT() {
 
   var btnOff = null;
   var inst = {
-    version: "0.7.0", frameWin: window, host: host, root: root, ball: ball, open: open, collapse: collapse, toggle: toggle, syncBallPref: syncBallPref,
+    version: "0.8.0", frameWin: window, host: host, root: root, ball: ball, open: open, collapse: collapse, toggle: toggle, syncBallPref: syncBallPref,
     resetLayout: function () { try { localStorage.removeItem(POS_KEY); localStorage.removeItem(FIT_K); } catch (e) {} shellEl.classList.remove("fit"); layout(); return "已复位"; },
     logText: function () { try { return window.__hypnolink_inner.logText(); } catch (e) { return ""; } },
     stop: function () {
