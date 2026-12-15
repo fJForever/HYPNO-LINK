@@ -511,7 +511,26 @@ for (const sid of ['ancient', 'fantasy', 'cyber']) {
   if (api.skinMgr.isInstalled(sid)) throw new Error('皮肤包卸载未能释放本地空间: ' + sid);
 }
 
-console.log('[OK] 5/6 8 术式、意识层次、多人分槽、动态世界观、剧情引入、输入框草稿与 3 套扩展皮肤包断言全部通过');
+// 校验 v0.8.1 新增：未启动/新开聊天/剧情引入回合绝不误贴横幅，仅启动施术后显示对应状态
+const fakeOkOut = api.rollCastResult('obey', '', 1);
+if (api.resolveReplyBannerMode({ hadArmed: false, hadIntro: false, wasGenerating: false, round: 0, activeCount: 0, outcome: fakeOkOut, mounted: false, trial: false }) !== '') {
+  throw new Error('未在本局启动或施术时不应挂载正文横幅');
+}
+if (api.resolveReplyBannerMode({ hadArmed: true, hadIntro: true, wasGenerating: false, round: 0, activeCount: 0, outcome: fakeOkOut, mounted: true, trial: false }) !== '') {
+  throw new Error('剧情引入（暂不催眠）回合不应挂载催眠成功横幅');
+}
+if (api.resolveReplyBannerMode({ hadArmed: true, hadIntro: false, wasGenerating: false, round: 1, activeCount: 1, outcome: fakeOkOut, mounted: true, trial: false }) !== 'live') {
+  throw new Error('正式施术触发回合应挂载完整 live 横幅');
+}
+if (api.resolveReplyBannerMode({ hadArmed: false, hadIntro: false, wasGenerating: false, round: 1, activeCount: 1, outcome: fakeOkOut, mounted: true, trial: false }) !== 'ongoing') {
+  throw new Error('本局已启动且仍有生效催眠时后续回合应挂载精简 ongoing 状态条');
+}
+api.resetSessionState();
+if (api.state.round !== 0 || api.state.activeEffects.length !== 0 || api.state.lastOutcome !== null) {
+  throw new Error('切换聊天重置会话状态失败');
+}
+
+console.log('[OK] 5/6 8 术式、意识层次、多人分槽、动态世界观、剧情引入、输入框草稿、按聊天隔离防误贴横幅与 3 套扩展皮肤包断言全部通过');
 
 // 6. 校验热更新分发三件套（version.txt + dist/HYPNO-LINK-<ver>.js + selfUpdate 引擎）与开源许可文件
 const verTxt = fs.readFileSync(path.join(DIR, 'version.txt'), 'utf8').trim();

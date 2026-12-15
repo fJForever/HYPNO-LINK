@@ -937,7 +937,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       </div>
       <div class="brand-txt">
         <b>HYPNO<i>·</i>LINK</b>
-        <small id="brand-sub">v0.8.0 · 世界观×多人判定仪</small>
+        <small id="brand-sub">v0.8.1 · 世界观×多人判定仪</small>
       </div>
     </div>
     <span class="pill-stat" id="run-pill"><i></i><span id="run-pill-txt">待施术</span></span>
@@ -1382,11 +1382,12 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
 (function () {
   'use strict';
 
-  var VERSION = '0.8.0';
+  var VERSION = '0.8.1';
   var CAST_DURATION_MS = 5000;
   var WB_NAME = 'HYPNO·LINK 催眠设定';
   var INJECT_ID = 'hypnolink_live_state';
   var STORAGE_LOCAL = 'hypnolink_local_v5';
+  var STORAGE_CHAT_PREFIX = 'hypnolink_chat_v1_';
   var STORAGE_PREF = 'hypnolink_pref_v5';
   var SKIN_PACK_PREFIX = 'hypnolink_skin_pack_v1_';
   var SKIN_REPO_OWNER = 'fJForever';
@@ -2819,11 +2820,17 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
   function uninstallClean() {
     cancelCasting(true);
     S.armed = false; S.armedOutcome = null;
+    S.introPending = false; S.introNote = '';
     clearAllTargetSlots();
     S.multiTargets = [];
     S.selectedTargetId = 'primary';
+    S.round = 0;
     resetHijackState();
     syncIslandMirror();
+    try {
+      var ck = currentChatStorageKey();
+      if (ck) localStorage.removeItem(ck);
+    } catch (e) {}
     try { CHAT_FX.clearAll(); } catch (e) {}
     if (!BRIDGE.isTavern) {
       S.mounted = false;
@@ -3221,6 +3228,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       var rem = typeof opts.remainSec === 'number' ? opts.remainSec : S.castRemainSec;
       var isArmed = !!opts.armed;
       var isDone = !!opts.done;
+      var isOngoing = !!opts.ongoing;
       var isSlim = (opts.style || S.chatFxStyle) === 'slim';
       var isPartial = !!(phase === 'success' && out && out.partial);
       var isFrozen = phase === 'success' && !isPartial && out && out.spellId === 'freeze' && !out.unfreezing;
@@ -3260,6 +3268,13 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         titleText = prefixHtml + '「⚡ ' + escHtml(label) + '」部分命中';
         badgeHtml = '<span class="hlfx-badge warn">命中 ' + out.groupOkCount + '/' + out.groupTotal + ' · 漏网 ' + (out.groupTotal - out.groupOkCount) + ' 人</span>';
         subText = escHtml(out.partialSummary || '') + (isArmed ? ' · 已挂载到下轮' : '');
+      } else if (isOngoing) {
+        var actNames = curSlot.activeEffects.length
+          ? curSlot.activeEffects.map(function (e) { return e.label; }).join('、')
+          : (out ? out.label : '催眠生效中');
+        titleText = prefixHtml + '「◎ 催眠持续生效中」';
+        badgeHtml = '<span class="hlfx-badge ok">生效 ' + totalActiveCount() + ' 项</span>';
+        subText = '当前持续生效：' + escHtml(actNames);
       } else if (isWake) {
         titleText = prefixHtml + '「☀ 催眠已解除」';
         badgeHtml = '<span class="hlfx-badge ok">已唤醒</span>';
@@ -3959,17 +3974,48 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     toast('已撤回挂载与引入状态');
   }
 
-  /* ---------- 酒馆消息完成监听（处理挂载项落位 + 剥离心声标签 + 挂载正文横幅） ---------- */
+  /* ---------- 酒馆消息完成监听（严格门控：未在本局启动/施术绝不误贴横幅；仅启动后显示对应状态） ---------- */
   var lastProcessedMsgKey = '';
+  function resolveReplyBannerMode(flags) {
+    if (!flags) return '';
+    if (flags.hadIntro) return '';
+    if (flags.hadArmed || flags.wasGenerating) return flags.outcome ? 'live' : '';
+    if (flags.round > 0 && flags.activeCount > 0 && flags.outcome && (flags.mounted || flags.trial)) {
+      return 'ongoing';
+    }
+    return '';
+  }
+
   function handleTavernReplyReceived() {
     if (!BRIDGE.isTavern) return;
-    var out = S.armed && S.armedOutcome ? S.armedOutcome : S.lastOutcome;
-    var hadArmed = S.armed;
+    var hadArmed = !!S.armed;
+    var hadIntro = !!S.introPending;
+    var wasGenerating = !!S.generating;
+    var activeCnt = totalActiveCount();
+    var curSlot = getCurrentSlot();
+    var out = hadArmed && S.armedOutcome ? S.armedOutcome : (curSlot.lastOutcome || S.lastOutcome);
+
     S.armed = false;
     S.armedOutcome = null;
     S.introPending = false;
     S.introNote = '';
     S.generating = false;
+
+    /* 未在本对话启用/施术且无引入挂起时，彻底静默不干预正文、不写变量、不贴横幅 */
+    if (!hadArmed && !wasGenerating && !hadIntro && (S.round <= 0 || activeCnt <= 0)) {
+      return;
+    }
+
+    var bannerMode = resolveReplyBannerMode({
+      hadArmed: hadArmed,
+      hadIntro: hadIntro,
+      wasGenerating: wasGenerating,
+      round: S.round,
+      activeCount: activeCnt,
+      outcome: out,
+      mounted: S.mounted,
+      trial: S.trial
+    });
 
     BRIDGE.call('getLastMessageId').then(function (lid) {
       if (typeof lid !== 'number' || lid < 0) return null;
@@ -3991,12 +4037,18 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
       }
       saveAll();
       renderAll();
-      if (out && (hadArmed || S.activeEffects.length || !out.ok)) {
+      if (bannerMode === 'live' && out) {
         setTimeout(function () {
           CHAT_FX.mountOnLatestFloor({ phase: out.ok ? 'success' : 'fail', outcome: out, generating: false, burst: true });
         }, 120);
+      } else if (bannerMode === 'ongoing' && out) {
+        setTimeout(function () {
+          CHAT_FX.mountOnLatestFloor({ phase: 'success', outcome: out, generating: false, done: true, ongoing: true, burst: false });
+        }, 120);
+      } else {
+        CHAT_FX.clearPending();
       }
-      return syncVars(false, out, true);
+      return syncVars(false, hadIntro ? null : out, true);
     });
   }
 
@@ -4765,12 +4817,77 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     setTimeout(fitCanvas, 0);
   }
 
-  /* ---------- A/B 持久化 ---------- */
+  /* ---------- A/B 持久化（全局偏好与当前聊天会话严格隔离，绝不跨聊天/新对话串状态） ---------- */
+  function currentChatId() {
+    if (!BRIDGE.isTavern) return 'offline_preview';
+    try {
+      var p = window.parent || window;
+      if (p.SillyTavern && typeof p.SillyTavern.getContext === 'function') {
+        var ctx = p.SillyTavern.getContext();
+        if (ctx) {
+          if (ctx.chatId) return String(ctx.chatId);
+          if (ctx.groupId) return 'grp_' + String(ctx.groupId);
+          if (ctx.characterId !== undefined && ctx.characterId !== null) return 'chr_' + String(ctx.characterId);
+        }
+      }
+      if (p.chat_metadata && p.chat_metadata.chat_id) return String(p.chat_metadata.chat_id);
+    } catch (e) {}
+    var getIdFn = th('getCurrentChatId');
+    if (getIdFn) {
+      try { var cid = getIdFn(); if (cid) return String(cid); } catch (e2) {}
+    }
+    return '';
+  }
+  function currentChatStorageKey() {
+    var cid = currentChatId();
+    return cid ? (STORAGE_CHAT_PREFIX + cid) : '';
+  }
+  function resetSessionState() {
+    S.target = 'char';
+    S.holder = '';
+    S.armed = false;
+    S.armedOutcome = null;
+    S.introPending = false;
+    S.introNote = '';
+    S.generating = false;
+    S.round = 0;
+    S.multiTargets = [];
+    S.selectedTargetId = 'primary';
+    S.imprints = [];
+    clearAllTargetSlots();
+    resetHijackState();
+    syncIslandMirror();
+  }
+  function loadChatSession() {
+    resetSessionState();
+    try {
+      var ck = currentChatStorageKey();
+      if (!ck) return;
+      var loc = JSON.parse(localStorage.getItem(ck) || 'null');
+      if (loc && typeof loc === 'object') {
+        ['target', 'holder', 'spell', 'mindLayer', 'ignoreMode', 'exposeTarget', 'round', 'activeEffects', 'frozen', 'lastOutcome', 'multiTargets', 'selectedTargetId', 'groupState', 'groupRollMode', 'imprints'].forEach(function (k) {
+          if (loc[k] !== undefined) S[k] = loc[k];
+        });
+      }
+    } catch (e) {}
+    if (S.target !== 'char' && S.target !== 'user') S.target = 'char';
+    if (!Array.isArray(S.activeEffects)) S.activeEffects = [];
+    if (!Array.isArray(S.multiTargets)) S.multiTargets = [];
+    S.multiTargets = S.multiTargets.filter(function (m) { return m && m.id && m.name; }).slice(0, MAX_EXTRA_TARGETS);
+    S.multiTargets.forEach(function (m) { if (!Array.isArray(m.activeEffects)) m.activeEffects = []; });
+    ensureGroupState();
+    if (S.groupRollMode !== 'each' && S.groupRollMode !== 'unified') S.groupRollMode = 'each';
+    getSelectedTargetInfo();
+    syncIslandMirror();
+  }
+
   function saveAll() {
     try {
       localStorage.setItem(STORAGE_PREF, JSON.stringify({
         nsfw: S.nsfw, heavy: S.heavy, heavyNoticeAck: S.heavyNoticeAck, heavyOpts: S.heavyOpts,
         explicit: S.explicit, body: S.body,
+        successRate: S.successRate, failMode: S.failMode, postRule: S.postRule,
+        triggers: S.triggers, rewrites: S.rewrites,
         chatFx: S.chatFx, chatFxStyle: S.chatFxStyle, flow: S.flow, iconStyle: S.iconStyle,
         wakeSure: S.wakeSure, hijackFx: S.hijackFx, antiOocGuard: S.antiOocGuard,
         extractHeart: S.extractHeart, sendMode: S.sendMode, inject: S.inject,
@@ -4778,15 +4895,17 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         skin: S.skin, skinFollowWorld: S.skinFollowWorld,
         audio: S.audio, vol: S.vol, hap: S.hap, ballSize: S.ballSize
       }));
-      localStorage.setItem(STORAGE_LOCAL, JSON.stringify({
-        target: S.target, holder: S.holder, spell: S.spell, mindLayer: S.mindLayer,
-        ignoreMode: S.ignoreMode, exposeTarget: S.exposeTarget,
-        successRate: S.successRate, failMode: S.failMode,
-        round: S.round, activeEffects: S.activeEffects, frozen: S.frozen, lastOutcome: S.lastOutcome,
-        multiTargets: S.multiTargets, selectedTargetId: S.selectedTargetId,
-        groupState: ensureGroupState(), groupRollMode: S.groupRollMode,
-        postRule: S.postRule, triggers: S.triggers, rewrites: S.rewrites, imprints: S.imprints
-      }));
+      var ck = currentChatStorageKey();
+      if (ck) {
+        localStorage.setItem(ck, JSON.stringify({
+          target: S.target, holder: S.holder, spell: S.spell, mindLayer: S.mindLayer,
+          ignoreMode: S.ignoreMode, exposeTarget: S.exposeTarget,
+          round: S.round, activeEffects: S.activeEffects, frozen: S.frozen, lastOutcome: S.lastOutcome,
+          multiTargets: S.multiTargets, selectedTargetId: S.selectedTargetId,
+          groupState: ensureGroupState(), groupRollMode: S.groupRollMode,
+          imprints: S.imprints
+        }));
+      }
     } catch (e) {}
   }
 
@@ -4794,7 +4913,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     try {
       var pref = JSON.parse(localStorage.getItem(STORAGE_PREF) || 'null');
       if (pref && typeof pref === 'object') {
-        ['nsfw', 'explicit', 'body', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'worldId', 'customWorld', 'customMedium', 'skin', 'skinFollowWorld', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
+        ['nsfw', 'explicit', 'body', 'successRate', 'failMode', 'postRule', 'triggers', 'rewrites', 'chatFx', 'chatFxStyle', 'flow', 'iconStyle', 'wakeSure', 'hijackFx', 'antiOocGuard', 'extractHeart', 'sendMode', 'inject', 'worldId', 'customWorld', 'customMedium', 'skin', 'skinFollowWorld', 'audio', 'vol', 'hap', 'ballSize'].forEach(function (k) {
           if (pref[k] !== undefined) S[k] = pref[k];
         });
         /* 从旧版迁移到分项扩展抽屉时默认关闭，确保首次展开可见注意说明 */
@@ -4809,23 +4928,16 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
           S.heavyNoticeAck = false;
         }
       }
-      var loc = JSON.parse(localStorage.getItem(STORAGE_LOCAL) || 'null');
-      if (loc && typeof loc === 'object') {
-        ['target', 'holder', 'spell', 'mindLayer', 'ignoreMode', 'exposeTarget', 'successRate', 'failMode', 'round', 'activeEffects', 'frozen', 'lastOutcome', 'multiTargets', 'selectedTargetId', 'groupState', 'groupRollMode', 'postRule', 'triggers', 'rewrites', 'imprints'].forEach(function (k) {
-          if (loc[k] !== undefined) S[k] = loc[k];
+      /* 仅继承旧版全局规则/成功率偏好，绝不把旧聊天的生效催眠状态带进新对话 */
+      var legacy = JSON.parse(localStorage.getItem(STORAGE_LOCAL) || 'null');
+      if (legacy && typeof legacy === 'object' && (!pref || pref.successRate === undefined)) {
+        ['successRate', 'failMode', 'postRule', 'triggers', 'rewrites'].forEach(function (k) {
+          if (legacy[k] !== undefined) S[k] = legacy[k];
         });
       }
     } catch (e) {}
-    if (S.target !== 'char' && S.target !== 'user') S.target = 'char';
     if (!S.nsfw) S.heavy = false;
-    if (!Array.isArray(S.activeEffects)) S.activeEffects = [];
-    if (!Array.isArray(S.multiTargets)) S.multiTargets = [];
-    S.multiTargets = S.multiTargets.filter(function (m) { return m && m.id && m.name; }).slice(0, MAX_EXTRA_TARGETS);
-    S.multiTargets.forEach(function (m) { if (!Array.isArray(m.activeEffects)) m.activeEffects = []; });
-    ensureGroupState();
-    if (S.groupRollMode !== 'each' && S.groupRollMode !== 'unified') S.groupRollMode = 'each';
-    getSelectedTargetInfo();
-    syncIslandMirror();
+    loadChatSession();
   }
 
   /* ---------- 「极限支配与改造」开关流（首次开启弹一次轻确认窗，之后直接展开） ---------- */
@@ -5300,7 +5412,7 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
         lastProcessedMsgKey = '';
         cancelCasting(true);
         CHAT_FX.clearAll();
-        S.armed = false; S.armedOutcome = null; S.generating = false;
+        loadChatSession();
         refreshMountStatus();
         renderAll();
       });
@@ -5347,6 +5459,9 @@ details.fold[open] summary{color:var(--pink-deep);border-bottom:1px solid var(--
     activeWorldInfo: activeWorldInfo,
     fillTavernInput: fillTavernInput,
     buildCastInputDraft: buildCastInputDraft,
+    resolveReplyBannerMode: resolveReplyBannerMode,
+    resetSessionState: resetSessionState,
+    loadChatSession: loadChatSession,
     logText: function () { return LOGS.join('\n'); },
     disposeInner: function () {
       cancelCasting(true);
